@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" id="metaTheme" content="#0c0e12"/>
+<title>Hub de Estruturas — v28.3 (Modular • Pilares + Vento w, Gerber &amp; Molas k)</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Pular para o conteúdo principal</a>
+<div id="navBd" class="nav-bd" onclick="togNav(false)"></div>
+<aside id="sideNav" aria-label="Navegação de módulos">
+<div class="brand-wrap">
+  <div class="brand">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V8l7-4 7 4v12M5 12h14M12 4v16"/></svg>
+    Hub de Estruturas v28
+  </div>
+  <div class="sub">Estática • RM 1 &amp; 2 • Análise 1 &amp; 2</div>
+</div>
+<div id="modList"></div>
+<div class="side-foot">
+  <button class="var-quick" type="button" style="border-color:var(--ac-bd);background:var(--ac-bg);color:var(--ac)" onclick="openLab()">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Laboratório Livre (Viga)
+  </button>
+  <button class="var-quick" type="button" onclick="openBank()">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Banco de Questões (UTFPR)
+  </button>
+  <button class="var-quick" type="button" onclick="openVars()">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Guia de Variáveis (SI)
+  </button>
+</div>
+</aside>
+<main id="mainContent">
+<div class="bar">
+  <div class="row">
+    <button class="mob-btn" type="button" aria-label="Abrir menu de módulos" onclick="togNav(true)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Módulos
+    </button>
+    <div class="bar-title">
+      <span class="pill" id="modTag">MÓDULO 1</span>
+      <h1 id="modHeading"></h1>
+    </div>
+  </div>
+  <div class="bar-actions">
+    <div class="tabs" role="tablist" aria-label="Áreas do módulo">
+      <button class="tb on" type="button" role="tab" aria-selected="true" id="tStudy" onclick="setTab('study')">Teoria &amp; Método</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" id="tGen" onclick="setTab('gen')">Simulador &amp; Cálculo</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" id="tTools" onclick="setTab('tools')">Tabelas &amp; Questões</button>
+    </div>
+    <button class="bs" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema Claro / Escuro">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span id="themeLbl">Claro</span>
+    </button>
+    <button class="bs" type="button" onclick="window.print()" aria-label="Imprimir resumo em PDF" title="Imprimir / Exportar folha de revisão em PDF">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      PDF
+    </button>
+  </div>
+</div>
+<section id="vStudy" class="col">
+  <div class="card"><h3>Lições do Módulo</h3><div class="row" id="lessonBar"></div></div>
+  <div class="g2">
+    <div class="col">
+      <div class="card"><h3 id="lTitle"></h3><svg id="lSvg" class="lsvg" viewBox="0 0 720 175" role="img" aria-label="Esquema ilustrativo da lição"></svg><div class="lb" id="lBody"></div></div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3>Exemplo Resolvido</h3><button class="bs" type="button" id="btnExTog" onclick="togExSol()">Mostrar / Ocultar</button></div>
+        <div id="exEn" class="eq-inline" style="line-height:1.6"></div>
+        <svg id="exSvg" class="exsvg" viewBox="0 0 720 230" style="display:none" role="img" aria-label="Diagrama progressivo do exemplo resolvido"></svg>
+        <div id="exNav" class="ex-nav" style="display:none">
+          <span id="exStepLbl" class="ex-step-badge">Enunciado (0/3)</span>
+          <div class="row">
+            <button class="bs" type="button" id="exPrev" onclick="stepEx(-1)">◀ Anterior</button>
+            <button class="bp" type="button" id="exNext" onclick="stepEx(1)">Próximo passo ▶</button>
+            <button class="bs" type="button" onclick="setExStep(EX_MAX)">Ver tudo</button>
+          </div>
+        </div>
+        <div id="exSol" class="exb"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Fórmulas &amp; Regras</h3><div class="eq-list" id="fBox"></div></div>
+      <div class="card"><h3>Passo a Passo</h3><ol id="sList"></ol></div>
+      <div class="card"><h3>Pegadinhas Clássicas</h3><div class="trap" id="tTxt"></div></div>
+    </div>
+  </div>
+</section>
+<section id="vGen" class="col" style="display:none">
+  <div class="wb">
+    <div class="card wb-side">
+      <div class="row" style="justify-content:space-between">
+        <h3 id="gTitle">Parâmetros</h3>
+        <span id="simScore" class="score-pill">Placar Mód. 1: 0/0</span>
+      </div>
+      <div id="gCtrls" class="ctrls"></div>
+    </div>
+    <div class="wb-main">
+      <div class="card">
+        <div id="valMsg" class="val-banner ok" role="status" aria-live="polite"></div>
+        <div id="labBar" class="lab-bar" role="toolbar" aria-label="Ferramentas do Laboratório Livre">
+          <button class="lab-btn on" type="button" id="lt_select" onclick="setLabTool('select')">✋ Mover</button>
+          <button class="lab-btn" type="button" id="lt_addP" onclick="setLabTool('addP')">⬇ + Força P</button>
+          <button class="lab-btn" type="button" id="lt_addQ" onclick="setLabTool('addQ')">▬ + Carga q</button>
+          <button class="lab-btn" type="button" id="lt_addM" onclick="setLabTool('addM')">↻ + Momento M₀</button>
+          <button class="lab-btn" type="button" id="lt_addS" onclick="setLabTool('addS')">△ + Apoio</button>
+          <button class="lab-btn" type="button" id="lt_addC" onclick="setLabTool('addC')">▮ + Pilar</button>
+          <button class="lab-btn" type="button" id="lt_addH" onclick="setLabTool('addH')">○ + Rótula</button>
+          <button class="lab-btn" type="button" id="lt_addK" onclick="setLabTool('addK')">〰 + Mola k</button>
+          <button class="lab-btn dg" type="button" onclick="delLabSel()">🗑 Excluir</button>
+          <span class="lab-hint">Arraste na viga • 2× clique no apoio/pilar muda tipo</span>
+        </div>
+        <svg id="mainSvg" class="msvg" viewBox="0 0 760 245" role="img" aria-label="Modelo estrutural principal"></svg>
+        <div class="row">
+          <button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            Simulado (±2%)
+          </button>
+          <button class="bs" type="button" onclick="tog('ansCrit')">Valores Críticos</button>
+          <button class="bs" type="button" onclick="tog('ansSteps')">Resolução Passo a Passo</button>
+          <button class="bs" type="button" id="btnDiag" onclick="tog('diagWrap','flex')">Diagramas</button>
+          <button class="bs" type="button" onclick="openVars()">Guia SI</button>
+        </div>
+        <div id="simBox" class="sim-box">
+          <div class="row" style="justify-content:space-between">
+            <b style="font-size:var(--fs-xs);color:var(--ac)">Modo Simulado — Digite suas respostas (tolerância ±2%)</b>
+            <div class="row"><button class="bp" type="button" style="padding:6px 12px" onclick="checkSim()">Validar</button><button class="bs" type="button" style="padding:5px 10px" onclick="clearSim()">Limpar</button></div>
+          </div>
+          <div id="simFields" class="sim-grid"></div>
+          <div id="simMsg" role="status" aria-live="polite" style="font-size:var(--fs-sm);font-weight:600"></div>
+        </div>
+        <div id="probeBar" class="probe">
+          <span style="font-size:var(--fs-xs);color:var(--ac);font-weight:700">Corte na seção:</span>
+          <input id="xSlider" type="range" min="0" max="6" step="0.05" value="3" aria-label="Posição da seção de corte" oninput="updProbe()"/>
+          <span id="probeOut" class="probe-val"></span>
+        </div>
+        <div id="diagWrap" class="col" style="gap:10px">
+          <svg id="shearSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de esforço cortante"></svg>
+          <svg id="momentSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de momento fletor"></svg>
+          <svg id="extraSvg" class="dsvg" viewBox="0 0 760 170" style="display:none" role="img" aria-label="Diagrama complementar"></svg>
+        </div>
+        <div id="ansCrit" class="gab"></div>
+        <div id="ansSteps" class="gab"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="vTools" class="col" style="display:none">
+  <div class="strip">
+    <div class="row"><span class="pill" id="tmBadge">FERRAMENTAS</span><span id="tmSub" style="font-size:var(--fs-sm);color:var(--mt)"></span></div>
+    <div class="row">
+      <button class="bs" type="button" id="bMod" onclick="setScope('mod')">Do Módulo</button>
+      <button class="bs" type="button" id="bBank" onclick="setScope('bank')">Questões UTFPR</button>
+      <button class="bs" type="button" id="bVars" onclick="setScope('vars')">Guia de Variáveis (SI)</button>
+      <button class="bs" type="button" id="bConv" onclick="setScope('conv')">Conversor &amp; Materiais</button>
+      <button class="bs" type="button" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
+    </div>
+  </div>
+  <div id="tMod" class="col"></div>
+  <div id="tBank" class="col" style="display:none">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h3>Banco de Questões Clássicas (UTFPR / CC77E • Süssekind • Martha)</h3>
+        <span class="pill" id="qCount">11 questões</span>
+      </div>
+      <div class="row">
+        <button class="bs on" type="button" id="qf_all" onclick="renderBank('all')">Todas</button>
+        <button class="bs" type="button" id="qf_1" onclick="renderBank('1')">Mód. 1 (Vigas/L.I.)</button>
+        <button class="bs" type="button" id="qf_2" onclick="renderBank('2')">Mód. 2 (Gerber/Treliça/Pórtico)</button>
+        <button class="bs" type="button" id="qf_3" onclick="renderBank('3')">Mód. 3 (Seções/Torção)</button>
+        <button class="bs" type="button" id="qf_4" onclick="renderBank('4')">Mód. 4 (PTV/Euler/Mohr)</button>
+        <button class="bs" type="button" id="qf_5" onclick="renderBank('5')">Mód. 5 (Hiperestáticas)</button>
+      </div>
+      <div id="qList" class="col"></div>
+    </div>
+  </div>
+  <div id="tVars" class="col" style="display:none">
+    <div class="card">
+      <h3>Tutorial Rápido: Como não errar Unidades (SI × Prova)</h3>
+      <div class="tip-grid">
+        <div class="tip-box"><b>1. Regra das Tensões (Mód. 3 e 4):</b><br>Passe tudo para <b>N</b> e <b>mm</b>.<br>Resultado sai direto em <b>MPa</b> (1 MPa = 1 N/mm²).</div>
+        <div class="tip-box"><b>2. Regra das Flechas &amp; Hiperestática (Mód. 4 e 5):</b><br>Passe tudo para <b>kN</b> e <b>m</b>.<br>Assim <b>EI</b> fica em <b>kN·m²</b> e flecha <b>δ</b> sai em <b>m</b>.</div>
+        <div class="tip-box"><b>3. Convenção de Sinais:</b><br><b>+N</b> = Tração | <b>−N</b> = Compressão<br><b>+M</b> = Traciona fibra inferior ("sorriso")</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h3>Dicionário Completo de Variáveis (Símbolo • Nome • Equação • Unidade no SI)</h3>
+        <span class="pill" id="varCount">47 variáveis</span>
+      </div>
+      <div class="ctrl-grid" style="grid-template-columns:2fr 1fr">
+        <label>Buscar símbolo ou nome<input id="varSearch" type="search" autocomplete="off" placeholder="Ex: P, Peso, inércia, MPa, mola, σ…" oninput="renderVars()"/></label>
+        <label>Categoria<select id="varCat" onchange="renderVars()">
+          <option value="all">Todas as categorias</option>
+          <option value="forcas">Forças &amp; Cargas</option>
+          <option value="esforcos">Esforços &amp; Momentos</option>
+          <option value="geom">Geometria &amp; Seção</option>
+          <option value="tensao">Tensões &amp; Deformações</option>
+          <option value="hiper">Materiais, Rigidez &amp; Hiperestática</option>
+        </select></label>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:90px;text-align:center">Símbolo</th><th>Nome</th><th style="width:185px">Equação / Fórmula</th><th style="width:115px">Unidade SI</th><th style="width:110px">Usual Prova</th><th>Onde aparece / Dica</th></tr></thead>
+          <tbody id="varTbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="tConv" class="col" style="display:none">
+    <div class="g2e">
+      <div class="card">
+        <h3>Conversor Universal (Anti-Erro)</h3>
+        <div class="ctrl-grid">
+          <label>Valor<input id="cVal" type="number" step="any" value="200" oninput="runConv()"/></label>
+          <label>Conversão<select id="cType" onchange="runConv()">
+            <option value="gpa_knm2">GPa → kN/m²</option><option value="gpa_mpa">GPa → MPa</option>
+            <option value="mpa_knm2">MPa → kN/m²</option><option value="cm4_m4">cm⁴ → m⁴</option>
+            <option value="mm4_m4">mm⁴ → m⁴</option><option value="cm4_mm4">cm⁴ → mm⁴</option>
+            <option value="knm_nmm">kN·m → N·mm</option><option value="cm2_m2">cm² → m²</option>
+            <option value="tf_kn">tf → kN</option><option value="kgf_kn">kgf → kN</option>
+            <option value="rad_deg">rad → °</option><option value="deg_rad">° → rad</option>
+          </select></label>
+        </div>
+        <div id="cOut" class="res"></div>
+        <div class="eq-list">
+          <div class="eq-card">1 MPa = 1 N/mm² = 10³ kN/m²</div>
+          <div class="eq-card">1 GPa = 10³ MPa = 10⁶ kN/m²</div>
+          <div class="eq-card">1 cm⁴ = 10⁴ mm⁴ = 10⁻⁸ m⁴ &nbsp;|&nbsp; 1 kN·m = 10⁶ N·mm</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Calculadora de Rigidez (EI e EA)</h3>
+        <div class="ctrl-grid">
+          <label>E (GPa)<input id="rE" type="number" step="5" value="200" oninput="runRig()"/></label>
+          <label>Seção<select id="rMode" onchange="togRig()"><option value="rect">Retangular (cm)</option><option value="dir">Direto (I, A)</option></select></label>
+          <label id="rLB">b (cm)<input id="rB" type="number" step="2" value="20" oninput="runRig()"/></label>
+          <label id="rLH">h (cm)<input id="rH" type="number" step="5" value="50" oninput="runRig()"/></label>
+          <label id="rLI" style="display:none">I (cm⁴)<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/></label>
+          <label id="rLA" style="display:none">A (cm²)<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/></label>
+        </div>
+        <div id="rOut" class="res"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Materiais Estruturais (NBR 6118 / 8800 / 7190)</h3>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>Material</th><th>E (GPa)</th><th>ν</th><th>G (GPa)</th><th>γ (kN/m³)</th><th>Ref.</th><th></th></tr></thead>
+        <tbody id="matTbl"></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div id="tChk" class="col" style="display:none">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3>Checklist Geral (Salvo no Navegador)</h3><div class="row"><span id="pTxt" class="ok">0%</span><button class="bs" type="button" onclick="openResetDlg()">Resetar</button></div></div>
+      <div class="pbar"><div id="pFill" class="pfill"></div></div>
+      <ul id="chkBox"></ul>
+    </div>
+  </div>
+</section>
+<footer>Base técnica: Hibbeler, Beer &amp; Johnston, Gere &amp; Goodno, Süssekind, Luiz Fernando Martha, Soriano &amp; Lima e Campanari.</footer>
+</main>
+<dialog id="dlgReset" class="dlg" aria-labelledby="dlgResetTitle">
+  <h4 id="dlgResetTitle">Resetar progresso do Checklist?</h4>
+  <p>Isso vai desmarcar todos os 10 tópicos concluídos salvos neste navegador. Essa ação não pode ser desfeita.</p>
+  <div class="row" style="justify-content:flex-end">
+    <button class="bs" type="button" onclick="$('dlgReset').close()">Cancelar</button>
+    <button class="btn-dg" type="button" onclick="confirmRstChk()">Confirmar reset</button>
+  </div>
+</dialog>
+<script src="js/core.js"></script>
+<script src="js/lessons-mod1.js"></script>
+<script src="js/lessons-mod2.js"></script>
+<script src="js/lessons-mod3.js"></script>
+<script src="js/lessons-mod4.js"></script>
+<script src="js/lessons-mod5.js"></script>
+<script src="js/bank.js"></script>
+<script src="js/solver-mod1.js"></script>
+<script src="js/solver-mod2.js"></script>
+<script src="js/solver-mod3.js"></script>
+<script src="js/solver-mod4.js"></script>
+<script src="js/solver-mod5.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>
