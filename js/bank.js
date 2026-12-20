@@ -1,4 +1,15 @@
-function togNav(on){const s=$('sideNav'),b=$('navBd');if(!s||!b)return;s.classList.toggle('open',on);b.classList.toggle('on',on);}
+function togNav(on){
+  const s=$('sideNav'),b=$('navBd'),t=$('navTrigger');
+  if(!s||!b)return;
+  const open=typeof on==='boolean'?on:!s.classList.contains('open');
+  s.classList.toggle('open',open);
+  s.setAttribute('aria-hidden',String(!open));
+  b.classList.toggle('on',open);
+  if(t)t.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('sideNav')?.classList.contains('open'))togNav(false);
+});
 function openBank(){setTab('tools');setScope('bank');togNav(false);}
 const Q_BANK=[
 {m:1,src:'Süssekind Vol. 1 • Cap. 2',t:'Viga Biapoiada com Carga Trapezoidal Parcial',
@@ -57,118 +68,130 @@ h1:'Trave as rotações nodais em B (D_1) e C (D_2). Calcule os momentos de enga
 h2:'k_11 = k_22 = 4EI/4 + 4EI/4 = 2EI = 120.000; k_12 = k_21 = 2EI/4 = 0,5EI = 30.000 kN·m/rad.',
 so:'<b>1. Termos de carga (horário +):</b><br>• AB: ±12×16/12 = ±16 | BC: ±16×16/12 = ±21,33 | CD: ±8×16/12 = ±10,67.<br>• f_10 = +16 − 21,33 = <b>−5,33 kN·m</b> | f_20 = +21,33 − 10,67 = <b>+10,67 kN·m</b>.<br><b>2. Sistema [K]{D} = −{f_0}:</b><br>• 120.000·θ_B + 30.000·θ_C = +5,33<br>• 30.000·θ_B + 120.000·θ_C = −10,67<br>⇒ <b>θ_B = +0,0711 mrad</b> | <b>θ_C = −0,1067 mrad</b>. (Confira no Gerador do Mód. 5!)'}
 ];
+function togQ(btn,id){
+  tog(id);
+  const el=$(id);
+  if(btn&&el)btn.setAttribute('aria-expanded',String(el.style.display==='block'));
+}
 function renderBank(flt='all'){
-['all','1','2','3','4','5'].forEach(k=>{const b=$('qf_'+k);if(b)b.classList.toggle('on',k===flt);});
-const items=Q_BANK.filter(q=>flt==='all'||String(q.m)===flt);
-$('qCount').textContent=`${items.length} de ${Q_BANK.length} questões`;
-$('qList').innerHTML=items.map((q,i)=>`<div class="q-card">
-<div class="q-head"><div><span class="pill">MÓDULO ${q.m}</span> <b style="font-size:14px;margin-left:6px">${eq(q.t)}</b></div><span class="q-src">${q.src}</span></div>
-<div class="eq-inline" style="font-size:13.8px;line-height:1.6">${eq(q.en)}</div>
-<div class="row">
-<button class="bs" onclick="tog('qh1_${i}')">Dica 1 — Estratégia</button>
-<button class="bs" onclick="tog('qh2_${i}')">Dica 2 — Equação</button>
-<button class="bs" onclick="tog('qso_${i}')">Solução Completa</button>
-</div>
-<div id="qh1_${i}" class="q-hint"><b>Estratégia:</b> ${eq(q.h1)}</div>
-<div id="qh2_${i}" class="q-hint"><b>Equação-chave:</b> <span class="math">${eq(q.h2)}</span></div>
-<div id="qso_${i}" class="q-sol">${eq(q.so)}</div>
-</div>`).join('');
+  ['all','1','2','3','4','5'].forEach(k=>{
+    const b=$('qf_'+k);
+    if(b){b.classList.toggle('on',k===flt);b.setAttribute('aria-pressed',String(k===flt));}
+  });
+  const items=Q_BANK.filter(q=>flt==='all'||String(q.m)===flt);
+  $('qCount').textContent=`${items.length} de ${Q_BANK.length} questões`;
+  $('qList').innerHTML=items.map((q,i)=>`<div class="q-card">
+    <div class="q-head"><div><span class="pill">MÓDULO ${q.m}</span><b class="q-title">${eq(q.t)}</b></div><span class="q-src">${q.src}</span></div>
+    <div class="eq-inline q-en">${eq(q.en)}</div>
+    <div class="row">
+      <button class="bs" type="button" aria-expanded="false" aria-controls="qh1_${i}" onclick="togQ(this,'qh1_${i}')">Dica 1 — Estratégia</button>
+      <button class="bs" type="button" aria-expanded="false" aria-controls="qh2_${i}" onclick="togQ(this,'qh2_${i}')">Dica 2 — Equação</button>
+      <button class="bs" type="button" aria-expanded="false" aria-controls="qso_${i}" onclick="togQ(this,'qso_${i}')">Solução Completa</button>
+    </div>
+    <div id="qh1_${i}" class="q-hint"><b>Estratégia:</b> ${eq(q.h1)}</div>
+    <div id="qh2_${i}" class="q-hint"><b>Equação-chave:</b> <span class="math">${eq(q.h2)}</span></div>
+    <div id="qso_${i}" class="q-sol">${eq(q.so)}</div>
+  </div>`).join('');
 }
 let mod=1,les=0,scope='mod';
 function renderSide(){
-$('modList').innerHTML=MODS.map(m=>`<button class="mb ${m.id===mod?'on':''}" onclick="selMod(${m.id})"><b>${m.tag}: ${m.title.split('(')[0].trim()}</b><span>${m.desc}</span></button>`).join('');
+  $('modList').innerHTML=MODS.map(m=>`<button class="mb ${m.id===mod?'on':''}" type="button" aria-current="${m.id===mod?'page':'false'}" onclick="selMod(${m.id})"><b>${m.tag}: ${m.title.split('(')[0].trim()}</b><span>${m.desc}</span></button>`).join('');
 }
 function selMod(id){
-mod=id;les=0;const m=MODS.find(x=>x.id===id);
-renderSide();$('modTag').textContent=m.tag;$('modHeading').textContent=m.title;
-renderLessons();renderGen();renderTools();updScoreBadge();togNav(false);
+  mod=id;les=0;const m=MODS.find(x=>x.id===id);
+  renderSide();$('modTag').textContent=m.tag;$('modHeading').textContent=m.title;
+  renderLessons();renderGen();renderTools();updScoreBadge();togNav(false);
 }
 function renderLessons(){
-const m=MODS.find(x=>x.id===mod);
-$('lessonBar').innerHTML=m.lessons.map((l,i)=>`<button class="lp ${i===les?'on':''}" onclick="openLes(${i})">${eq(l.t)}</button>`).join('');
-openLes(les);
+  const m=MODS.find(x=>x.id===mod);
+  $('lessonBar').innerHTML=m.lessons.map((l,i)=>`<button class="lp ${i===les?'on':''}" type="button" aria-current="${i===les?'true':'false'}" onclick="openLes(${i})">${eq(l.t)}</button>`).join('');
+  openLes(les);
 }
 let EX_CUR=0,EX_MAX=0;
 function setExStep(k){
-EX_CUR=Math.max(0,Math.min(EX_MAX,k));
-const svg=$('exSvg'),sol=$('exSol');
-if(svg){
-svg.querySelectorAll('[data-step],[data-hide-from]').forEach(el=>{
-const stAttr=el.getAttribute('data-step'),hfAttr=el.getAttribute('data-hide-from');
-const showByStep=stAttr===null?true:(parseInt(stAttr,10)<=EX_CUR);
-const hideByFrom=hfAttr===null?false:(EX_CUR>=parseInt(hfAttr,10));
-const vis=showByStep&&!hideByFrom;
-el.style.opacity=vis?'1':'0';
-el.style.pointerEvents=vis?'auto':'none';
-});
-}
-if(sol){
-sol.style.display=EX_CUR>0?'block':'none';
-sol.querySelectorAll('.ex-step').forEach((card,idx)=>{
-const sn=idx+1;
-card.style.display=sn<=EX_CUR?'flex':'none';
-card.classList.toggle('on',sn===EX_CUR);
-card.classList.toggle('dim',sn<EX_CUR);
-});
-}
-const lbl=$('exStepLbl'),pr=$('exPrev'),nx=$('exNext');
-if(lbl)lbl.textContent=EX_CUR===0?`Enunciado (0/${EX_MAX})`:`Passo ${EX_CUR} de ${EX_MAX}`;
-if(pr)pr.disabled=EX_CUR<=0;
-if(nx){nx.disabled=EX_CUR>=EX_MAX;nx.textContent=EX_CUR===0?'Iniciar Passo 1 ▶':(EX_CUR<EX_MAX?`Passo ${EX_CUR+1} ▶`:'Concluído ✓');}
+  EX_CUR=Math.max(0,Math.min(EX_MAX,k));
+  const svg=$('exSvg'),sol=$('exSol');
+  if(svg){
+    svg.querySelectorAll('[data-step],[data-hide-from]').forEach(el=>{
+      const stAttr=el.getAttribute('data-step'),hfAttr=el.getAttribute('data-hide-from');
+      const showByStep=stAttr===null?true:(parseInt(stAttr,10)<=EX_CUR);
+      const hideByFrom=hfAttr===null?false:(EX_CUR>=parseInt(hfAttr,10));
+      const vis=showByStep&&!hideByFrom;
+      el.style.opacity=vis?'1':'0';
+      el.style.pointerEvents=vis?'auto':'none';
+    });
+  }
+  if(sol){
+    sol.style.display=EX_CUR>0?'block':'none';
+    sol.querySelectorAll('.ex-step').forEach((card,idx)=>{
+      const sn=idx+1;
+      card.style.display=sn<=EX_CUR?'flex':'none';
+      card.classList.toggle('on',sn===EX_CUR);
+      card.classList.toggle('dim',sn<EX_CUR);
+      card.setAttribute('aria-current',sn===EX_CUR?'step':'false');
+    });
+  }
+  const lbl=$('exStepLbl'),pr=$('exPrev'),nx=$('exNext');
+  if(lbl)lbl.textContent=EX_CUR===0?`Enunciado (0/${EX_MAX})`:`Passo ${EX_CUR} de ${EX_MAX}`;
+  if(pr)pr.disabled=EX_CUR<=0;
+  if(nx){nx.disabled=EX_CUR>=EX_MAX;nx.textContent=EX_CUR===0?'Iniciar Passo 1':(EX_CUR<EX_MAX?`Passo ${EX_CUR+1}`:'Concluído');}
 }
 function stepEx(d){setExStep(EX_CUR+d);}
 function togExSol(){
-if(EX_MAX>0){setExStep(EX_CUR>0?0:EX_MAX);}
-else{tog('exSol');}
+  if(EX_MAX>0){setExStep(EX_CUR>0?0:EX_MAX);}
+  else{tog('exSol');}
 }
 function openLes(i){
-les=i;const l=MODS.find(x=>x.id===mod).lessons[i];
-document.querySelectorAll('#lessonBar .lp').forEach((b,k)=>b.classList.toggle('on',k===i));
-if(typeof setStudyPane==='function')setStudyPane('concept');
-$('lTitle').innerHTML=eq(l.t);$('lSvg').innerHTML=l.svg;$('lBody').innerHTML=eq(l.b);
-$('fBox').innerHTML=renderFormulaCards(l.f);
-$('sList').innerHTML=l.s.map(x=>`<li>${eq(x)}</li>`).join('');
-$('tTxt').innerHTML=eq(l.tr);$('exEn').innerHTML=eq(l.en);
-const svg=$('exSvg'),nav=$('exNav'),sol=$('exSol');
-if(l.exSvg&&l.exSteps&&l.exSteps.length){
-EX_MAX=l.exSteps.length;
-svg.innerHTML=l.exSvg;svg.style.display='block';nav.style.display='flex';
-sol.innerHTML=`<div class="ex-steps">${l.exSteps.map((st,idx)=>`<div class="ex-step" onclick="setExStep(${idx+1})"><div class="step-hd">Passo ${idx+1} — ${eq(st.hd)}</div><div class="ex-why"><b>Pra que serve:</b> ${eq(st.why)}</div><div class="math">${eq(st.eq)}</div><div class="ex-phys"><b>${st.physLbl||'Na estrutura'}:</b> ${eq(st.phys)}</div></div>`).join('')}</div>`;
-setExStep(0);
-}else{
-EX_MAX=0;EX_CUR=0;
-svg.style.display='none';nav.style.display='none';
-sol.innerHTML=eq(l.so||'');sol.style.display='none';
-}
+  les=i;const l=MODS.find(x=>x.id===mod).lessons[i];
+  document.querySelectorAll('#lessonBar .lp').forEach((b,k)=>{
+    b.classList.toggle('on',k===i);
+    b.setAttribute('aria-current',String(k===i));
+  });
+  if(typeof setStudyPane==='function')setStudyPane('concept');
+  $('lTitle').innerHTML=eq(l.t);$('lSvg').innerHTML=l.svg;$('lBody').innerHTML=eq(l.b);
+  $('fBox').innerHTML=renderFormulaCards(l.f);
+  $('sList').innerHTML=l.s.map(x=>`<li>${eq(x)}</li>`).join('');
+  $('tTxt').innerHTML=eq(l.tr);$('exEn').innerHTML=eq(l.en);
+  const svg=$('exSvg'),nav=$('exNav'),sol=$('exSol');
+  if(l.exSvg&&l.exSteps&&l.exSteps.length){
+    EX_MAX=l.exSteps.length;
+    svg.innerHTML=l.exSvg;svg.style.display='block';nav.style.display='flex';
+    sol.innerHTML=`<div class="ex-steps">${l.exSteps.map((st,idx)=>`<button type="button" class="ex-step" onclick="setExStep(${idx+1})"><div class="step-hd">Passo ${idx+1} — ${eq(st.hd)}</div><div class="ex-why"><b>Pra que serve:</b> ${eq(st.why)}</div><div class="math">${eq(st.eq)}</div><div class="ex-phys"><b>${st.physLbl||'Na estrutura'}:</b> ${eq(st.phys)}</div></button>`).join('')}</div>`;
+    setExStep(0);
+  }else{
+    EX_MAX=0;EX_CUR=0;
+    svg.style.display='none';nav.style.display='none';
+    sol.innerHTML=eq(l.so||'');sol.style.display='none';
+  }
 }
 function setTab(t){
-['study','gen','tools'].forEach(k=>{
-const tb=$('t'+k[0].toUpperCase()+k.slice(1));
-tb.classList.toggle('on',k===t);
-tb.setAttribute('aria-selected',String(k===t));
-$('v'+k[0].toUpperCase()+k.slice(1)).style.display=k===t?'flex':'none';
-});
-if(t==='gen')renderGen();if(t==='tools')renderTools();
+  ['study','gen','tools'].forEach(k=>{
+    const tb=$('t'+k[0].toUpperCase()+k.slice(1));
+    tb.classList.toggle('on',k===t);
+    tb.setAttribute('aria-selected',String(k===t));
+    $('v'+k[0].toUpperCase()+k.slice(1)).style.display=k===t?'flex':'none';
+  });
+  if(t==='gen')renderGen();if(t==='tools')renderTools();
 }
 function openVars(){setTab('tools');setScope('vars');togNav(false);$('varSearch')?.focus();}
 function setScope(s){
-scope=s;
-['mod','bank','vars','conv','chk'].forEach(k=>{
-const p=$('t'+k[0].toUpperCase()+k.slice(1)),b=$('b'+k[0].toUpperCase()+k.slice(1));
-if(p)p.style.display=k===s?'flex':'none';
-if(b)b.classList.toggle('on',k===s);
-});
-if(s==='vars')renderVars();
-if(s==='bank')renderBank('all');
+  scope=s;
+  ['mod','bank','vars','conv','chk'].forEach(k=>{
+    const p=$('t'+k[0].toUpperCase()+k.slice(1)),b=$('b'+k[0].toUpperCase()+k.slice(1));
+    if(p)p.style.display=k===s?'flex':'none';
+    if(b){b.classList.toggle('on',k===s);b.setAttribute('aria-selected',String(k===s));}
+  });
+  if(s==='vars')renderVars();
+  if(s==='bank')renderBank('all');
 }
 function clearVarFilter(){$('varSearch').value='';$('varCat').value='all';renderVars();$('varSearch').focus();}
 function renderVars(){
-const q=($('varSearch')?.value||'').trim().toLowerCase(),cat=$('varCat')?.value||'all';
-const rows=VARS.filter(v=>(cat==='all'||v[6]===cat)&&(!q||v.slice(0,6).join(' ').toLowerCase().includes(q)));
-$('varCount').textContent=`${rows.length} de ${VARS.length} variáveis`;
-$('varTbl').innerHTML=rows.map(v=>`<tr><td class="sym">${eq(v[0])}</td><td><b>${v[1]}</b></td><td class="math" style="color:var(--tx);white-space:nowrap">${eq(v[2])}</td><td class="si">${v[3]}</td><td class="num">${v[4]}</td><td>${eq(v[5])}</td></tr>`).join('')||'<tr><td colspan="6"><div class="empty-state"><span>Nenhuma variável encontrada para esse filtro.</span><button class="bs" type="button" onclick="clearVarFilter()">Limpar filtros</button></div></td></tr>';
+  const q=($('varSearch')?.value||'').trim().toLowerCase(),cat=$('varCat')?.value||'all';
+  const rows=VARS.filter(v=>(cat==='all'||v[6]===cat)&&(!q||v.slice(0,6).join(' ').toLowerCase().includes(q)));
+  $('varCount').textContent=`${rows.length} de ${VARS.length} variáveis`;
+  $('varTbl').innerHTML=rows.map(v=>`<tr><td class="sym">${eq(v[0])}</td><td><b>${v[1]}</b></td><td class="math var-eq">${eq(v[2])}</td><td class="si">${v[3]}</td><td class="num">${v[4]}</td><td>${eq(v[5])}</td></tr>`).join('')||'<tr><td colspan="6"><div class="empty-state"><span>Nenhuma variável encontrada para esse filtro.</span><button class="bs" type="button" onclick="clearVarFilter()">Limpar filtros</button></div></td></tr>';
 }
 function hideGabarito(hideDiag=false){
-$('ansCrit').style.display='none';$('ansSteps').style.display='none';
-if(hideDiag){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
+  $('ansCrit').style.display='none';$('ansSteps').style.display='none';
+  if(hideDiag){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
 }
