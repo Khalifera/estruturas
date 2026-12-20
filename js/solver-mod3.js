@@ -1,10 +1,11 @@
 function rM3(){
 const t=$('m3T').value,w=$('m3F');hideGabarito();setProbe(null);
+const act=fn=>`<div class="ctrl-actions"><button class="bp" onclick="${fn}(false)">Calcular</button><button class="ba" onclick="sortM3()">Sortear</button></div>`;
 if(t==='flex'){
-w.innerHTML=`<label>Preset Comercial<select id="sPre" onchange="applyPreset()"><option value="custom">Personalizado</option><option value="c2050">Viga Concreto 20×50 cm</option><option value="w200">Perfil W 200×35,9 (Aço)</option><option value="w310">Perfil W 310×52,0 (Aço)</option><option value="t250">Seção T 200×250 mm</option><option value="u250">Perfil U 150×250 mm</option></select></label><label>Seção<select id="sT" onchange="togS()"><option value="ret">Retangular</option><option value="T">Seção T</option><option value="I">Seção I</option><option value="U">Seção U (Canal)</option></select></label><label>M (kN·m)<input id="sM" type="number" step="5" value="24"/></label><label>N (kN)<input id="sN" type="number" step="10" value="-180"/></label><label>V (kN)<input id="sV" type="number" step="5" value="90"/></label><label id="lB">b (mm)<input id="sB" type="number" step="10" value="200"/></label><label id="lH">h (mm)<input id="sH" type="number" step="10" value="300"/></label><label id="lBf" style="display:none">bf (mm)<input id="sBf" type="number" value="200"/></label><label id="lTf" style="display:none">tf (mm)<input id="sTf" type="number" value="30"/></label><label id="lTw" style="display:none">tw (mm)<input id="sTw" type="number" value="20"/></label><label id="lHw" style="display:none">hw (mm)<input id="sHw" type="number" value="220"/></label><button class="bp" onclick="solveSec(false)">Calcular</button><button class="ba" onclick="sortM3()">Sortear</button>`;
+w.innerHTML=`<label>Preset Comercial<select id="sPre" onchange="applyPreset()"><option value="custom">Personalizado</option><option value="c2050">Viga Concreto 20×50 cm</option><option value="w200">Perfil W 200×35,9 (Aço)</option><option value="w310">Perfil W 310×52,0 (Aço)</option><option value="t250">Seção T 200×250 mm</option><option value="u250">Perfil U 150×250 mm</option></select></label><label>Seção<select id="sT" onchange="togS()"><option value="ret">Retangular</option><option value="T">Seção T</option><option value="I">Seção I</option><option value="U">Seção U (Canal)</option></select></label><label>M (kN·m)<input id="sM" type="number" step="5" value="24"/></label><label>N (kN)<input id="sN" type="number" step="10" value="-180"/></label><label>V (kN)<input id="sV" type="number" step="5" value="90"/></label><label id="lB">b (mm)<input id="sB" type="number" step="10" value="200"/></label><label id="lH">h (mm)<input id="sH" type="number" step="10" value="300"/></label><label id="lBf" style="display:none">bf (mm)<input id="sBf" type="number" value="200"/></label><label id="lTf" style="display:none">tf (mm)<input id="sTf" type="number" value="30"/></label><label id="lTw" style="display:none">tw (mm)<input id="sTw" type="number" value="20"/></label><label id="lHw" style="display:none">hw (mm)<input id="sHw" type="number" value="220"/></label>`+act('solveSec');
 solveSec(false);
 }else{
-w.innerHTML=`<label>Eixo<select id="tT" onchange="togTor()"><option value="mac">Maciço</option><option value="vaz">Vazado</option></select></label><label>d_e (mm)<input id="tDe" type="number" value="60"/></label><label id="lDi" style="display:none">d_i (mm)<input id="tDi" type="number" value="40"/></label><label>T (kN·m)<input id="tTr" type="number" step=".2" value="1.8"/></label><label>L (m)<input id="tL" type="number" step=".5" value="2"/></label><label>G (GPa)<input id="tG" type="number" value="80"/></label><button class="bp" onclick="solveTor(false)">Calcular</button><button class="ba" onclick="sortM3()">Sortear</button>`;
+w.innerHTML=`<label>Eixo<select id="tT" onchange="togTor()"><option value="mac">Maciço</option><option value="vaz">Vazado</option></select></label><label>d_e (mm)<input id="tDe" type="number" value="60"/></label><label id="lDi" style="display:none">d_i (mm)<input id="tDi" type="number" value="40"/></label><label>T (kN·m)<input id="tTr" type="number" step=".2" value="1.8"/></label><label>L (m)<input id="tL" type="number" step=".5" value="2"/></label><label>G (GPa)<input id="tG" type="number" value="80"/></label>`+act('solveTor');
 solveTor(false);
 }
 }
@@ -56,7 +57,7 @@ if(!tr){
 out+=S.ln(cx-78,yLN,cx+78,yLN,'#22c55e',1.8,'5 3')+S.txt(cx,yBot+20,`LN: ȳ = ${yB.toFixed(1)} mm`,'#22c55e',10);
 const ax=385,maxS=Math.max(1,Math.abs(sS),Math.abs(sI)),xS=ax+(sS/maxS)*70,xI=ax+(sI/maxS)*70;
 out+=S.ln(ax,yTop,ax,yBot,'#475569',1.6)+`<polygon points="${ax},${yTop} ${xS.toFixed(1)},${yTop} ${xI.toFixed(1)},${yBot} ${ax},${yBot}" fill="rgba(245,158,11,.18)" stroke="#f59e0b" stroke-width="2"/>`;
-out+=S.txt(xS,yTop-6,`σ_sup=${sS.toFixed(1)}`,sS<0?'#f43f5e':'#22c55e',10)+S.txt(xI,yBot+16,`σ_inf=${sI.toFixed(1)}`,sI<0?'#f43f5e':'#22c55e',10)+S.txt(ax,yTop-20,'σ(y) [MPa]','#f59e0b',10);
+out+=S.txt(xS,yTop-6,`σ sup=${sS.toFixed(1)}`,sS<0?'#f43f5e':'#22c55e',10)+S.txt(xI,yBot+16,`σ inf=${sI.toFixed(1)}`,sI<0?'#f43f5e':'#22c55e',10)+S.txt(ax,yTop-20,'σ(y) [MPa]','#f59e0b',10);
 const ax2=585,tauMaxPlot=Math.max(0.01,tau);
 const yCuts=[];for(let i=0;i<=60;i++)yCuts.push((i/60)*H);
 parts.forEach(p=>{if(p.y0>0&&p.y0<H)yCuts.push(p.y0-1e-3,p.y0+1e-3);if(p.y1>0&&p.y1<H)yCuts.push(p.y1-1e-3,p.y1+1e-3);});
@@ -68,7 +69,7 @@ const ty=Math.max(0,(V*1000*Math.abs(Qy))/(Ix*tp.b));
 return`${(ax2+(ty/tauMaxPlot)*115).toFixed(1)},${(yBot-yc*sc).toFixed(1)}`;
 });
 out+=S.ln(ax2,yTop,ax2,yBot,'#475569',1.6)+`<polygon points="${ax2},${yBot} ${tPts.join(' ')} ${ax2},${yTop}" fill="rgba(56,189,248,.18)" stroke="#38bdf8" stroke-width="2.2"/>`;
-out+=S.ln(ax2,yLN,ax2+115,yLN,'#22c55e',1.4,'4 3')+S.txt(ax2+60,yTop-20,'τ(y) Jourawski [MPa]','#38bdf8',10)+S.txt(ax2+118,yLN+4,`τ_max=${tau.toFixed(2)}`,'#22c55e',10,'start');
+out+=S.ln(ax2,yLN,ax2+115,yLN,'#22c55e',1.4,'4 3')+S.txt(ax2+60,yTop-20,'τ(y) Jourawski [MPa]','#38bdf8',10)+S.txt(ax2+118,yLN+4,`τ máx=${tau.toFixed(2)}`,'#22c55e',10,'start');
 }else out+=S.txt(490,125,'Diagramas σ(y) e τ(y) ocultos (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
 $('ansCrit').innerHTML=eq(`<div class="math">A = <b>${(A/100).toFixed(2)} cm²</b> | ȳ = <b>${yB.toFixed(2)} mm</b> | I_x = <b>${(Ix/1e4).toFixed(2)} cm⁴</b><br>σ_sup = <b>${sS.toFixed(2)} MPa</b> | σ_inf = <b>${sI.toFixed(2)} MPa</b> | τ_max (b_LN = ${bLN} mm) = <b>${tau.toFixed(2)} MPa</b></div>`);
@@ -89,10 +90,10 @@ const rE=68,rI=rE*(di/de);
 let out=S.txt(16,20,'TORÇÃO EM EIXO CIRCULAR — SEÇÃO E PERFIL LINEAR τ(r)','#38bdf8',11.5,'start',700);
 out+=`<circle cx="220" cy="132" r="${rE}" fill="rgba(56,189,248,.2)" stroke="#38bdf8" stroke-width="2.5"/>`;
 if(di>0)out+=`<circle cx="220" cy="132" r="${rI.toFixed(1)}" fill="#0d1320" stroke="#38bdf8" stroke-width="2"/>`;
-out+=S.mom(220,132,T,'#f43f5e')+S.txt(220,218,`d_e=${de}mm${di?` | d_i=${di}mm`:''}`,'#94a3b8',10.5);
+out+=S.mom(220,132,T,'#f43f5e')+S.txt(220,218,`de=${de}mm${di?` | di=${di}mm`:''}`,'#94a3b8',10.5);
 if(!tr){
 out+=S.ln(410,132,620,132,'#475569',1.4,'4 4')+`<polygon points="410,132 590,64 590,132" fill="rgba(245,158,11,.2)" stroke="#f59e0b" stroke-width="2.2"/>`;
-out+=S.txt(590,54,`τ_max = ${tau.toFixed(2)} MPa`,'#f59e0b',11)+S.txt(515,175,`Ângulo de torção φ = ${(phi*180/Math.PI).toFixed(2)}° (${phi.toFixed(4)} rad)`,'#22c55e',11);
+out+=S.txt(590,54,`τ máx = ${tau.toFixed(2)} MPa`,'#f59e0b',11)+S.txt(515,175,`Ângulo de torção φ = ${(phi*180/Math.PI).toFixed(2)}° (${phi.toFixed(4)} rad)`,'#22c55e',11);
 }else out+=S.txt(520,132,'Resultados ocultos (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
 $('ansCrit').innerHTML=eq(`<div class="math">J = <b>${(J/1e4).toFixed(2)} cm⁴</b> | τ_max = <b>${tau.toFixed(2)} MPa</b> | φ = <b>${(phi*180/Math.PI).toFixed(2)}°</b></div>`);

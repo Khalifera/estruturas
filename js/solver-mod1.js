@@ -92,7 +92,7 @@ out+=S.dim(x0,pxB,215,`L = ${L} m`)+(bal>0&&tB==='rolete'?S.dim(pxB,x1,215,`c = 
 if(!tr){
 out+=S.arr(x0,yB+54,x0,yB+26,'#22c55e',2)+S.txt(x0,yB+66,`Ay=${Ay.toFixed(1)}`,'#22c55e',10.5);
 if(tB==='rolete')out+=S.arr(pxB,yB+54,pxB,yB+26,'#22c55e',2)+S.txt(pxB,yB+66,`By=${By.toFixed(1)}`,'#22c55e',10.5);
-if(tA==='engaste'&&Math.abs(Ma)>1e-3)out+=S.txt(x0-14,yB-36,`M_A=${Ma.toFixed(1)}`,'#f43f5e',10.5,'end');
+if(tA==='engaste'&&Math.abs(Ma)>1e-3)out+=S.txt(x0-14,yB-36,`MA=${Ma.toFixed(1)}`,'#f43f5e',10.5,'end');
 }else out+=S.txt(x0,yB+40,'A (0)','#94a3b8',10.5)+(tB==='rolete'?S.txt(pxB,yB+40,`B (${L}m)`,'#94a3b8',10.5):'');
 svg.innerHTML=out;
 const crit=[0,Ltot];if(tB==='rolete'&&L<Ltot)crit.push(L);if(hasP1)crit.push(a1);if(hasP2)crit.push(a2);if(hasM)crit.push(xM);if(hasQ)crit.push(x1q,x2q);
@@ -117,7 +117,7 @@ return{val:yM*1000,th:th*1000,txt:`y = ${(yM*1000).toFixed(2)} mm`};
 let dMax={x:0,y:0};
 for(let i=0;i<=Nint;i++){const xi=i*dxE,yi=evalDef(xi).val;if(Math.abs(yi)>Math.abs(dMax.y))dMax={x:xi,y:yi};}
 const thA=evalDef(0).th,thB=evalDef(L).th;
-plotExtra(`LINHA ELÁSTICA y(x) [mm] (EI = ${EI.toLocaleString('pt-BR')} kN·m²) • δ_max = ${dMax.y.toFixed(2)} mm (x=${dMax.x.toFixed(2)} m) | θ_A = ${thA.toFixed(2)} mrad | θ_B = ${thB.toFixed(2)} mrad`,'#22c55e',Ltot,x0,x1,xs,evalDef,marks,false);
+plotExtra(`LINHA ELÁSTICA y(x) [mm] (EI = ${EI.toLocaleString('pt-BR')} kN·m²) • δ máx = ${dMax.y.toFixed(2)} mm (x=${dMax.x.toFixed(2)} m) | θA = ${thA.toFixed(2)} mrad | θB = ${thB.toFixed(2)} mrad`,'#22c55e',Ltot,x0,x1,xs,evalDef,marks,false);
 if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
 const mCheckB=-Ma-Ay*L+Qtr*(L-xCG)+(hasP1?P1*(L-a1):0)+(hasP2?P2*(L-a2):0)-(hasM?M0:0);
 st.push(['Passo 4 — Prova Real de Equilíbrio (ΣM_B = 0)',`ΣM_B = −M_A − A_y·L + Q·(L − x_CG)${hasP1?' + P_1·(L−a_1)':''}${hasP2?' + P_2·(L−a_2)':''}${hasM?' − M_0':''} = <b>${Math.abs(mCheckB)<1e-2?'0,00 ✓':mCheckB.toFixed(2)}</b>`]);
@@ -151,7 +151,7 @@ $('valMsg').innerHTML=eq(tr?'MODO TREINO L.I. (Müller-Breslau) — Calcule o pi
 const x0=75,x1=685,yB=136,toX=x=>x0+(x/Ltot)*(x1-x0);
 let out=S.txt(16,20,'LINHAS DE INFLUÊNCIA (MÜLLER-BRESLAU) — CARGA UNITÁRIA P = 1 MÓVEL','#38bdf8',11.5,'start',700);
 out+=S.ln(x0,yB,x1,yB,'#e6edf7',5.5)+S.sup(toX(xA),yB,'pino')+S.sup(toX(xB),yB,'rolete');
-out+=S.ln(toX(xSg),65,toX(xSg),yB+18,'#f59e0b',2.2,'5 3')+S.txt(toX(xSg),56,`Seção S (x_S = ${xS} m)`,'#f59e0b',11);
+out+=S.ln(toX(xSg),65,toX(xSg),yB+18,'#f59e0b',2.2,'5 3')+S.txt(toX(xSg),56,`Seção S (xS = ${xS} m)`,'#f59e0b',11);
 out+=S.arr(toX(xSg),78,toX(xSg),yB-5,'#22c55e',2.4)+S.txt(toX(xSg)+10,94,'P = 1 (móvel)','#22c55e',10.5,'start');
 if(c1>0)out+=S.dim(x0,toX(xA),212,`c₁=${c1}m`);
 out+=S.dim(toX(xA),toX(xB),212,`L=${L}m`);
@@ -159,7 +159,7 @@ if(c2>0)out+=S.dim(toX(xB),x1,212,`c₂=${c2}m`);
 $('mainSvg').innerHTML=out;
 const xs=mkXs(Ltot,[xA,xSg,xB]),marks=[[xA,'Apoio A'],[xSg,'Seção S'],[xB,'Apoio B']];
 plotVM(Ltot,x0,x1,xs,x=>({V:evalVS(x),M:evalMS(x)}),'x',marks);
-plotExtra(`L.I. REAÇÃO R_A(x) [adim.] • Em A: +1,00 | Em B: 0,00${c1>0?` | Ponta esq.: +${evalRA(0).toFixed(2)}`:''}${c2>0?` | Ponta dir.: ${evalRA(Ltot).toFixed(2)}`:''}`,'#22c55e',Ltot,x0,x1,xs,x=>({val:evalRA(x),txt:`R_A = ${evalRA(x).toFixed(3)}`}),marks,true);
+plotExtra(`L.I. REAÇÃO RA(x) [adim.] • Em A: +1,00 | Em B: 0,00${c1>0?` | Ponta esq.: +${evalRA(0).toFixed(2)}`:''}${c2>0?` | Ponta dir.: ${evalRA(Ltot).toFixed(2)}`:''}`,'#22c55e',Ltot,x0,x1,xs,x=>({val:evalRA(x),txt:`R_A = ${evalRA(x).toFixed(3)}`}),marks,true);
 if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
 $('ansCrit').innerHTML=eq(`<div class="math">L.I. M_S: Pico em S = <b>+${msMax.toFixed(3)} m</b> | Bal. esq. = ${msMinL.toFixed(3)} m | Bal. dir. = ${msMinR.toFixed(3)} m<br>L.I. V_S: Salto em S de <b>${vsNeg.toFixed(3)}</b> para <b>+${vsPos.toFixed(3)}</b> (Δ = 1,00)<br>Envoltória (P=${Pm} kN + q=${qm} kN/m): M_S,max = <b>+${MenvMax.toFixed(2)} kN·m</b> | M_S,min = <b>${MenvMin.toFixed(2)} kN·m</b></div>`);
 $('ansSteps').innerHTML=stepsHtml([

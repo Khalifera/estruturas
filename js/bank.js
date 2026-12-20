@@ -124,6 +124,7 @@ else{tog('exSol');}
 function openLes(i){
 les=i;const l=MODS.find(x=>x.id===mod).lessons[i];
 document.querySelectorAll('#lessonBar .lp').forEach((b,k)=>b.classList.toggle('on',k===i));
+if(typeof setStudyPane==='function')setStudyPane('concept');
 $('lTitle').innerHTML=eq(l.t);$('lSvg').innerHTML=l.svg;$('lBody').innerHTML=eq(l.b);
 $('fBox').innerHTML=renderFormulaCards(l.f);
 $('sList').innerHTML=l.s.map(x=>`<li>${eq(x)}</li>`).join('');

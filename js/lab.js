@@ -506,7 +506,7 @@ if(r.isColOnly){
 const cr=sol.colRes.find(c=>Math.abs(c.x-r.x)<1e-3);
 const colH=cr?Math.max(48,Math.min(92,cr.h*20)):60;
 const yLbl=yB+colH+32;
-const mTxt=cr&&Math.abs(cr.Mtop)>0.05?` | M_nó=${cr.Mtop.toFixed(1)}`:'';
+const mTxt=cr&&Math.abs(cr.Mtop)>0.05?` | Mnó=${cr.Mtop.toFixed(1)}`:'';
 out+=S.txt(px,yLbl,`N=${(-r.Ry).toFixed(1)}${mTxt}`,'#22c55e',9.4);
 }else{
 const ryTxt=r.isSpringOnly?`X=${r.Ry.toFixed(1)}`:`R=${r.Ry.toFixed(1)}`;
@@ -583,8 +583,8 @@ return{val:yM*1000,txt:`y = ${(yM*1000).toFixed(2)} mm`};
 };
 let dMax={x:0,y:0};
 for(let i=0;i<=200;i++){const xi=(i/200)*L,yi=evalDef(xi).val;if(Math.abs(yi)>Math.abs(dMax.y))dMax={x:xi,y:yi};}
-const latTxt=LAB.columns.length?` | Δ_H = ${sol.uHMm.toFixed(2)} mm`:'';
-plotExtra(`LINHA ELÁSTICA y(x) [mm] • δ_max = ${dMax.y.toFixed(2)} mm (x = ${dMax.x.toFixed(2)} m)${latTxt}`,'#22c55e',L,LAB_X0,LAB_X1,xs,evalDef,marks,false);
+const latTxt=LAB.columns.length?` | ΔH = ${sol.uHMm.toFixed(2)} mm`:'';
+plotExtra(`LINHA ELÁSTICA y(x) [mm] • δ máx = ${dMax.y.toFixed(2)} mm (x = ${dMax.x.toFixed(2)} m)${latTxt}`,'#22c55e',L,LAB_X0,LAB_X1,xs,evalDef,marks,false);
 const reacStr=sol.reacs.map((r,i)=>r.isSpringOnly?`X_mola(${r.x.toFixed(1)}m) = ${r.Ry.toFixed(2)} kN [u=${r.uMm.toFixed(2)} mm]`:`${r.isColOnly?'R_pilar':'R_'+(i+1)}(${r.x.toFixed(1)}m) = ${r.Ry.toFixed(2)} kN${r.hasEng?`, M_${i+1} = ${(-r.Rm).toFixed(2)} kN·m`:''}`).join(' | ');
 vm.className='val-banner '+(hasHoriz?'ok':'wn');
 vm.innerHTML=eq(`${clsTxt}${hasHoriz?'':' (sem trava horizontal)'} • ${reacStr}`);
