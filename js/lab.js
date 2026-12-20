@@ -137,33 +137,33 @@ const wrap=$('labChips');if(!wrap)return;
 const chips=[];
 LAB.supports.forEach(s=>{
 const on=LAB.sel&&LAB.sel.k==='s'&&LAB.sel.id===s.id;
-const lbl=s.type==='mola'?`〰 Mola k=${s.k||5000} @ ${s.x.toFixed(1)}m`:`△ ${s.type[0].toUpperCase()+s.type.slice(1)} @ ${s.x.toFixed(1)}m`;
+const lbl=s.type==='mola'?`Mola k=${s.k||5000} @ ${s.x.toFixed(1)}m`:`${s.type[0].toUpperCase()+s.type.slice(1)} @ ${s.x.toFixed(1)}m`;
 chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('s',${s.id})">${lbl}</button>`);
 });
 LAB.columns.forEach(c=>{
 const on=LAB.sel&&LAB.sel.k==='c'&&LAB.sel.id===c.id;
 const ct=c.type==='eng'?'Eng':c.type==='pino'?'Pino':'Biela';
 const wt=Math.abs(c.w||0)>1e-3?` w=${c.w}`:'';
-chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('c',${c.id})">▮ Pilar(${ct}) h=${c.h}m${wt} @ ${c.x.toFixed(1)}m</button>`);
+chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('c',${c.id})">Pilar(${ct}) h=${c.h}m${wt} @ ${c.x.toFixed(1)}m</button>`);
 });
 LAB.hinges.forEach(h=>{
 const on=LAB.sel&&LAB.sel.k==='h'&&LAB.sel.id===h.id;
-chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('h',${h.id})">○ Rótula @ ${h.x.toFixed(1)}m</button>`);
+chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('h',${h.id})">Rótula @ ${h.x.toFixed(1)}m</button>`);
 });
 LAB.forces.forEach(f=>{
 const on=LAB.sel&&LAB.sel.k==='p'&&LAB.sel.id===f.id;
-chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('p',${f.id})">⬇ P=${f.P}kN @ ${f.x.toFixed(1)}m</button>`);
+chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('p',${f.id})">P=${f.P}kN @ ${f.x.toFixed(1)}m</button>`);
 });
 LAB.dists.forEach(d=>{
 const on=LAB.sel&&LAB.sel.k==='q'&&LAB.sel.id===d.id;
 const lbl=Math.abs(d.q1-d.q2)<1e-3?`${d.q1}`:`${d.q1}→${d.q2}`;
-chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('q',${d.id})">▬ q=${lbl} [${d.x1.toFixed(1)}–${d.x2.toFixed(1)}m]</button>`);
+chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('q',${d.id})">q=${lbl} [${d.x1.toFixed(1)}–${d.x2.toFixed(1)}m]</button>`);
 });
 LAB.moments.forEach(m=>{
 const on=LAB.sel&&LAB.sel.k==='m'&&LAB.sel.id===m.id;
-chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('m',${m.id})">↻ M=${m.M>0?'+':''}${m.M} @ ${m.x.toFixed(1)}m</button>`);
+chips.push(`<button type="button" class="lab-chip ${on?'on':''}" onclick="selLab('m',${m.id})">M=${m.M>0?'+':''}${m.M} @ ${m.x.toFixed(1)}m</button>`);
 });
-wrap.innerHTML=chips.length?chips.join(''):'<span style="font-size:12px;color:var(--mt)">Viga vazia — use os botões acima do desenho.</span>';
+wrap.innerHTML=chips.length?chips.join(''):'<span style="font-size:12px;color:var(--mt)">Viga vazia — use a barra acima do desenho.</span>';
 }
 function renderLabSide(){
 const w=$('m1F');if(!w)return;
@@ -178,13 +178,13 @@ insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>${it.type==='mola'?'A
 ${it.type==='mola'?`<label class="ctrl-full">Rigidez da Mola k (kN/m)<input id="lsK" type="number" step="500" min="10" value="${it.k||5000}" oninput="updLabSelField()"/></label>`:''}
 </div></div>`;
 }else if(k==='c'){
-insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Pilar de Apoio Selecionado</span><button type="button" class="lab-btn dg" style="padding:3px 7px" onclick="delLabSel()">Remover</button></div>
+insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Pilar de Apoio</span><button type="button" class="lab-btn dg" style="padding:3px 7px" onclick="delLabSel()">Remover</button></div>
 <div class="ctrl-grid"><label>Posição x (m)<input id="lsX" type="number" step="${LAB.snap}" min="0" max="${LAB.L}" value="${it.x}" oninput="updLabSelField()"/></label>
 <label>Altura h (m)<input id="lsCH" type="number" step="0.5" min="1" max="12" value="${it.h||3}" oninput="updLabSelField()"/></label>
-<label class="ctrl-full">Vínculo do Pilar<select id="lsCT" onchange="updLabSelField()"><option value="pino" ${it.type==='pino'?'selected':''}>Base Rotulada (Pino + Nó Rígido)</option><option value="eng" ${it.type==='eng'?'selected':''}>Base Engastada (Engaste + Nó Rígido)</option><option value="biela" ${it.type==='biela'?'selected':''}>Biela / Biarticulado (Rótula Topo+Base)</option></select></label>
-<label>Força H topo (kN, →+)<input id="lsCHf" type="number" step="2" value="${it.H||0}" oninput="updLabSelField()"/></label>
-<label>Carga lat. w (kN/m, →+)<input id="lsCW" type="number" step="1" value="${it.w||0}" oninput="updLabSelField()"/></label>
-<label class="ctrl-full">Rigidez EI_p do Pilar (kN·m²)<input id="lsCEI" type="number" step="5000" min="100" value="${it.EIp||30000}" oninput="updLabSelField()"/></label>
+<label class="ctrl-full">Vínculo do Pilar<select id="lsCT" onchange="updLabSelField()"><option value="pino" ${it.type==='pino'?'selected':''}>Base Rotulada (Pino + Nó Rígido)</option><option value="eng" ${it.type==='eng'?'selected':''}>Base Engastada (Engaste + Nó Rígido)</option><option value="biela" ${it.type==='biela'?'selected':''}>Biela / Biarticulado</option></select></label>
+<label>Força H topo (kN)<input id="lsCHf" type="number" step="2" value="${it.H||0}" oninput="updLabSelField()"/></label>
+<label>Vento w (kN/m)<input id="lsCW" type="number" step="1" value="${it.w||0}" oninput="updLabSelField()"/></label>
+<label class="ctrl-full">Rigidez EI_p (kN·m²)<input id="lsCEI" type="number" step="5000" min="100" value="${it.EIp||30000}" oninput="updLabSelField()"/></label>
 </div></div>`;
 }else if(k==='h'){
 insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Rótula Interna (M = 0)</span><button type="button" class="lab-btn dg" style="padding:3px 7px" onclick="delLabSel()">Remover</button></div>
@@ -194,9 +194,9 @@ insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Força Pontual P</spa
 <div class="ctrl-grid"><label>Posição x (m)<input id="lsX" type="number" step="${LAB.snap}" min="0" max="${LAB.L}" value="${it.x}" oninput="updLabSelField()"/></label>
 <label>Valor P (kN, +↓)<input id="lsP" type="number" step="2" value="${it.P}" oninput="updLabSelField()"/></label></div></div>`;
 }else if(k==='m'){
-insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Momento Concentrado M₀</span><button type="button" class="lab-btn dg" style="padding:3px 7px" onclick="delLabSel()">Remover</button></div>
+insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Momento M₀</span><button type="button" class="lab-btn dg" style="padding:3px 7px" onclick="delLabSel()">Remover</button></div>
 <div class="ctrl-grid"><label>Posição x (m)<input id="lsX" type="number" step="${LAB.snap}" min="0" max="${LAB.L}" value="${it.x}" oninput="updLabSelField()"/></label>
-<label>Valor M₀ (kN·m, +hor.)<input id="lsM" type="number" step="5" value="${it.M}" oninput="updLabSelField()"/></label></div></div>`;
+<label>Valor M₀ (kN·m)<input id="lsM" type="number" step="5" value="${it.M}" oninput="updLabSelField()"/></label></div></div>`;
 }else if(k==='q'){
 insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Carga Distribuída q</span><button type="button" class="lab-btn dg" style="padding:3px 7px" onclick="delLabSel()">Remover</button></div>
 <div class="ctrl-grid"><label>Início x₁ (m)<input id="lsX1" type="number" step="${LAB.snap}" min="0" max="${LAB.L}" value="${it.x1}" oninput="updLabSelField()"/></label>
@@ -204,28 +204,27 @@ insp=`<div class="lab-insp"><div class="lab-insp-hd"><span>Carga Distribuída q<
 <label>q₁ esq. (kN/m)<input id="lsQ1" type="number" step="1" value="${it.q1}" oninput="updLabSelField()"/></label>
 <label>q₂ dir. (kN/m)<input id="lsQ2" type="number" step="1" value="${it.q2}" oninput="updLabSelField()"/></label></div></div>`;
 }
-}else{
-insp=`<div class="tip-box" style="padding:9px 11px"><b>Dica:</b> clique em qualquer apoio, pilar, rótula, mola ou carga na viga para editar valores exatos (incluindo carga lateral <b>w</b> no pilar), ou arraste direto com o mouse!</div>`;
 }
-w.innerHTML=`<details class="grp" open><summary>Viga &amp; Grade</summary><div class="grp-body">
+const nTot=LAB.supports.length+LAB.columns.length+LAB.hinges.length+LAB.forces.length+LAB.dists.length+LAB.moments.length;
+w.innerHTML=`${insp}
+<details class="grp" open><summary>Viga &amp; Grade</summary><div class="grp-body">
 <label>Comprimento L (m)<input id="lbL" type="number" step="0.5" min="2" max="30" value="${LAB.L}" onchange="updLabCfg()"/></label>
 <label>Snap (grade)<select id="lbSnap" onchange="updLabCfg()"><option value="0.5" ${LAB.snap===0.5?'selected':''}>0,50 m</option><option value="0.25" ${LAB.snap===0.25?'selected':''}>0,25 m</option><option value="0.1" ${LAB.snap===0.1?'selected':''}>0,10 m</option></select></label>
-<label class="ctrl-full">Rigidez EI da Viga (kN·m²)<input id="lbEI" type="number" step="5000" min="100" value="${LAB.EI}" onchange="updLabCfg()"/></label>
+<label class="ctrl-full">Rigidez EI (kN·m²)<input id="lbEI" type="number" step="5000" min="100" value="${LAB.EI}" onchange="updLabCfg()"/></label>
 </div></details>
-<details class="grp" open><summary>Modelos Prontos (1 clique)</summary><div class="grp-body" style="grid-template-columns:1fr 1fr">
-<button type="button" class="lab-btn" onclick="labPreset('biap')">Biapoiada</button>
-<button type="button" class="lab-btn" onclick="labPreset('bal')">Balanço</button>
-<button type="button" class="lab-btn" onclick="labPreset('pilar_pino')">Pilar(Pino)+Rol.</button>
-<button type="button" class="lab-btn" onclick="labPreset('pilar_eng')">Pilar(Eng)+Rol.</button>
-<button type="button" class="lab-btn" onclick="labPreset('pilar_vento')">Pilar c/ Vento w</button>
-<button type="button" class="lab-btn" onclick="labPreset('gerber')">Viga Gerber</button>
-<button type="button" class="lab-btn" onclick="labPreset('mola')">Apoio Mola k</button>
-<button type="button" class="lab-btn" onclick="labPreset('cont2')">Contínua 2v</button>
-<button type="button" class="lab-btn" onclick="labPreset('cont3')">Contínua 3v</button>
-<button type="button" class="lab-btn dg" onclick="labPreset('clear')">Limpar Cargas</button>
+<details class="grp"><summary>Modelos Prontos</summary><div class="grp-body" style="grid-template-columns:1fr 1fr">
+<button type="button" class="bs" onclick="labPreset('biap')">Biapoiada</button>
+<button type="button" class="bs" onclick="labPreset('bal')">Balanço</button>
+<button type="button" class="bs" onclick="labPreset('pilar_pino')">Pilar(Pino)+Rol.</button>
+<button type="button" class="bs" onclick="labPreset('pilar_eng')">Pilar(Eng)+Rol.</button>
+<button type="button" class="bs" onclick="labPreset('pilar_vento')">Pilar c/ Vento</button>
+<button type="button" class="bs" onclick="labPreset('gerber')">Viga Gerber</button>
+<button type="button" class="bs" onclick="labPreset('mola')">Apoio Mola k</button>
+<button type="button" class="bs" onclick="labPreset('cont2')">Contínua 2v</button>
+<button type="button" class="bs" onclick="labPreset('cont3')">Contínua 3v</button>
+<button type="button" class="bs" style="color:var(--dg)" onclick="labPreset('clear')">Limpar Cargas</button>
 </div></details>
-${insp}
-<details class="grp" open><summary>Itens (${LAB.supports.length} apoios • ${LAB.columns.length} pilares • ${LAB.hinges.length} rótulas)</summary><div class="grp-body" style="display:block"><div id="labChips" class="lab-chips"></div></div></details>`;
+<details class="grp"><summary>Elementos na Viga (${nTot})</summary><div class="grp-body" style="display:block"><div id="labChips" class="lab-chips"></div></div></details>`;
 renderLabChips();
 }
 function solveLinearSys(A,b){
@@ -404,7 +403,7 @@ function drawLabSvg(sol){
 const svg=$('mainSvg');if(!svg)return;
 const L=LAB.L,yB=LAB_YB,x0=LAB_X0,x1=LAB_X1;
 const isSel=(k,id)=>LAB.sel&&LAB.sel.k===k&&LAB.sel.id===id;
-let out=S.txt(16,18,`LABORATÓRIO LIVRE v28.3 (PILARES + VENTO w, GERBER & MOLAS k) — L = ${L.toFixed(1)} m • EI = ${LAB.EI.toLocaleString('pt-BR')} kN·m²`,'#38bdf8',10.8,'start',700);
+let out=S.txt(16,18,`L = ${L.toFixed(1)} m  •  EI = ${LAB.EI.toLocaleString('pt-BR')} kN·m²`,'#94a3b8',10.5,'start',600);
 const stepTick=L<=10?1:(L<=20?2:4);
 for(let xm=0;xm<=L+1e-4;xm+=stepTick){
 const px=labToPx(Math.min(L,xm));
@@ -525,7 +524,7 @@ LAB_LAST_SOL=sol;
 drawLabSvg(sol);
 if(!sol.ok){
 vm.className='val-banner er';
-vm.textContent=sol.reason==='horiz'?'ESTRUTURA HIPOSTÁTICA HORIZONTAL — Há carga lateral (H ou w), mas nenhum apoio ou pilar trava o deslocamento horizontal (só roletes/molas/bielas). Use Pino, Engaste ou Pilar com nó rígido.':'ESTRUTURA HIPOSTÁTICA / MECANISMO INSTÁVEL — Verifique apoios, pilares e rótulas (em vigas Gerber, cada rótula exige +1 reação externa: r = 3 + nº rótulas).';
+vm.textContent=sol.reason==='horiz'?'Estrutura hipostática horizontal — há carga lateral (H ou w) sem trava horizontal. Use Pino, Engaste ou Pilar com nó rígido.':'Estrutura hipostática / mecanismo instável — verifique apoios, pilares e rótulas.';
 setProbe(null);$('shearSvg').innerHTML='';$('momentSvg').innerHTML='';$('extraSvg').style.display='none';
 $('ansCrit').innerHTML='';$('ansSteps').innerHTML='';return;
 }
@@ -536,7 +535,7 @@ const rTot=rSup+rCol;
 const nH=LAB.hinges.filter(h=>h.x>1e-4&&h.x<L-1e-4).length;
 const hasHoriz=LAB.supports.some(s=>s.type==='pino'||s.type==='engaste')||LAB.columns.some(c=>c.type==='pino'||c.type==='eng');
 const g=rTot-3-nH;
-const clsTxt=g===0?(nH>0?'Gerber Isostática':(LAB.columns.length?'Pórtico/Viga-Pilar Isostático':'Isostática')):(g>0?`Hiperestática (grau ${g})`:'Estável verticalmente');
+const clsTxt=g===0?(nH>0?'Gerber Isostática':(LAB.columns.length?'Viga-Pilar Isostática':'Isostática')):(g>0?`Hiperestática (grau ${g})`:'Estável verticalmente');
 const evalFn=x=>{
 let V=0,M=0;
 sol.reacs.forEach(r=>{
@@ -568,9 +567,7 @@ return{V,M};
 };
 const crit=new Set([0,L]);
 sol.baseNodes.forEach(c=>crit.add(c));
-const xs=[];for(let i=0;i<=180;i++)xs.push((i/180)*L);
-crit.forEach(c=>{if(c>1e-5)xs.push(c-1e-5);xs.push(c);if(c<L-1e-5)xs.push(c+1e-5);});
-xs.sort((a,b)=>a-b);
+const xs=mkXs(L,[...crit],180);
 const marks=[
 ...sol.reacs.map((r,i)=>[r.x,r.isColOnly?`Pilar ${i+1}`:(r.isSpringOnly?`Mola k`:`Apoio ${i+1}`)]),
 ...LAB.hinges.filter(h=>h.x>1e-4&&h.x<L-1e-4).map((h,i)=>[h.x,`Rótula R${nH>1?i+1:''}`])
@@ -586,22 +583,22 @@ return{val:yM*1000,txt:`y = ${(yM*1000).toFixed(2)} mm`};
 };
 let dMax={x:0,y:0};
 for(let i=0;i<=200;i++){const xi=(i/200)*L,yi=evalDef(xi).val;if(Math.abs(yi)>Math.abs(dMax.y))dMax={x:xi,y:yi};}
-const latTxt=LAB.columns.length?` | Desl. lateral Δ_H = ${sol.uHMm.toFixed(2)} mm`:'';
-plotExtra(`LINHA ELÁSTICA y(x) [mm] (MEF 1D • EI = ${LAB.EI.toLocaleString('pt-BR')} kN·m²) • δ_max = ${dMax.y.toFixed(2)} mm (x = ${dMax.x.toFixed(2)} m)${latTxt}`,'#22c55e',L,LAB_X0,LAB_X1,xs,evalDef,marks,false);
+const latTxt=LAB.columns.length?` | Δ_H = ${sol.uHMm.toFixed(2)} mm`:'';
+plotExtra(`LINHA ELÁSTICA y(x) [mm] • δ_max = ${dMax.y.toFixed(2)} mm (x = ${dMax.x.toFixed(2)} m)${latTxt}`,'#22c55e',L,LAB_X0,LAB_X1,xs,evalDef,marks,false);
 const reacStr=sol.reacs.map((r,i)=>r.isSpringOnly?`X_mola(${r.x.toFixed(1)}m) = ${r.Ry.toFixed(2)} kN [u=${r.uMm.toFixed(2)} mm]`:`${r.isColOnly?'R_pilar':'R_'+(i+1)}(${r.x.toFixed(1)}m) = ${r.Ry.toFixed(2)} kN${r.hasEng?`, M_${i+1} = ${(-r.Rm).toFixed(2)} kN·m`:''}`).join(' | ');
 vm.className='val-banner '+(hasHoriz?'ok':'wn');
-vm.innerHTML=eq(`${clsTxt}${hasHoriz?'':' (Aviso: só roletes/molas/bielas — sem trava horizontal)'} • ${reacStr}`);
+vm.innerHTML=eq(`${clsTxt}${hasHoriz?'':' (sem trava horizontal)'} • ${reacStr}`);
 const sumRy=sol.reacs.reduce((s,r)=>s+r.Ry,0);
 const sumLoads=LAB.forces.reduce((s,f)=>s+f.P,0)+LAB.dists.reduce((s,d)=>s+0.5*(d.q1+d.q2)*(d.x2-d.x1),0);
 const hasSpr=sol.reacs.some(r=>r.isSpringOnly);
 const rRows=sol.reacs.map((r,i)=>`<tr><td>${r.isSpringOnly?`Mola (k=${r.kSum})`:`${r.isColOnly?'Pilar':'Apoio'} (${r.types.join('+')})`}</td><td>${r.x.toFixed(2)} m</td><td><b>${r.Ry.toFixed(2)} kN</b></td><td>${r.hasEng?`<b>${(-r.Rm).toFixed(2)} kN·m</b>`:'0,00'}</td>${hasSpr?`<td>${r.isSpringOnly?`<b>${r.uMm.toFixed(2)} mm</b>`:'0,00'}</td>`:''}</tr>`).join('');
-const colTbl=sol.colRes.length?`<br><b>Esforços nos Pilares de Apoio (Deslocamento lateral Δ_H = ${sol.uHMm.toFixed(2)} mm):</b><div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>Pilar</th><th>x (m)</th><th>Normal N (kN)</th><th>R_x base (kN)</th><th>V_topo (kN)</th><th>M_topo (kN·m)</th><th>M_base (kN·m)</th></tr></thead><tbody>${sol.colRes.map((c,i)=>`<tr><td>P${i+1} (${c.type}, h=${c.h}m${Math.abs(c.w)>1e-3?`, w=${c.w}`:''})</td><td>${c.x.toFixed(1)}</td><td><b>${c.N.toFixed(2)} ${c.N<0?'(C)':'(T)'}</b></td><td><b>${c.FhBase.toFixed(2)}</b></td><td>${c.Fh.toFixed(2)}</td><td><b>${c.Mtop.toFixed(2)}</b></td><td>${c.Mbase.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:'';
+const colTbl=sol.colRes.length?`<br><b>Esforços nos Pilares (Δ_H = ${sol.uHMm.toFixed(2)} mm):</b><div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>Pilar</th><th>x (m)</th><th>Normal N (kN)</th><th>R_x base (kN)</th><th>V_topo (kN)</th><th>M_topo (kN·m)</th><th>M_base (kN·m)</th></tr></thead><tbody>${sol.colRes.map((c,i)=>`<tr><td>P${i+1} (${c.type}, h=${c.h}m${Math.abs(c.w)>1e-3?`, w=${c.w}`:''})</td><td>${c.x.toFixed(1)}</td><td><b>${c.N.toFixed(2)} ${c.N<0?'(C)':'(T)'}</b></td><td><b>${c.FhBase.toFixed(2)}</b></td><td>${c.Fh.toFixed(2)}</td><td><b>${c.Mtop.toFixed(2)}</b></td><td>${c.Mbase.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:'';
 const hingeCheck=nH>0?'<br>Rótulas internas: '+LAB.hinges.filter(h=>h.x>1e-4&&h.x<L-1e-4).map((h,i)=>{const r=evalFn(h.x);return `R${nH>1?i+1:''}(${h.x.toFixed(1)}m): M = <b>${Math.abs(r.M)<1e-2?'0,00 ✓':r.M.toFixed(2)}</b>, V = <b>${r.V.toFixed(2)} kN</b>`;}).join(' | '):'';
 $('ansCrit').innerHTML=eq(`<div class="math">${reacStr}${hingeCheck}${colTbl}<br>|V|_max = <b>${Math.abs(maxV.V).toFixed(2)} kN</b> (x=${maxV.x.toFixed(2)} m) &nbsp;|&nbsp; |M|_max = <b>${Math.abs(maxM.M).toFixed(2)} kN·m</b> (x=${maxM.x.toFixed(2)} m) &nbsp;|&nbsp; δ_max = <b>${dMax.y.toFixed(2)} mm</b> (x=${dMax.x.toFixed(2)} m)</div>`);
 $('ansSteps').innerHTML=stepsHtml([
-{hd:'Passo 1 — Classificação Estática & Malha (Rigidez Direta MEF 1D + Pilares)',why:'O solver acopla os pilares à viga via rigidez axial inextensível + flexão (4EI/h engastado, 3EI/h rotulado), cargas nodais equivalentes de vento w e deslocabilidade lateral Δ_H.',eq:`Reações r = <b>${rTot}</b> | Rótulas = <b>${nH}</b> ⇒ g = r − 3 − n_rot = <b>${g}</b> (<b>${clsTxt}</b>) | Malha: ${sol.nodes.length} nós (${sol.u.length} GDL)`,phys:LAB.columns.length?'Pilares com nó rígido transferem momento fletor M_topo para a viga (salto no diagrama M(x)) e absorvem carga vertical como compressão N_pilar — com carga lateral w, a parcela de engastamento perfeito (±wh²/12 ou wh²/8) é somada automaticamente!':(nH>0?'Cada rótula interna libera a rotação (M = 0) e reduz o grau hiperestático em 1 — exatamente como na Viga Gerber!':'Adicionar apoios, pilares ou engastes recalcula a estrutura automaticamente.'),physLbl:'Na estrutura'},
-{hd:'Passo 2 — Reações de Apoio, Pilares e Prova Real Vertical (ΣF_y = 0)',why:'Conferimos se a soma das reações verticais (apoios + pilares + molas) fecha exatamente com o peso total aplicado na viga.',eq:`<div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>Elemento</th><th>Posição x</th><th>Reação R_y / X (↑)</th><th>Momento M_eng</th>${hasSpr?'<th>Cedimento u (↓)</th>':''}</tr></thead><tbody>${rRows}</tbody></table></div><br>ΣR_y = <b>${sumRy.toFixed(2)} kN</b> | ΣCargas = <b>${sumLoads.toFixed(2)} kN</b> (Erro = ${Math.abs(sumRy-sumLoads).toFixed(3)} ✓)${hingeCheck}${colTbl}`,phys:'No pilar, o normal N = −R_y (negativo = compressão). Quando há força lateral H, carga distribuída w ou pilar engastado, o momento M_topo entra no nó da viga!',physLbl:'Na estrutura'},
-{hd:'Passo 3 — Esforços Críticos e Linha Elástica',why:'Identifica os pontos mais solicitados de cisalhamento, flexão e deformação da viga que você montou.',eq:`|V|_max = <b>${Math.abs(maxV.V).toFixed(2)} kN</b> (x = ${maxV.x.toFixed(2)} m)<br>|M|_max = <b>${Math.abs(maxM.M).toFixed(2)} kN·m</b> (x = ${maxM.x.toFixed(2)} m)<br>δ_max = <b>${dMax.y.toFixed(2)} mm</b> (x = ${dMax.x.toFixed(2)} m)${latTxt}`,phys:maxM.M>=0?'O maior momento fletor é positivo (tração na fibra inferior).':'O maior momento fletor é negativo (tração na fibra superior — típico de balanços, Gerber, pilares engastados e apoios internos).',physLbl:'Na viga'}
+{hd:'Passo 1 — Classificação Estática & Malha (MEF 1D)',why:'Acopla os pilares à viga via rigidez axial inextensível + flexão, cargas nodais equivalentes de vento w e deslocabilidade lateral Δ_H.',eq:`Reações r = <b>${rTot}</b> | Rótulas = <b>${nH}</b> ⇒ g = r − 3 − n_rot = <b>${g}</b> (<b>${clsTxt}</b>) | Malha: ${sol.nodes.length} nós (${sol.u.length} GDL)`,phys:LAB.columns.length?'Pilares com nó rígido transferem M_topo para a viga (salto em M(x)) e absorvem carga vertical como compressão N_pilar.':(nH>0?'Cada rótula interna libera a rotação (M = 0) e reduz o grau hiperestático em 1.':'Adicionar apoios, pilares ou engastes recalcula a estrutura em tempo real.'),physLbl:'Na estrutura'},
+{hd:'Passo 2 — Reações de Apoio e Prova Real (ΣF_y = 0)',why:'Confere se a soma das reações verticais fecha exatamente com o peso total aplicado na viga.',eq:`<div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>Elemento</th><th>Posição x</th><th>Reação R_y / X (↑)</th><th>Momento M_eng</th>${hasSpr?'<th>Cedimento u (↓)</th>':''}</tr></thead><tbody>${rRows}</tbody></table></div><br>ΣR_y = <b>${sumRy.toFixed(2)} kN</b> | ΣCargas = <b>${sumLoads.toFixed(2)} kN</b> (Erro = ${Math.abs(sumRy-sumLoads).toFixed(3)} ✓)${hingeCheck}${colTbl}`,phys:'No pilar, N = −R_y (negativo = compressão).',physLbl:'Na estrutura'},
+{hd:'Passo 3 — Esforços Críticos e Linha Elástica',why:'Identifica os picos de cisalhamento, flexão e deformação.',eq:`|V|_max = <b>${Math.abs(maxV.V).toFixed(2)} kN</b> (x = ${maxV.x.toFixed(2)} m)<br>|M|_max = <b>${Math.abs(maxM.M).toFixed(2)} kN·m</b> (x = ${maxM.x.toFixed(2)} m)<br>δ_max = <b>${dMax.y.toFixed(2)} mm</b> (x = ${dMax.x.toFixed(2)} m)${latTxt}`,phys:maxM.M>=0?'Maior momento fletor positivo (tração na fibra inferior).':'Maior momento fletor negativo (tração na fibra superior).',physLbl:'Na viga'}
 ]);
 const simF=sol.reacs.slice(0,3).map((r,i)=>({label:r.isSpringOnly?`X_mola (${r.x.toFixed(1)}m)`:`${r.isColOnly?'R_pilar':'R_'+(i+1)} (${r.x.toFixed(1)}m)`,unit:'kN',val:r.Ry}));
 simF.push({label:'|V|_max',unit:'kN',val:Math.abs(maxV.V)},{label:'|M|_max',unit:'kN·m',val:Math.abs(maxM.M)});
