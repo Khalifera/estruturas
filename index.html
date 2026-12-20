@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0e0f12"/>
-<title>Hub de Estruturas — v30</title>
+<title>Hub de Estruturas — v30.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -12,10 +12,10 @@
 </head>
 <body>
 <a href="#mainContent" class="skip-link">Pular para o conteúdo principal</a>
-<div id="navBd" class="nav-bd" onclick="togNav(false)"></div>
+<div id="navBd" class="nav-bd" aria-hidden="true" onclick="togNav(false)"></div>
 
 <!-- Slide-over Module Drawer (clean on desktop & mobile) -->
-<aside id="sideNav" aria-label="Navegação de módulos">
+<aside id="sideNav" aria-label="Navegação de módulos" aria-hidden="true">
   <div class="drawer-hd">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
@@ -24,7 +24,7 @@
       <span class="brand-name">Hub de Estruturas</span>
     </div>
     <button class="icon-btn" type="button" aria-label="Fechar menu" onclick="togNav(false)">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
 
@@ -52,18 +52,18 @@
   <!-- Single slim top command bar -->
   <header class="bar">
     <div class="bar-left">
-      <button class="nav-trigger" type="button" aria-label="Escolher módulo" onclick="togNav(true)">
+      <button id="navTrigger" class="nav-trigger" type="button" aria-label="Escolher módulo" aria-expanded="false" aria-controls="sideNav" onclick="togNav(true)">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <span id="modTag">MÓDULO 1</span>
       </button>
       <span class="bar-sep" aria-hidden="true">/</span>
-      <h1 id="modHeading" class="bar-heading"></h1>
+      <h1 id="modHeading" class="bar-heading">Reações de Apoio e Diagramas (N, V, M) em Vigas</h1>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Áreas do módulo">
-      <button class="tb on" type="button" role="tab" aria-selected="true" id="tStudy" onclick="setTab('study')">Teoria</button>
-      <button class="tb" type="button" role="tab" aria-selected="false" id="tGen" onclick="setTab('gen')">Simulador</button>
-      <button class="tb" type="button" role="tab" aria-selected="false" id="tTools" onclick="setTab('tools')">Ferramentas</button>
+      <button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')">Teoria</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vGen" id="tGen" onclick="setTab('gen')">Simulador</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')">Ferramentas</button>
     </div>
 
     <div class="bar-util">
@@ -83,20 +83,20 @@
 
   <div class="workspace">
     <!-- ==================== TEORIA (EDITORIAL, SEM PAREDE DE CARDS) ==================== -->
-    <section id="vStudy" class="study-wrap">
+    <section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy">
       <div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"></div>
 
       <div class="study-doc">
         <div class="study-head">
-          <h2 id="lTitle"></h2>
+          <h2 id="lTitle">1. Vínculos, Estabilidade Geométrica e DCL</h2>
           <div class="subtabs" role="tablist" aria-label="Seções da lição">
-            <button class="st on" type="button" data-sp="concept" onclick="setStudyPane('concept')">Conceito</button>
-            <button class="st" type="button" data-sp="rules" onclick="setStudyPane('rules')">Fórmulas &amp; Roteiro</button>
-            <button class="st" type="button" data-sp="example" onclick="setStudyPane('example')">Exemplo Resolvido</button>
+            <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp_concept" id="st_concept" data-sp="concept" onclick="setStudyPane('concept')">Conceito</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_rules" id="st_rules" data-sp="rules" onclick="setStudyPane('rules')">Fórmulas &amp; Roteiro</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_example" id="st_example" data-sp="example" onclick="setStudyPane('example')">Exemplo Resolvido</button>
           </div>
         </div>
 
-        <div id="sp_concept" class="study-pane on">
+        <div id="sp_concept" class="study-pane on" role="tabpanel" aria-labelledby="st_concept">
           <svg id="lSvg" class="lsvg" viewBox="0 0 720 175" role="img" aria-label="Esquema ilustrativo da lição"></svg>
           <div class="lb" id="lBody"></div>
           <div class="trap">
@@ -105,7 +105,7 @@
           </div>
         </div>
 
-        <div id="sp_rules" class="study-pane">
+        <div id="sp_rules" class="study-pane" role="tabpanel" aria-labelledby="st_rules">
           <div class="doc-block">
             <h3>Fórmulas &amp; Regras</h3>
             <div class="eq-list" id="fBox"></div>
@@ -116,15 +116,15 @@
           </div>
         </div>
 
-        <div id="sp_example" class="study-pane">
+        <div id="sp_example" class="study-pane" role="tabpanel" aria-labelledby="st_example">
           <div class="doc-block">
             <div class="card-hd">
               <h3>Enunciado</h3>
               <button class="bs" type="button" id="btnExTog" onclick="togExSol()">Mostrar / Ocultar</button>
             </div>
-            <div id="exEn" class="eq-inline" style="line-height:1.65"></div>
-            <svg id="exSvg" class="exsvg" viewBox="0 0 720 230" style="display:none" role="img" aria-label="Diagrama progressivo do exemplo resolvido"></svg>
-            <div id="exNav" class="ex-nav" style="display:none">
+            <div id="exEn" class="eq-inline ex-en"></div>
+            <svg id="exSvg" class="exsvg is-hidden" viewBox="0 0 720 230" role="img" aria-label="Diagrama progressivo do exemplo resolvido"></svg>
+            <div id="exNav" class="ex-nav is-hidden">
               <span id="exStepLbl" class="ex-step-badge">Enunciado (0/3)</span>
               <div class="row">
                 <button class="bs" type="button" id="exPrev" onclick="stepEx(-1)">Anterior</button>
@@ -139,7 +139,7 @@
     </section>
 
     <!-- ==================== SIMULADOR & LAB (CANVAS FULL-WIDTH) ==================== -->
-    <section id="vGen" class="gen-wrap" style="display:none">
+    <section id="vGen" class="gen-wrap is-hidden" role="tabpanel" aria-labelledby="tGen">
       <div class="wb">
         <aside class="wb-side" aria-label="Inspetor de parâmetros">
           <div class="insp-top">
@@ -209,19 +209,19 @@
             <button class="bs" type="button" onclick="tog('ansCrit')">Valores Críticos</button>
             <button class="bs" type="button" onclick="tog('ansSteps')">Passo a Passo</button>
             <button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')">Simulado (±2%)</button>
-            <button class="ghost-btn" type="button" style="margin-left:auto" onclick="openVars()">Guia SI</button>
+            <button class="ghost-btn ml-auto" type="button" onclick="openVars()">Guia SI</button>
           </div>
 
           <div id="simBox" class="sim-box">
             <div class="card-hd">
-              <b style="font-size:var(--fs-xs);color:var(--tx)">Modo Simulado (±2%)</b>
+              <b class="sim-title">Modo Simulado (±2%)</b>
               <div class="row">
-                <button class="bp" type="button" style="padding:5px 11px" onclick="checkSim()">Validar</button>
-                <button class="bs" type="button" style="padding:5px 10px" onclick="clearSim()">Limpar</button>
+                <button class="bp bp-sm" type="button" onclick="checkSim()">Validar</button>
+                <button class="bs bs-sm" type="button" onclick="clearSim()">Limpar</button>
               </div>
             </div>
             <div id="simFields" class="sim-grid"></div>
-            <div id="simMsg" role="status" aria-live="polite" style="font-size:var(--fs-sm);font-weight:600"></div>
+            <div id="simMsg" class="sim-msg" role="status" aria-live="polite"></div>
           </div>
 
           <div id="probeBar" class="probe">
@@ -230,10 +230,10 @@
             <span id="probeOut" class="probe-val"></span>
           </div>
 
-          <div id="diagWrap" class="col" style="gap:10px">
+          <div id="diagWrap" class="col diag-wrap">
             <svg id="shearSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de esforço cortante"></svg>
             <svg id="momentSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de momento fletor"></svg>
-            <svg id="extraSvg" class="dsvg" viewBox="0 0 760 170" style="display:none" role="img" aria-label="Diagrama complementar"></svg>
+            <svg id="extraSvg" class="dsvg is-hidden" viewBox="0 0 760 170" role="img" aria-label="Diagrama complementar"></svg>
           </div>
 
           <div id="ansCrit" class="gab"></div>
@@ -243,30 +243,30 @@
     </section>
 
     <!-- ==================== FERRAMENTAS & QUESTÕES ==================== -->
-    <section id="vTools" class="tools-wrap" style="display:none">
+    <section id="vTools" class="tools-wrap is-hidden" role="tabpanel" aria-labelledby="tTools">
       <div class="tools-nav">
         <div class="tools-title">
           <span id="tmBadge" class="sr-only">FERRAMENTAS</span>
-          <span id="tmSub"></span>
+          <span id="tmSub">Ferramentas &amp; Tabelas</span>
         </div>
-        <div class="subtabs">
-          <button class="st on" type="button" id="bMod" onclick="setScope('mod')">Do Módulo</button>
-          <button class="st" type="button" id="bBank" onclick="setScope('bank')">Questões</button>
-          <button class="st" type="button" id="bVars" onclick="setScope('vars')">Variáveis SI</button>
-          <button class="st" type="button" id="bConv" onclick="setScope('conv')">Conversor</button>
-          <button class="st" type="button" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
+        <div class="subtabs" role="tablist" aria-label="Seções de ferramentas">
+          <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tMod" id="bMod" onclick="setScope('mod')">Do Módulo</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tBank" id="bBank" onclick="setScope('bank')">Questões</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVars" id="bVars" onclick="setScope('vars')">Variáveis SI</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tConv" id="bConv" onclick="setScope('conv')">Conversor</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
         </div>
       </div>
 
-      <div id="tMod" class="col"></div>
+      <div id="tMod" class="col" role="tabpanel" aria-labelledby="bMod"></div>
 
-      <div id="tBank" class="col" style="display:none">
+      <div id="tBank" class="col is-hidden" role="tabpanel" aria-labelledby="bBank">
         <div class="doc-block">
           <div class="card-hd">
             <h3>Banco de Questões (UTFPR • Süssekind • Martha)</h3>
             <span class="meta-count" id="qCount">11 questões</span>
           </div>
-          <div class="row">
+          <div class="row" role="group" aria-label="Filtrar questões por módulo">
             <button class="bs on" type="button" id="qf_all" onclick="renderBank('all')">Todas</button>
             <button class="bs" type="button" id="qf_1" onclick="renderBank('1')">Mód. 1</button>
             <button class="bs" type="button" id="qf_2" onclick="renderBank('2')">Mód. 2</button>
@@ -278,7 +278,7 @@
         </div>
       </div>
 
-      <div id="tVars" class="col" style="display:none">
+      <div id="tVars" class="col is-hidden" role="tabpanel" aria-labelledby="bVars">
         <div class="tip-grid">
           <div class="tip-box"><b>Tensões (Mód. 3–4):</b> use <b>N</b> e <b>mm</b> → resultado direto em <b>MPa</b>.</div>
           <div class="tip-box"><b>Flechas &amp; Hiper. (Mód. 4–5):</b> use <b>kN</b> e <b>m</b> → <b>EI</b> em kN·m² e <b>δ</b> em m.</div>
@@ -289,7 +289,7 @@
             <h3>Dicionário de Variáveis (SI)</h3>
             <span class="meta-count" id="varCount">47 variáveis</span>
           </div>
-          <div class="ctrl-grid" style="grid-template-columns:2fr 1fr">
+          <div class="ctrl-grid vars-filter">
             <label>Buscar<input id="varSearch" type="search" autocomplete="off" placeholder="Ex: P, inércia, MPa, mola, σ…" oninput="renderVars()"/></label>
             <label>Categoria<select id="varCat" onchange="renderVars()">
               <option value="all">Todas</option>
@@ -302,14 +302,14 @@
           </div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th style="width:84px;text-align:center">Símbolo</th><th>Nome</th><th style="width:185px">Fórmula</th><th style="width:105px">SI</th><th style="width:105px">Prova</th><th>Uso</th></tr></thead>
+              <thead><tr><th class="th-sym">Símbolo</th><th>Nome</th><th class="th-eq">Fórmula</th><th class="th-unit">SI</th><th class="th-unit">Prova</th><th>Uso</th></tr></thead>
               <tbody id="varTbl"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <div id="tConv" class="col" style="display:none">
+      <div id="tConv" class="col is-hidden" role="tabpanel" aria-labelledby="bConv">
         <div class="g2e">
           <div class="doc-block">
             <h3>Conversor Universal</h3>
@@ -333,8 +333,8 @@
               <label>Seção<select id="rMode" onchange="togRig()"><option value="rect">Retangular (cm)</option><option value="dir">Direto (I, A)</option></select></label>
               <label id="rLB">b (cm)<input id="rB" type="number" step="2" value="20" oninput="runRig()"/></label>
               <label id="rLH">h (cm)<input id="rH" type="number" step="5" value="50" oninput="runRig()"/></label>
-              <label id="rLI" style="display:none">I (cm⁴)<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/></label>
-              <label id="rLA" style="display:none">A (cm²)<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/></label>
+              <label id="rLI" class="is-hidden">I (cm⁴)<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/></label>
+              <label id="rLA" class="is-hidden">A (cm²)<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/></label>
             </div>
             <div id="rOut" class="res"></div>
           </div>
@@ -348,7 +348,7 @@
         </div>
       </div>
 
-      <div id="tChk" class="col" style="display:none">
+      <div id="tChk" class="col is-hidden" role="tabpanel" aria-labelledby="bChk">
         <div class="doc-block">
           <div class="card-hd">
             <h3>Checklist de Progresso</h3>
@@ -367,7 +367,7 @@
 <dialog id="dlgReset" class="dlg" aria-labelledby="dlgResetTitle">
   <h4 id="dlgResetTitle">Resetar progresso do Checklist?</h4>
   <p>Isso vai desmarcar todos os 10 tópicos concluídos salvos neste navegador.</p>
-  <div class="row" style="justify-content:flex-end">
+  <div class="row dlg-actions">
     <button class="bs" type="button" onclick="$('dlgReset').close()">Cancelar</button>
     <button class="btn-dg" type="button" onclick="confirmRstChk()">Confirmar</button>
   </div>
@@ -376,7 +376,11 @@
 <script>
 function setStudyPane(p){
   document.querySelectorAll('.study-pane').forEach(el=>el.classList.toggle('on',el.id==='sp_'+p));
-  document.querySelectorAll('#vStudy .subtabs .st').forEach(b=>b.classList.toggle('on',b.dataset.sp===p));
+  document.querySelectorAll('#vStudy .subtabs .st').forEach(b=>{
+    const active=b.dataset.sp===p;
+    b.classList.toggle('on',active);
+    b.setAttribute('aria-selected',String(active));
+  });
 }
 </script>
 <script src="js/core.js"></script>
