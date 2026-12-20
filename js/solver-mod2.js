@@ -4,7 +4,7 @@ hideGabarito();setProbe(null);
 const showD=(t==='gerber'||t==='portico'||t==='li_gerber');
 $('btnDiag').style.display=showD?'inline-block':'none';
 $('diagWrap').style.display=showD?'flex':'none';
-const act=fn=>`<button class="bp" onclick="${fn}(false)">Calcular</button><button class="ba" onclick="sortM2()">Sortear</button>`;
+const act=fn=>`<div class="ctrl-actions"><button class="bp" onclick="${fn}(false)">Calcular</button><button class="ba" onclick="sortM2()">Sortear</button></div>`;
 if(t==='gerber'){
 w.innerHTML=inp('gL','L total (m)',10,'.5')+inp('gXr','Rótula x_R (m)',4,'.5')+inp('gXb','Apoio B x_B (m)',6,'.5')+inp('gQs','q_sec (AR)',2,1)+inp('gQp','q_prin (RC)',4,1)+inp('gP','P meio AR (kN)',12,2)+act('solveGerber');
 solveGerber(false);
@@ -49,7 +49,7 @@ if(P>0){const pxP=toX(xR/2);out+=S.arr(pxP,yB-70,pxP,yB-4,'#f59e0b',2.6)+S.txt(p
 out+=S.ln(x0,yB,pxR,yB,'#f59e0b',5)+S.ln(pxR,yB,x1,yB,'#38bdf8',5)+S.sup(x0,yB,'pino')+S.sup(pxB,yB,'rolete')+S.sup(x1,yB,'rolete')+`<circle cx="${pxR}" cy="${yB}" r="6" fill="#0d1320" stroke="#22c55e" stroke-width="2.5"/>`;
 out+=S.txt(pxR,yB-14,'R (M=0)','#22c55e',10.5);
 out+=!tr?(S.txt(x0,yB+40,`Ay=${Ay.toFixed(1)}`,'#22c55e',10.5)+S.txt(pxB,yB+40,`By=${By.toFixed(1)}`,'#22c55e',10.5)+S.txt(x1,yB+40,`Cy=${Cy.toFixed(1)}`,'#22c55e',10.5)):(S.txt(x0,yB+40,'A','#94a3b8',10.5)+S.txt(pxB,yB+40,'B','#94a3b8',10.5)+S.txt(x1,yB+40,'C','#94a3b8',10.5));
-out+=S.dim(x0,pxR,212,`x_R=${xR}m`)+S.dim(pxR,pxB,212,`d_RB=${dRB.toFixed(1)}m`)+S.dim(pxB,x1,212,`d_BC=${dBC.toFixed(1)}m`);
+out+=S.dim(x0,pxR,212,`xR=${xR}m`)+S.dim(pxR,pxB,212,`dRB=${dRB.toFixed(1)}m`)+S.dim(pxB,x1,212,`dBC=${dBC.toFixed(1)}m`);
 $('mainSvg').innerHTML=out;
 const evalFn=x=>{
 if(x<=xR)return{V:Ay-qS*x-(P>0&&x>=xR/2?P:0),M:Ay*x-0.5*qS*x*x-(P>0&&x>xR/2?P*(x-xR/2):0)};
@@ -90,9 +90,9 @@ const bar=(x1,y1,x2,y2,v,nm,ox=0,oy=0)=>S.ln(x1,y1,x2,y2,col(v),3.5,(!tr&&Math.a
 out+=bar(xA,yB,xM,yB,Nab,'AB',0,15)+bar(xM,yB,xC,yB,Nbc,'BC',0,15)+bar(xA,yB,xM,yD,Nad,'AD',-38,-6)+bar(xC,yB,xM,yD,Ncd,'CD',38,-6)+bar(xM,yB,xM,yD,Nbd,'BD',34,0);
 out+=S.sup(xA,yB,'pino')+S.sup(xC,yB,'rolete');
 [[xA,yB,'A'],[xM,yB,'B'],[xC,yB,'C'],[xM,yD,'D']].forEach(([x,y,l])=>out+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#e6edf7"/>`+S.txt(x+(l==='A'?-16:l==='C'?16:0),y+(l==='D'?-12:34),l,'#94a3b8',10.5));
-if(Pd!==0)out+=S.arr(xM,22,xM,yD-6,'#f59e0b',2.5)+S.txt(xM+42,36,`P_D=${Pd} kN`,'#f59e0b',10.5);
-if(Hd!==0)out+=S.arr(xM-55,yD,xM-8,yD,'#38bdf8',2.5)+S.txt(xM-62,yD-8,`H_D=${Hd}`,'#38bdf8',10.5,'end');
-if(Pb!==0)out+=S.arr(xM,yB+6,xM,yB+44,'#f59e0b',2.5)+S.txt(xM,yB+56,`P_B=${Pb}`,'#f59e0b',10.5);
+if(Pd!==0)out+=S.arr(xM,22,xM,yD-6,'#f59e0b',2.5)+S.txt(xM+42,36,`PD=${Pd} kN`,'#f59e0b',10.5);
+if(Hd!==0)out+=S.arr(xM-55,yD,xM-8,yD,'#38bdf8',2.5)+S.txt(xM-62,yD-8,`HD=${Hd}`,'#38bdf8',10.5,'end');
+if(Pb!==0)out+=S.arr(xM,yB+6,xM,yB+44,'#f59e0b',2.5)+S.txt(xM,yB+56,`PB=${Pb}`,'#f59e0b',10.5);
 if(!tr)out+=S.txt(xA-18,yB+26,`Ay=${Ay.toFixed(1)}`,'#22c55e',10,'end')+S.txt(xC+18,yB+26,`Cy=${Cy.toFixed(1)}`,'#22c55e',10,'start');
 const rit=$('trRit')?.value||'none';
 if(rit!=='none'){
@@ -118,15 +118,15 @@ $('valMsg').innerHTML=eq(tr?'MODO TREINO PÓRTICO L — Calcule reações no eng
 const xA=260,yA=200,yB=75,xC=520;
 let out=S.txt(16,20,'PÓRTICO EM L ENGASTADO NA BASE (CARGAS E ESFORÇOS NO NÓ RÍGIDO)','#38bdf8',11.5,'start',700);
 if(qv>0)out+=S.qLoad(xA,xC,yB,qv);
-if(Pc>0)out+=S.arr(xC,26,xC,yB-4,'#f59e0b',2.6)+S.txt(xC+10,42,`P_C=${Pc} kN`,'#f59e0b',10.5,'start');
-if(Hb!==0)out+=S.arr(xA-62,yB,xA-8,yB,'#38bdf8',2.6)+S.txt(xA-68,yB+4,`H_B=${Hb} kN`,'#38bdf8',10.5,'end');
+if(Pc>0)out+=S.arr(xC,26,xC,yB-4,'#f59e0b',2.6)+S.txt(xC+10,42,`PC=${Pc} kN`,'#f59e0b',10.5,'start');
+if(Hb!==0)out+=S.arr(xA-62,yB,xA-8,yB,'#38bdf8',2.6)+S.txt(xA-68,yB+4,`HB=${Hb} kN`,'#38bdf8',10.5,'end');
 out+=S.ln(xA,yA,xA,yB,'#e6edf7',5.5)+S.ln(xA,yB,xC,yB,'#e6edf7',5.5)+S.ln(xA-24,yA,xA+24,yA,'#22c55e',5)+`<circle cx="${xA}" cy="${yB}" r="5" fill="#f59e0b"/>`;
-out+=!tr?(S.txt(xA+12,yB+18,`Nó B: M_B = ${MB.toFixed(1)} kN·m`,'#f59e0b',10.5,'start')+S.txt(xA+12,140,`N_pilar = ${(-Ay).toFixed(1)} kN (C)`,'#f43f5e',10.5,'start')+S.txt(xA+12,yA-8,`Engaste A: M_A = ${MA.toFixed(1)} kN·m | Ay = ${Ay.toFixed(1)} | Ax = ${Ax.toFixed(1)}`,'#22c55e',10.5,'start')):(S.txt(xA-14,yA-6,'A (Engaste)','#94a3b8',10.5,'end')+S.txt(xA+12,yB+18,`B (h=${h}m) | C (Lv=${Lv}m)`,'#94a3b8',10.5,'start'));
+out+=!tr?(S.txt(xA+12,yB+18,`Nó B: MB = ${MB.toFixed(1)} kN·m`,'#f59e0b',10.5,'start')+S.txt(xA+12,140,`Npilar = ${(-Ay).toFixed(1)} kN (C)`,'#f43f5e',10.5,'start')+S.txt(xA+12,yA-8,`Engaste A: MA = ${MA.toFixed(1)} kN·m | Ay = ${Ay.toFixed(1)} | Ax = ${Ax.toFixed(1)}`,'#22c55e',10.5,'start')):(S.txt(xA-14,yA-6,'A (Engaste)','#94a3b8',10.5,'end')+S.txt(xA+12,yB+18,`B (h=${h}m) | C (Lv=${Lv}m)`,'#94a3b8',10.5,'start'));
 $('mainSvg').innerHTML=out;
 const Stot=h+Lv,xs=mkXs(Stot,[h],140);
 const evalFn=s=>{if(s<=h)return{V:Hb,M:MA+Hb*s,extra:`Pilar AB (N = ${(-Ay).toFixed(1)} kN)`};const xv=s-h;return{V:Pc+qv*(Lv-xv),M:-(Pc*(Lv-xv)+0.5*qv*Math.pow(Lv-xv,2)),extra:'Viga BC (N = 0)'};};
 plotVM(Stot,95,675,xs,evalFn,'s',[[h,'Nó rígido B (M contínuo)']]);
-plotExtra(`ESFORÇO NORMAL N(s) [kN] • Pilar AB: N = ${(-Ay).toFixed(2)} kN (Compressão) | Viga BC: N = 0`,'#f43f5e',Stot,95,675,xs,s=>s<=h?{val:-Ay,txt:`N = ${(-Ay).toFixed(2)} kN (C)`}:{val:0,txt:'N = 0 kN'},[[h,'Nó rígido B (V_viga → N_pilar)']],true);
+plotExtra(`ESFORÇO NORMAL N(s) [kN] • Pilar AB: N = ${(-Ay).toFixed(2)} kN (Compressão) | Viga BC: N = 0`,'#f43f5e',Stot,95,675,xs,s=>s<=h?{val:-Ay,txt:`N = ${(-Ay).toFixed(2)} kN (C)`}:{val:0,txt:'N = 0 kN'},[[h,'Nó rígido B (V viga → N pilar)']],true);
 if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
 $('ansCrit').innerHTML=eq(`<div class="math">A_x = <b>${Ax.toFixed(2)} kN</b> | A_y = <b>${Ay.toFixed(2)} kN</b> | N_pilar = <b>${(-Ay).toFixed(2)} kN</b> | M_B = <b>${MB.toFixed(2)} kN·m</b> | M_A = <b>${MA.toFixed(2)} kN·m</b></div>`);
 $('ansSteps').innerHTML=stepsHtml([
@@ -152,11 +152,11 @@ let out=S.txt(16,20,'LINHA DE INFLUÊNCIA EM VIGA GERBER (MÜLLER-BRESLAU)','#38
 out+=S.ln(x0,yB,toX(xR),yB,'#f59e0b',5)+S.ln(toX(xR),yB,x1,yB,'#38bdf8',5)+S.sup(x0,yB,'pino')+S.sup(toX(xB),yB,'rolete')+S.sup(x1,yB,'rolete');
 out+=`<circle cx="${toX(xR)}" cy="${yB}" r="6" fill="#0d1320" stroke="#22c55e" stroke-width="2.5"/>`+S.txt(toX(xR),yB-14,'R (Rótula)','#22c55e',10);
 out+=S.ln(toX(xS),60,toX(xS),yB+20,'#f43f5e',2.2,'5 3')+S.txt(toX(xS),52,`Seção S (${xS}m)`,'#f43f5e',10.5);
-out+=S.dim(x0,toX(xR),212,`x_R=${xR}m`)+S.dim(toX(xR),toX(xB),212,`d_RB=${dRB}m`)+S.dim(toX(xB),x1,212,`d_BC=${dBC}m`);
+out+=S.dim(x0,toX(xR),212,`xR=${xR}m`)+S.dim(toX(xR),toX(xB),212,`dRB=${dRB}m`)+S.dim(toX(xB),x1,212,`dBC=${dBC}m`);
 $('mainSvg').innerHTML=out;
 const xs=mkXs(L,[xR,xB,xS]),marks=[[xR,'Rótula R'],[xB,'Apoio B'],[xS,'Seção S']];
 plotVM(L,x0,x1,xs,x=>({V:evalVS(x),M:evalMS(x)}),'x',marks);
-plotExtra(`L.I. REAÇÃO R_B(x) [adim.] • Em A: 0 | Em R: +${rbAtR.toFixed(2)} | Em B: +1,00 | Em C: 0`,'#22c55e',L,x0,x1,xs,x=>({val:reac(x).By,txt:`R_B = ${reac(x).By.toFixed(3)}`}),marks,true);
+plotExtra(`L.I. REAÇÃO RB(x) [adim.] • Em A: 0 | Em R: +${rbAtR.toFixed(2)} | Em B: +1,00 | Em C: 0`,'#22c55e',L,x0,x1,xs,x=>({val:reac(x).By,txt:`R_B = ${reac(x).By.toFixed(3)}`}),marks,true);
 if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
 const zone=xS<=xR?'trecho secundário AR (L.I. zera em todo o principal RBC!)':(xS<=xB?'balanço RB (L.I. negativa sobre AR e RB, nula em BC)':'vão principal BC (L.I. se estende por toda a viga via rótula R!)');
 $('ansCrit').innerHTML=eq(`<div class="math">Seção S em x_S = ${xS} m ⇒ M_S(S) = <b>${peakM.toFixed(3)} m</b> | M_S(R) = <b>${evalMS(xR).toFixed(3)} m</b><br>L.I. R_B: R_B(A) = 0 | R_B(R) = <b>+${rbAtR.toFixed(3)}</b> | R_B(B) = <b>+1,000</b> | R_B(C) = 0</div>`);

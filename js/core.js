@@ -35,7 +35,7 @@ let SIM_CFG={fields:[],scored:false};
 function getScores(){try{return JSON.parse(localStorage.getItem('hub_est_sim_v18')||'{}')}catch(e){return{}}}
 function updScoreBadge(){
 const sc=getScores()[mod]||{ok:0,tot:0};
-const el=$('simScore');if(el)el.textContent=`Placar Mód. ${mod}: ${sc.ok}/${sc.tot}`;
+const el=$('simScore');if(el)el.textContent=`Placar ${sc.ok}/${sc.tot}`;
 }
 function setSim(fields,openBox=false){
 SIM_CFG={fields,scored:false};
@@ -139,8 +139,8 @@ const yM=90,amp=52;
 const pV=pts.map((p,i)=>`${i?'L':'M'}${p.px.toFixed(1)},${(yM-(p.V/mV)*amp).toFixed(1)}`).join(' ');
 const pM=pts.map((p,i)=>`${i?'L':'M'}${p.px.toFixed(1)},${(yM+(p.M/mM)*amp).toFixed(1)}`).join(' ');
 const mkSvg=marks.map(([mx,ml])=>{const px=x0+(mx/Ltot)*(x1-x0);return S.ln(px,28,px,156,'#475569',1.2,'3 3')+S.txt(px,164,ml,'#94a3b8',9.8)}).join('');
-$('shearSvg').innerHTML=S.txt(16,20,`CORTANTE V(${lbl}) [kN] • |V|_max = ${Math.abs(maxV.V).toFixed(2)} kN (${lbl}=${maxV.x.toFixed(2)} m)`,'#38bdf8',11.5,'start',700)+S.ln(x0,yM,x1,yM,'#475569',1.4,'4 4')+mkSvg+`<path d="${pV} L${x1},${yM} L${x0},${yM} Z" fill="rgba(56,189,248,.14)"/><path d="${pV}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>`;
-$('momentSvg').innerHTML=S.txt(16,20,`MOMENTO M(${lbl}) [kN·m] (fibra tracionada) • |M|_max = ${Math.abs(maxM.M).toFixed(2)} kN·m (${lbl}=${maxM.x.toFixed(2)} m)`,'#f59e0b',11.5,'start',700)+S.ln(x0,yM,x1,yM,'#475569',1.4,'4 4')+mkSvg+`<path d="${pM} L${x1},${yM} L${x0},${yM} Z" fill="rgba(245,158,11,.15)"/><path d="${pM}" fill="none" stroke="#f59e0b" stroke-width="2.4"/>`;
+$('shearSvg').innerHTML=S.txt(16,20,`CORTANTE V(${lbl}) [kN] • |V| máx = ${Math.abs(maxV.V).toFixed(2)} kN (${lbl}=${maxV.x.toFixed(2)} m)`,'#38bdf8',11.5,'start',700)+S.ln(x0,yM,x1,yM,'#475569',1.4,'4 4')+mkSvg+`<path d="${pV} L${x1},${yM} L${x0},${yM} Z" fill="rgba(56,189,248,.14)"/><path d="${pV}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>`;
+$('momentSvg').innerHTML=S.txt(16,20,`MOMENTO M(${lbl}) [kN·m] (fibra tracionada) • |M| máx = ${Math.abs(maxM.M).toFixed(2)} kN·m (${lbl}=${maxM.x.toFixed(2)} m)`,'#f59e0b',11.5,'start',700)+S.ln(x0,yM,x1,yM,'#475569',1.4,'4 4')+mkSvg+`<path d="${pM} L${x1},${yM} L${x0},${yM} Z" fill="rgba(245,158,11,.15)"/><path d="${pM}" fill="none" stroke="#f59e0b" stroke-width="2.4"/>`;
 if($('extraSvg'))$('extraSvg').style.display='none';setProbe({Ltot,x0,x1,eval:evalFn,mV,mM,lbl});
 return {maxV,maxM};
 }

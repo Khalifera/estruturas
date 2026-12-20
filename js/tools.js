@@ -2,34 +2,30 @@ function renderGen(){
 const c=$('gCtrls'),gt=$('gTitle'),bd=$('btnDiag'),dw=$('diagWrap');
 hideGabarito();setProbe(null);
 setLabUi(false);
+gt.textContent="Parâmetros";
 if(mod===1){
-gt.textContent="Módulo 1 — Laboratório Livre (Mini-Ftool), Vigas & Linhas de Influência";
 bd.style.display='inline-block';dw.style.display='flex';
 c.innerHTML=`<label>Modo<select id="m1T" onchange="rM1()"><option value="lab">Laboratório Livre (Arrastar & Soltar)</option><option value="viga">Vigas Clássico (Modo Treino)</option><option value="li">Linhas de Influência (Müller-Breslau)</option></select></label><div id="m1F" class="col" style="gap:10px"></div>`;
 rM1();
 }else if(mod===2){
-gt.textContent="Módulo 2 — Viga Gerber (com Diagramas), Treliça 5 Barras & Pórtico L (com Diagramas)";
 c.innerHTML=`<label>Estrutura<select id="m2T" onchange="rM2()"><option value="gerber">Viga Gerber (Pino+Rótula+2 Roletes)</option><option value="trelica">Treliça Plana (5 Barras)</option><option value="portico">Pórtico Simples em L</option><option value="li_gerber">L.I. em Viga Gerber (Müller-Breslau)</option></select></label><div id="m2F" class="ctrl-grid"></div>`;
 rM2();
 }else if(mod===3){
-gt.textContent="Módulo 3 — Flexão Composta, Cisalhamento (VQ/Ib) & Torção";
 bd.style.display='none';dw.style.display='none';
 c.innerHTML=`<label>Modo<select id="m3T" onchange="rM3()"><option value="flex">Flexão Composta + VQ/Ib</option><option value="tor">Torção (Maciço/Vazado)</option></select></label><div id="m3F" class="ctrl-grid"></div>`;
 rM3();
 }else if(mod===4){
-gt.textContent="Módulo 4 — Círculo de Mohr, Flambagem de Euler & Hooke 3D";
 bd.style.display='none';dw.style.display='none';
 c.innerHTML=`<label>Modo<select id="m4T" onchange="rM4()"><option value="mohr">Círculo de Mohr</option><option value="euler">Flambagem de Euler</option><option value="hooke">Hooke 3D</option></select></label><div id="m4F" class="ctrl-grid"></div>`;
 rM4();
 }else{
-gt.textContent="Módulo 5 — Método dos Deslocamentos [K], Cross (2–3 Vãos), Recalque & Mola";
 c.innerHTML=`<label>Modo<select id="m5T" onchange="rM5()"><option value="desloc">Método dos Deslocamentos — Matriz [K] (g=2)</option><option value="cross">Processo de Cross (2 ou 3 Vãos + Tabela)</option><option value="rec">Recalque de Apoio</option><option value="mola">Apoio Elástico (Mola k)</option></select></label><div id="m5F" class="ctrl-grid"></div>`;
 rM5();
 }
 }
 function renderTools(){
 const m=MODS.find(x=>x.id===mod);
-$('tmBadge').textContent=`FERRAMENTAS DO ${m.tag}`;$('tmSub').textContent=m.title;setScope('mod');
+$('tmBadge').textContent=`FERRAMENTAS DO ${m.tag}`;$('tmSub').textContent=`Ferramentas & Tabelas`;setScope('mod');
 const box=$('tMod');
 if(mod===1){
 const cards=[
@@ -114,14 +110,14 @@ function openResetDlg(){const d=$('dlgReset');if(d&&d.showModal)d.showModal();el
 function confirmRstChk(){try{localStorage.removeItem('hub_est_v15');}catch(e){}document.querySelectorAll('#chkBox input').forEach(b=>b.checked=false);updChk();const d=$('dlgReset');if(d&&d.open)d.close();}
 (function initChk(){
 const sv=getChkStore();
-$('chkBox').innerHTML=CHKS.map(([k,t])=>`<li><label style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="checkbox" data-k="${k}" ${sv[k]?'checked':''}/><span>${eq(t)}</span></label></li>`).join('');
+$('chkBox').innerHTML=CHKS.map(([k,t])=>`<li><label style="flex-direction:row;align-items:center;gap:10px;color:var(--tx);cursor:pointer"><input type="checkbox" data-k="${k}" ${sv[k]?'checked':''}/><span>${eq(t)}</span></label></li>`).join('');
 document.querySelectorAll('#chkBox input').forEach(cb=>cb.addEventListener('change',()=>{const c=getChkStore();c[cb.dataset.k]=cb.checked;try{localStorage.setItem('hub_est_v15',JSON.stringify(c));}catch(e){}updChk()}));
 updChk();
 })();
 function applyTheme(t){
 document.documentElement.setAttribute('data-theme',t);
 const m=$('metaTheme'),l=$('themeLbl');
-if(m)m.setAttribute('content',t==='light'?'#f4f6f9':'#0c0e12');
+if(m)m.setAttribute('content',t==='light'?'#ffffff':'#0e0f12');
 if(l)l.textContent=t==='light'?'Escuro':'Claro';
 try{localStorage.setItem('hub_est_theme_v21',t);}catch(e){}
 }

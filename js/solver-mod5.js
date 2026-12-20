@@ -3,7 +3,7 @@ const t=$('m5T').value,w=$('m5F');hideGabarito();setProbe(null);
 const showD=(t==='cross'||t==='desloc');
 $('btnDiag').style.display=showD?'inline-block':'none';
 $('diagWrap').style.display=showD?'flex':'none';
-const act=fn=>`<button class="bp" onclick="${fn}(false)">Calcular</button><button class="ba" onclick="sortM5()">Sortear</button>`;
+const act=fn=>`<div class="ctrl-actions"><button class="bp" onclick="${fn}(false)">Calcular</button><button class="ba" onclick="sortM5()">Sortear</button></div>`;
 if(t==='desloc'){
 w.innerHTML=inp('dsL1','L₁ (m)',4,'.5')+inp('dsL2','L₂ (m)',5,'.5')+inp('dsL3','L₃ (m)',4,'.5')+inp('dsQ1','q₁ (kN/m)',12,2)+inp('dsQ2','q₂ (kN/m)',16,2)+inp('dsQ3','q₃ (kN/m)',8,2)+inp('dsEI','EI (kN·m²)',60000,5000)+sel('dsExt','Extremos A/D',[['eng','Engastados (4EI/L)'],['apo','Apoiados (3EI/L)']])+act('solveDesloc');
 solveDesloc(false);
@@ -55,12 +55,12 @@ const MA=mAB0+(isEng?2*EI/L1*D1:0),MB=-(mBA0+cE*EI/L1*D1),MC=-(mCB0+2*EI/L2*D1+4
 $('valMsg').className='val-banner '+(tr?'wn':'ok');
 $('valMsg').innerHTML=eq(tr?'MODO TREINO DESLOCAMENTOS (g=2) — Monte {f_0}, [K], ache θ_B, θ_C e superponha os momentos.':`Deslocamentos (g=2) • θ_B = ${(D1*1e3).toFixed(3)} mrad | θ_C = ${(D2*1e3).toFixed(3)} mrad | M_B = ${MB.toFixed(2)} | M_C = ${MC.toFixed(2)} kN·m`);
 const Ltot=L1+L2+L3,x0=65,x3=695,toX=x=>x0+(x/Ltot)*(x3-x0),pxB=toX(L1),pxC=toX(L1+L2),yB=128;
-let out=S.txt(16,20,'MÉTODO DOS DESLOCAMENTOS (CC77E / MARTHA CAP. 6) — g = 2 (θ_B, θ_C)','#38bdf8',11.5,'start',700);
+let out=S.txt(16,20,'MÉTODO DOS DESLOCAMENTOS (CC77E / MARTHA CAP. 6) — g = 2 (θB, θC)','#38bdf8',11.5,'start',700);
 if(q1>0)out+=S.qLoad(x0,pxB,yB,q1);if(q2>0)out+=S.qLoad(pxB,pxC,yB,q2);if(q3>0)out+=S.qLoad(pxC,x3,yB,q3);
 out+=S.ln(x0,yB,x3,yB,'#e6edf7',5)+S.sup(x0,yB,isEng?'engaste':'pino')+S.sup(pxB,yB,'rolete')+S.sup(pxC,yB,'rolete')+S.sup(x3,yB,isEng?'engaste':'rolete');
-out+=S.mom(pxB,yB,1,'#f59e0b')+S.txt(pxB,yB-22,'D₁=θ_B','#f59e0b',10)+S.mom(pxC,yB,1,'#f59e0b')+S.txt(pxC,yB-22,'D₂=θ_C','#f59e0b',10);
+out+=S.mom(pxB,yB,1,'#f59e0b')+S.txt(pxB,yB-22,'D₁=θB','#f59e0b',10)+S.mom(pxC,yB,1,'#f59e0b')+S.txt(pxC,yB-22,'D₂=θC','#f59e0b',10);
 out+=S.dim(x0,pxB,212,`L₁=${L1}m`)+S.dim(pxB,pxC,212,`L₂=${L2}m`)+S.dim(pxC,x3,212,`L₃=${L3}m`);
-if(!tr)out+=S.txt(x0,yB+44,`M_A=${MA.toFixed(1)}`,'#22c55e',10)+S.txt(pxB,yB+44,`M_B=${MB.toFixed(1)}`,'#f43f5e',10.5)+S.txt(pxC,yB+44,`M_C=${MC.toFixed(1)}`,'#f43f5e',10.5)+S.txt(x3,yB+44,`M_D=${MD.toFixed(1)}`,'#22c55e',10);
+if(!tr)out+=S.txt(x0,yB+44,`MA=${MA.toFixed(1)}`,'#22c55e',10)+S.txt(pxB,yB+44,`MB=${MB.toFixed(1)}`,'#f43f5e',10.5)+S.txt(pxC,yB+44,`MC=${MC.toFixed(1)}`,'#f43f5e',10.5)+S.txt(x3,yB+44,`MD=${MD.toFixed(1)}`,'#22c55e',10);
 $('mainSvg').innerHTML=out;
 const spans=[{nm:'AB',L:L1,q:q1,Me:MA,Md:MB},{nm:'BC',L:L2,q:q2,Me:MB,Md:MC},{nm:'CD',L:L3,q:q3,Me:MC,Md:MD}];
 plotVM(Ltot,x0,x3,mkXs(Ltot,[L1,L1+L2]),x=>evalContSpans(spans,x),'x',[[L1,'Apoio B'],[L1+L2,'Apoio C']]);
@@ -129,7 +129,7 @@ acc+=sp.L;
 out+=S.ln(x0,yB,xEnd,yB,'#e6edf7',5)+S.sup(x0,yB,eA?'engaste':'pino')+marks.map(([mx])=>S.sup(toX(mx),yB,'rolete')).join('')+S.sup(xEnd,yB,eD?'engaste':'rolete');
 if(!tr){
 const supXs=[0,...marks.map(m=>m[0]),Ltot];
-moms.forEach(([nm,val],i)=>out+=S.txt(toX(supXs[i]),yB+44,`M_${nm}=${val.toFixed(1)}`,(i===0||i===moms.length-1)?'#22c55e':'#f43f5e',10.2));
+moms.forEach(([nm,val],i)=>out+=S.txt(toX(supXs[i]),yB+44,`M${nm}=${val.toFixed(1)}`,(i===0||i===moms.length-1)?'#22c55e':'#f43f5e',10.2));
 }
 $('mainSvg').innerHTML=out;
 const mStr=moms.map(([nm,v])=>`M_${nm} = ${v.toFixed(2)}`).join(' | ');
@@ -155,7 +155,7 @@ let out=S.txt(16,20,'HIPERESTÁTICA COM RECALQUE DE APOIO (ENGASTE A + ROLETE B 
 if(q>0)out+=S.qLoad(x0,x1,yB,q);
 out+=S.ln(x0,yB,x1,yB,'#475569',1.5,'4 4')+`<path d="M${x0},${yB} C${x0+220},${yB} ${x1-180},${yB+dy} ${x1},${yB+dy}" fill="none" stroke="#f43f5e" stroke-width="3.5"/>`;
 out+=S.sup(x0,yB,'engaste')+S.sup(x1,yB+dy,'rolete')+S.arr(x1+28,yB,x1+28,yB+dy,'#f43f5e',2)+S.txt(x1+36,yB+dy/2+4,`ρ=${(rho*1000).toFixed(0)}mm`,'#f43f5e',10.5,'start');
-if(!tr)out+=S.txt(370,218,`M_A final = ${MA.toFixed(2)} kN·m | R_B final = ${RB.toFixed(2)} kN`,'#22c55e',11.5);
+if(!tr)out+=S.txt(370,218,`MA final = ${MA.toFixed(2)} kN·m | RB final = ${RB.toFixed(2)} kN`,'#22c55e',11.5);
 $('mainSvg').innerHTML=out;
 $('ansCrit').innerHTML=eq(`<div class="math">Sem recalque: M_A0 = ${MA0.toFixed(2)} kN·m, R_B0 = ${RB0.toFixed(2)} kN<br>Com recalque: M_A = <b>${MA.toFixed(2)} kN·m</b> | R_B = <b>${RB.toFixed(2)} kN</b></div>`);
 $('ansSteps').innerHTML=stepsHtml([
@@ -175,7 +175,7 @@ const x0=95,x1=665,yB=118,pxM=x0+(a/L)*(x1-x0);
 let out=S.txt(16,20,'VIGA BIAPOIADA COM APOIO ELÁSTICO INTERMEDIÁRIO (MOLA k)','#38bdf8',11.5,'start',700);
 if(q>0)out+=S.qLoad(x0,x1,yB,q);
 out+=S.ln(x0,yB,x1,yB,'#e6edf7',5)+S.sup(x0,yB,'pino')+S.sup(x1,yB,'rolete')+S.spring(pxM,yB,46);
-out+=S.txt(pxM+18,yB+30,`k=${k} kN/m`,'#22c55e',10.5,'start')+S.dim(x0,pxM,218,`x_m=${a}m`)+S.dim(pxM,x1,218,`${b.toFixed(1)}m`);
+out+=S.txt(pxM+18,yB+30,`k=${k} kN/m`,'#22c55e',10.5,'start')+S.dim(x0,pxM,218,`xm=${a}m`)+S.dim(pxM,x1,218,`${b.toFixed(1)}m`);
 if(!tr)out+=S.txt(pxM+18,yB+45,`X=${fM.toFixed(1)} kN (u=${(uM*1000).toFixed(2)}mm)`,'#f59e0b',10.5,'start')+S.txt(x0,yB+42,`RA=${RA.toFixed(1)}`,'#22c55e',10.5)+S.txt(x1,yB+42,`RB=${RB.toFixed(1)}`,'#22c55e',10.5);
 $('mainSvg').innerHTML=out;
 $('ansCrit').innerHTML=eq(`<div class="math">X_mola = <b>${fM.toFixed(2)} kN</b> | u = <b>${(uM*1000).toFixed(2)} mm</b> | R_A = <b>${RA.toFixed(2)} kN</b> | R_B = <b>${RB.toFixed(2)} kN</b></div>`);

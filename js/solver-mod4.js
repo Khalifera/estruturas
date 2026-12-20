@@ -1,13 +1,14 @@
 function rM4(){
 const t=$('m4T').value,w=$('m4F');hideGabarito();setProbe(null);
+const act=fn=>`<div class="ctrl-actions"><button class="bp" onclick="${fn}(false)">Calcular</button><button class="ba" onclick="sortM4()">Sortear</button></div>`;
 if(t==='mohr'){
-w.innerHTML=`<label>σ_x (MPa)<input id="mSx" type="number" step="5" value="120"/></label><label>σ_y (MPa)<input id="mSy" type="number" step="5" value="-60"/></label><label>τ_xy (MPa)<input id="mTxy" type="number" step="5" value="40"/></label><label>σ_z (3D)<input id="mSz" type="number" step="5" value="0"/></label><label>f_y (MPa)<input id="mFy" type="number" step="10" value="250"/></label><label>θ (°)<input id="mTh" type="number" step="5" value="30"/></label><button class="bp" onclick="solveMohr(false)">Calcular</button><button class="ba" onclick="sortM4()">Sortear</button>`;
+w.innerHTML=`<label>σ_x (MPa)<input id="mSx" type="number" step="5" value="120"/></label><label>σ_y (MPa)<input id="mSy" type="number" step="5" value="-60"/></label><label>τ_xy (MPa)<input id="mTxy" type="number" step="5" value="40"/></label><label>σ_z (3D)<input id="mSz" type="number" step="5" value="0"/></label><label>f_y (MPa)<input id="mFy" type="number" step="10" value="250"/></label><label>θ (°)<input id="mTh" type="number" step="5" value="30"/></label>`+act('solveMohr');
 solveMohr(false);
 }else if(t==='euler'){
-w.innerHTML=`<label>Vínculo K<select id="euK"><option value="1">1,0 (Biart.)</option><option value="2">2,0 (Eng-Liv)</option><option value="0.5">0,5 (Bieng.)</option><option value="0.7">0,7 (Eng-Art)</option></select></label><label>L (m)<input id="euL" type="number" step=".5" value="4"/></label><label>E (GPa)<input id="euE" type="number" step="10" value="200"/></label><label>I_min (cm⁴)<input id="euI" type="number" step="20" value="180"/></label><label>A (cm²)<input id="euA" type="number" step="5" value="60"/></label><label>σ_p (MPa)<input id="euSp" type="number" step="10" value="250"/></label><label>FS<input id="euFS" type="number" step=".5" value="2.5"/></label><button class="bp" onclick="solveEuler(false)">Calcular</button><button class="ba" onclick="sortM4()">Sortear</button>`;
+w.innerHTML=`<label>Vínculo K<select id="euK"><option value="1">1,0 (Biart.)</option><option value="2">2,0 (Eng-Liv)</option><option value="0.5">0,5 (Bieng.)</option><option value="0.7">0,7 (Eng-Art)</option></select></label><label>L (m)<input id="euL" type="number" step=".5" value="4"/></label><label>E (GPa)<input id="euE" type="number" step="10" value="200"/></label><label>I_min (cm⁴)<input id="euI" type="number" step="20" value="180"/></label><label>A (cm²)<input id="euA" type="number" step="5" value="60"/></label><label>σ_p (MPa)<input id="euSp" type="number" step="10" value="250"/></label><label>FS<input id="euFS" type="number" step=".5" value="2.5"/></label>`+act('solveEuler');
 solveEuler(false);
 }else{
-w.innerHTML=`<label>σ_x (MPa)<input id="hSx" type="number" step="10" value="100"/></label><label>σ_y (MPa)<input id="hSy" type="number" step="10" value="-40"/></label><label>σ_z (MPa)<input id="hSz" type="number" step="5" value="18"/></label><label>E (GPa)<input id="hE" type="number" step="10" value="200"/></label><label>ν<input id="hNu" type="number" step=".02" value="0.30"/></label><button class="bp" onclick="solveHooke(false)">Calcular</button><button class="ba" onclick="sortM4()">Sortear</button>`;
+w.innerHTML=`<label>σ_x (MPa)<input id="hSx" type="number" step="10" value="100"/></label><label>σ_y (MPa)<input id="hSy" type="number" step="10" value="-40"/></label><label>σ_z (MPa)<input id="hSz" type="number" step="5" value="18"/></label><label>E (GPa)<input id="hE" type="number" step="10" value="200"/></label><label>ν<input id="hNu" type="number" step=".02" value="0.30"/></label>`+act('solveHooke');
 solveHooke(false);
 }
 }
@@ -34,8 +35,8 @@ let svgOut=S.txt(16,20,'CÍRCULO DE MOHR 3D (3 CÍRCULOS PRINCIPAIS + CRITÉRIOS
 svgOut+=S.ln(65,cy0,665,cy0,'#475569',1.4)+S.ln(cx0,28,cx0,226,'#475569',1.4);
 svgOut+=circ(sI,sIII,'#38bdf8','rgba(56,189,248,.10)',2.6)+circ(sI,sII,'#f59e0b','rgba(245,158,11,.10)',1.9)+circ(sII,sIII,'#c084fc','rgba(168,85,247,.10)',1.9);
 svgOut+=S.ln(xA,yA,xB,yB,'#fde68a',1.5,'4 3')+`<circle cx="${xA.toFixed(1)}" cy="${yA.toFixed(1)}" r="3.8" fill="#f59e0b"/>`;
-svgOut+=S.txt(cx0+sI*sc+6,cy0-8,`σ_I=${sI.toFixed(1)}`,'#22c55e',10,'start')+S.txt(cx0+sIII*sc-6,cy0-8,`σ_III=${sIII.toFixed(1)}`,'#f43f5e',10,'end')+S.txt(cx0+sII*sc,cy0+16,`σ_II=${sII.toFixed(1)}`,'#c084fc',10);
-svgOut+=S.txt(cx0+((sI+sIII)/2)*sc,cy0-tauAbs*sc-6,`τ_max,abs=${tauAbs.toFixed(1)} MPa`,'#38bdf8',10.2);
+svgOut+=S.txt(cx0+sI*sc+6,cy0-8,`σI=${sI.toFixed(1)}`,'#22c55e',10,'start')+S.txt(cx0+sIII*sc-6,cy0-8,`σIII=${sIII.toFixed(1)}`,'#f43f5e',10,'end')+S.txt(cx0+sII*sc,cy0+16,`σII=${sII.toFixed(1)}`,'#c084fc',10);
+svgOut+=S.txt(cx0+((sI+sIII)/2)*sc,cy0-tauAbs*sc-6,`τ máx=${tauAbs.toFixed(1)} MPa`,'#38bdf8',10.2);
 svgOut+=S.txt(685,68,`Von Mises: ${sigVM.toFixed(1)} MPa`,okVM?'#22c55e':'#f43f5e',10.8,'end')+S.txt(685,88,`FS (vM) = ${fsVM.toFixed(2)} ${okVM?'✓':'✗'}`,okVM?'#22c55e':'#f43f5e',10.5,'end');
 svgOut+=S.txt(685,114,`Tresca: ${sigTr.toFixed(1)} MPa`,okTr?'#38bdf8':'#f43f5e',10.8,'end')+S.txt(685,134,`FS (Tr) = ${fsTr.toFixed(2)} ${okTr?'✓':'✗'}`,okTr?'#38bdf8':'#f43f5e',10.5,'end');
 $('mainSvg').innerHTML=tr?S.txt(380,125,'Círculo de Mohr 3D oculto (Modo Treino) — Clique em Calcular para ver','#94a3b8',12):svgOut;
@@ -56,7 +57,7 @@ $('valMsg').innerHTML=eq(tr?'MODO TREINO EULER — Calcule L_e, P_cr, P_adm e ve
 const cx=230,y1=55,y2=205;
 const curve=K===1?`M${cx},${y1} Q${cx+36},130 ${cx},${y2}`:K===2?`M${cx+38},${y1} Q${cx},115 ${cx},${y2}`:K===0.5?`M${cx},${y1} C${cx},98 ${cx+34},98 ${cx+34},130 C${cx+34},162 ${cx},162 ${cx},${y2}`:`M${cx},${y1} Q${cx+34},110 ${cx+16},155 Q${cx},${180} ${cx},${y2}`;
 let out=S.txt(16,20,`FLAMBAGEM DE EULER (K = ${K}, Le = ${Le.toFixed(2)} m)`,'#38bdf8',11.5,'start',700)+S.ln(cx,y1,cx,y2,'#475569',1.5,'4 4')+`<path d="${curve}" fill="none" stroke="${tr?'#38bdf8':(ok?'#22c55e':'#f43f5e')}" stroke-width="3.5"/>`+S.arr(cx+(K===2?38:0),18,cx+(K===2?38:0),y1-4,'#f59e0b',2.6);
-if(!tr)out+=S.txt(cx+60,34,`P_cr = ${Pcr.toFixed(1)} kN`,'#f59e0b',11,'start')+S.txt(510,95,`P_cr = ${Pcr.toFixed(2)} kN`,'#22c55e',13)+S.txt(510,122,`P_adm (FS=${FS}) = ${Padm.toFixed(2)} kN`,'#38bdf8',12)+S.txt(510,150,`σ_cr = ${sig.toFixed(1)} MPa ${ok?'≤':' >'} σ_p (${sp})`,ok?'#22c55e':'#f43f5e',11.5);
+if(!tr)out+=S.txt(cx+60,34,`Pcr = ${Pcr.toFixed(1)} kN`,'#f59e0b',11,'start')+S.txt(510,95,`Pcr = ${Pcr.toFixed(2)} kN`,'#22c55e',13)+S.txt(510,122,`Padm (FS=${FS}) = ${Padm.toFixed(2)} kN`,'#38bdf8',12)+S.txt(510,150,`σcr = ${sig.toFixed(1)} MPa ${ok?'≤':' >'} σp (${sp})`,ok?'#22c55e':'#f43f5e',11.5);
 else out+=S.txt(510,125,'Valores ocultos (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
 $('ansCrit').innerHTML=eq(`<div class="math">L_e = <b>${Le.toFixed(2)} m</b> | P_cr = <b>${Pcr.toFixed(2)} kN</b> | P_adm = <b>${Padm.toFixed(2)} kN</b> | σ_cr = <b>${sig.toFixed(2)} MPa</b></div>`);
@@ -74,8 +75,8 @@ $('valMsg').className='val-banner '+(tr?'wn':'ok');
 $('valMsg').innerHTML=eq(tr?'MODO TREINO HOOKE 3D — Calcule ε_x, ε_y, ε_z (em με) e ΔV/V.':`Hooke 3D • ε_x = ${(ex*1e6).toFixed(1)} | ε_y = ${(ey*1e6).toFixed(1)} | ε_z = ${(ez*1e6).toFixed(1)} με`);
 let out=S.txt(16,20,'ESTADO TRIPLO DE TENSÕES (CUBO ELEMENTAR + DEFORMAÇÕES)','#38bdf8',11.5,'start',700);
 out+=`<polygon points="180,95 270,95 270,185 180,185" fill="rgba(56,189,248,.16)" stroke="#38bdf8" stroke-width="2"/><polygon points="180,95 215,65 305,65 270,95" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="2"/><polygon points="270,95 305,65 305,155 270,185" fill="rgba(56,189,248,.13)" stroke="#38bdf8" stroke-width="2"/>`;
-out+=S.arr(290,125,345,125,'#22c55e',2.4)+S.txt(352,129,`σ_x=${sx}`,'#22c55e',10.5,'start')+S.arr(242,80,242,36,'#f43f5e',2.4)+S.txt(242,29,`σ_y=${sy}`,'#f43f5e',10.5)+S.arr(225,140,185,172,'#f59e0b',2.4)+S.txt(175,180,`σ_z=${sz}`,'#f59e0b',10.5,'end');
-if(!tr)out+=S.txt(540,95,`ε_x = ${(ex*1e6).toFixed(2)} με`,'#22c55e',12)+S.txt(540,122,`ε_y = ${(ey*1e6).toFixed(2)} με`,'#f43f5e',12)+S.txt(540,149,`ε_z = ${(ez*1e6).toFixed(2)} με`,'#f59e0b',12)+S.txt(540,180,`ΔV/V = ${((ex+ey+ez)*1e6).toFixed(2)} με`,'#38bdf8',11.5);
+out+=S.arr(290,125,345,125,'#22c55e',2.4)+S.txt(352,129,`σx=${sx}`,'#22c55e',10.5,'start')+S.arr(242,80,242,36,'#f43f5e',2.4)+S.txt(242,29,`σy=${sy}`,'#f43f5e',10.5)+S.arr(225,140,185,172,'#f59e0b',2.4)+S.txt(175,180,`σz=${sz}`,'#f59e0b',10.5,'end');
+if(!tr)out+=S.txt(540,95,`εx = ${(ex*1e6).toFixed(2)} με`,'#22c55e',12)+S.txt(540,122,`εy = ${(ey*1e6).toFixed(2)} με`,'#f43f5e',12)+S.txt(540,149,`εz = ${(ez*1e6).toFixed(2)} με`,'#f59e0b',12)+S.txt(540,180,`ΔV/V = ${((ex+ey+ez)*1e6).toFixed(2)} με`,'#38bdf8',11.5);
 else out+=S.txt(540,132,'Deformações ocultas (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
 $('ansCrit').innerHTML=eq(`<div class="math">ε_x = <b>${(ex*1e6).toFixed(2)} με</b> | ε_y = <b>${(ey*1e6).toFixed(2)} με</b> | ε_z = <b>${(ez*1e6).toFixed(2)} με</b> | ΔV/V = <b>${((ex+ey+ez)*1e6).toFixed(2)} με</b></div>`);
