@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0e0f12"/>
-<title>Hub de Estruturas — v30.6</title>
+<title>Hub de Estruturas — v31.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -93,6 +93,7 @@
             <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp_concept" id="st_concept" data-sp="concept" onclick="setStudyPane('concept')">Conceito</button>
             <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_rules" id="st_rules" data-sp="rules" onclick="setStudyPane('rules')">Fórmulas &amp; Roteiro</button>
             <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_example" id="st_example" data-sp="example" onclick="setStudyPane('example')">Exemplo Resolvido</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_practice" id="st_practice" data-sp="practice" onclick="setStudyPane('practice')">Praticar</button>
           </div>
         </div>
 
@@ -135,6 +136,8 @@
             <div id="exSol" class="exb"></div>
           </div>
         </div>
+
+        <div id="sp_practice" class="study-pane" role="tabpanel" aria-labelledby="st_practice"></div>
       </div>
     </section>
 
@@ -415,6 +418,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="js/lessons-mod4.js"></script>
 <script src="js/lessons-mod5.js"></script>
 <script src="js/bank.js"></script>
+<script src="js/practice.js"></script>
 <script src="js/solver-mod1.js"></script>
 <script src="js/solver-mod2.js"></script>
 <script src="js/solver-mod3.js"></script>

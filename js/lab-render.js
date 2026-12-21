@@ -79,6 +79,15 @@ w.innerHTML=`${insp}
 <label>Snap (grade)<select id="lbSnap" onchange="updLabCfg()"><option value="0.5" ${LAB.snap===0.5?'selected':''}>0,50 m</option><option value="0.25" ${LAB.snap===0.25?'selected':''}>0,25 m</option><option value="0.1" ${LAB.snap===0.1?'selected':''}>0,10 m</option></select></label>
 <label class="ctrl-full">Rigidez EI (kN·m²)<input id="lbEI" type="number" step="5000" min="100" value="${LAB.EI}" onchange="updLabCfg()"/></label>
 </div></details>
+<details class="grp" open><summary>Desafios do Módulo 1 (7 Assuntos)</summary><div class="grp-body" style="grid-template-columns:1fr 1fr">
+<button type="button" class="bs" onclick="labChallenge('m1_1')">1. Balanço &amp; DCL</button>
+<button type="button" class="bs" onclick="labChallenge('m1_2')">2. Duas Cargas P</button>
+<button type="button" class="bs" onclick="labChallenge('m1_3')">3. Corte x = 2 m</button>
+<button type="button" class="bs" onclick="labChallenge('m1_4')">4. Área q + P</button>
+<button type="button" class="bs" onclick="labChallenge('m1_5')">5. Triangular</button>
+<button type="button" class="bs" onclick="labChallenge('m1_6')">6. Momento M₀</button>
+<button type="button" class="bs ctrl-full" onclick="labChallenge('m1_7')">7. Balanço + Superposição</button>
+</div></details>
 <details class="grp"><summary>Modelos Prontos</summary><div class="grp-body" style="grid-template-columns:1fr 1fr">
 <button type="button" class="bs" onclick="labPreset('biap')">Biapoiada</button>
 <button type="button" class="bs" onclick="labPreset('bal')">Balanço</button>
