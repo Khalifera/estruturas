@@ -72,7 +72,14 @@ out+=S.ln(ax2,yTop,ax2,yBot,'#475569',1.6)+`<polygon points="${ax2},${yBot} ${tP
 out+=S.ln(ax2,yLN,ax2+115,yLN,'#22c55e',1.4,'4 3')+S.txt(ax2+60,yTop-20,'τ(y) Jourawski [MPa]','#38bdf8',10)+S.txt(ax2+118,yLN+4,`τ máx=${tau.toFixed(2)}`,'#22c55e',10,'start');
 }else out+=S.txt(490,125,'Diagramas σ(y) e τ(y) ocultos (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">A = <b>${(A/100).toFixed(2)} cm²</b> | ȳ = <b>${yB.toFixed(2)} mm</b> | I_x = <b>${(Ix/1e4).toFixed(2)} cm⁴</b><br>σ_sup = <b>${sS.toFixed(2)} MPa</b> | σ_inf = <b>${sI.toFixed(2)} MPa</b> | τ_max (b_LN = ${bLN} mm) = <b>${tau.toFixed(2)} MPa</b></div>`);
+renderCritCards([
+  {k:'Área A',v:`${(A/100).toFixed(2)} cm²`,sub:`${A.toFixed(0)} mm²`,tone:'ac'},
+  {k:'Centróide ȳ',v:`${yB.toFixed(2)} mm`,sub:`Altura total H = ${H.toFixed(0)} mm`,tone:'ac'},
+  {k:'Inércia I_x',v:`${(Ix/1e4).toFixed(2)} cm⁴`,sub:'Teorema de Steiner',tone:'ac'},
+  {k:'Tensão σ_sup',v:`${sS.toFixed(2)} MPa`,sub:sS<0?'Compressão (−)':'Tração (+)',tone:sS<0?'dg':'ok'},
+  {k:'Tensão σ_inf',v:`${sI.toFixed(2)} MPa`,sub:sI<0?'Compressão (−)':'Tração (+)',tone:sI<0?'dg':'ok'},
+  {k:'Cisalhamento τ_max',v:`${tau.toFixed(2)} MPa`,sub:`Na LN (b_LN = ${bLN} mm)`,tone:'wn'}
+],{badge:`Seção ${t.toUpperCase()}`});
 const stRows=parts.map((p,i)=>{const Ai=p.b*p.h,di=Math.abs(p.yc-yB),I0=p.b*Math.pow(p.h,3)/12,Ad2=Ai*di*di;return `<tr><td>Ret. ${i+1} (${p.b}×${p.h})</td><td>${Ai.toFixed(0)}</td><td>${p.yc.toFixed(1)}</td><td>${di.toFixed(1)}</td><td>${(I0/1e4).toFixed(1)}</td><td>${(Ad2/1e4).toFixed(1)}</td></tr>`}).join('');
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Tabela de Centróide (ȳ) e Steiner (I_x)',why:'Precisamos localizar a Linha Neutra (ȳ) e medir a rigidez geométrica à flexão (I_x = Σ(bh³/12 + A·d²)) antes de calcular qualquer tensão.',eq:`A = <b>${(A/100).toFixed(2)} cm²</b> | ȳ = <b>${yB.toFixed(2)} mm</b> | I_x = <b>${(Ix/1e4).toFixed(2)} cm⁴</b><div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>Parte</th><th>A (mm²)</th><th>y_i (mm)</th><th>d_i (mm)</th><th>I_0 (cm⁴)</th><th>A·d² (cm⁴)</th></tr></thead><tbody>${stRows}</tbody></table></div>`,phys:'Quanto maior o termo A·d², mais material está longe da LN e menores serão as tensões de flexão.',physLbl:'Na seção'},
@@ -96,7 +103,11 @@ out+=S.ln(410,132,620,132,'#475569',1.4,'4 4')+`<polygon points="410,132 590,64 
 out+=S.txt(590,54,`τ máx = ${tau.toFixed(2)} MPa`,'#f59e0b',11)+S.txt(515,175,`Ângulo de torção φ = ${(phi*180/Math.PI).toFixed(2)}° (${phi.toFixed(4)} rad)`,'#22c55e',11);
 }else out+=S.txt(520,132,'Resultados ocultos (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">J = <b>${(J/1e4).toFixed(2)} cm⁴</b> | τ_max = <b>${tau.toFixed(2)} MPa</b> | φ = <b>${(phi*180/Math.PI).toFixed(2)}°</b></div>`);
+renderCritCards([
+  {k:'Inércia Polar J',v:`${(J/1e4).toFixed(2)} cm⁴`,sub:t==='vaz'?`Tubo ${de}/${di} mm`:`Maciço d = ${de} mm`,tone:'ac'},
+  {k:'Tensão τ_max',v:`${tau.toFixed(2)} MPa`,sub:`Borda r = ${de/2} mm`,tone:'wn'},
+  {k:'Ângulo φ',v:`${(phi*180/Math.PI).toFixed(2)}°`,sub:`${phi.toFixed(4)} rad`,tone:'ok'}
+],{badge:t==='vaz'?'Eixo Vazado':'Eixo Maciço'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Momento Polar de Inércia J',why:'J mede a rigidez geométrica do eixo circular contra torção (quanto maior d_e⁴, mais difícil de torcer).',eq:`J = (π / 32)·(${de}⁴ − ${di}⁴) = ${J.toExponential(3)} mm⁴ (<b>${(J/1e4).toFixed(2)} cm⁴</b>)`,phys:di>0?'Eixo vazado remove o miolo pouco solicitado mantendo J alto com menos peso.':'Eixo maciço: o centro trabalha pouco e a casca externa concentra o esforço.',physLbl:'No eixo'},
 {hd:'Passo 2 — Tensão Máxima na Casca Externa (τ_max = T·c / J)',why:'Com T em N·mm, c em mm e J em mm⁴, a tensão de cisalhamento máxima na borda sai direto em MPa.',eq:`T = ${T}×10⁶ N·mm | c = ${de/2} mm ⇒ <b>τ_max = ${tau.toFixed(2)} MPa</b>`,phys:'A tensão varia linearmente de 0 no centro até '+tau.toFixed(2)+' MPa na superfície externa.',physLbl:'No eixo'},

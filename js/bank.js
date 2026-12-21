@@ -204,7 +204,11 @@ function renderVars(){
   $('varCount').textContent=`${rows.length} de ${VARS.length} variáveis`;
   $('varTbl').innerHTML=rows.map(v=>`<tr><td class="sym">${eq(v[0])}</td><td><b>${v[1]}</b></td><td class="math var-eq">${eq(v[2])}</td><td class="si">${v[3]}</td><td class="num">${v[4]}</td><td>${eq(v[5])}</td></tr>`).join('')||'<tr><td colspan="6"><div class="empty-state"><span>Nenhuma variável encontrada para esse filtro.</span><button class="bs" type="button" onclick="clearVarFilter()">Limpar filtros</button></div></td></tr>';
 }
-function hideGabarito(hideDiag=false){
-  $('ansCrit').style.display='none';$('ansSteps').style.display='none';
-  if(hideDiag){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
+function hideGabarito(hideDiag=false,hideSim=false){
+  const ac=$('ansCrit'),as=$('ansSteps'),dw=$('diagWrap'),pb=$('probeBar'),sb=$('simBox');
+  if(ac)ac.style.display='none';
+  if(as)as.style.display='none';
+  if(hideDiag){if(dw)dw.style.display='none';if(pb)pb.style.display='none';}
+  if(hideSim&&sb)sb.style.display='none';
+  if(typeof syncActionBtns==='function')syncActionBtns();
 }

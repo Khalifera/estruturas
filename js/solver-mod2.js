@@ -56,8 +56,14 @@ if(x<=xR)return{V:Ay-qS*x-(P>0&&x>=xR/2?P:0),M:Ay*x-0.5*qS*x*x-(P>0&&x>xR/2?P*(x
 const xr=x-xR;return{V:-Rv-qP*xr+(x>=xB?By:0),M:-Rv*xr-0.5*qP*xr*xr+(x>xB?By*(x-xB):0)};
 };
 plotVM(L,x0,x1,mkXs(L,[xR/2,xR,xB]),evalFn,'x',[[xR,'Rótula R (M=0)'],[xB,'Apoio B']]);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
-$('ansCrit').innerHTML=eq(`<div class="math">A_y = <b>${Ay.toFixed(2)} kN</b> | R_v = <b>${Rv.toFixed(2)} kN</b> | B_y = <b>${By.toFixed(2)} kN</b> | C_y = <b>${Cy.toFixed(2)} kN</b> | M_B = <b>${MB.toFixed(2)} kN·m</b></div>`);
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
+renderCritCards([
+  {k:'Reação A_y',v:`${Ay.toFixed(2)} kN`,sub:'Apoio A (secundário)',tone:'ok'},
+  {k:'Cortante R_v',v:`${Rv.toFixed(2)} kN`,sub:`Rótula em x = ${xR} m`,tone:'ac'},
+  {k:'Reação B_y',v:`${By.toFixed(2)} kN`,sub:`Apoio B (x = ${xB} m)`,tone:'ok'},
+  {k:'Reação C_y',v:`${Cy.toFixed(2)} kN`,sub:`Apoio C (x = ${L} m)`,tone:Cy>=0?'ok':'dg'},
+  {k:'Momento M_B',v:`${MB.toFixed(2)} kN·m`,sub:MB<0?'Tração superior':'Tração inferior',tone:'wn'}
+],{badge:'Gerber Isostática'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Isolar o trecho secundário AR (biapoiado em A e R)',why:'O trecho AR só tem 1 apoio e cairia sem a rótula; resolvemos AR primeiro para descobrir quanto peso ele joga na ponta do principal.',eq:`A_y = R_v = (P + q_s·x_R) / 2 = (${P} + ${qS}·${xR}) / 2 = <b>${Rv.toFixed(2)} kN (↑)</b>`,phys:'A rótula R sustenta o secundário para cima com '+Rv.toFixed(2)+' kN e mantém M_R = 0.'},
 {hd:'Passo 2 — Transferir R_v invertida (↓) para o trecho principal RBC',why:'Por Ação e Reação, a força que segurava o secundário para cima agora puxa a ponta R do principal para BAIXO.',eq:`Ponta R recebe <b>R_v = ${Rv.toFixed(2)} kN (↓)</b> | Resultante em RC: Q_p = ${qP}·(${L}−${xR}) = <b>${Qp.toFixed(2)} kN</b> em x = ${xQp.toFixed(2)} m`,phys:'Agora o trecho principal RBC virou uma viga comum com balanço à esquerda.'},
@@ -100,7 +106,16 @@ const rx=rit==='esq'?268:492,rl=rit==='esq'?'A–A':'B–B',rb=rit==='esq'?'AB':
 out+=S.ln(rx,36,rx,215,'#f43f5e',2.4,'7 4')+S.txt(rx,229,`CORTE RITTER (${rl})`,'#f43f5e',10)+`<circle cx="${xM}" cy="${yD}" r="11" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-dasharray="3 2"/>`+S.txt(xM,yD-22,`Polo D (isola ${rb})`,'#fde68a',10);
 }
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">Reações: A_x = <b>${Ax.toFixed(2)}</b> | A_y = <b>${Ay.toFixed(2)}</b> | C_y = <b>${Cy.toFixed(2)} kN</b><br>Barras: N_AB = <b>${Nab.toFixed(2)} ${tag(Nab)}</b> | N_BC = <b>${Nbc.toFixed(2)} ${tag(Nbc)}</b> | N_AD = <b>${Nad.toFixed(2)} ${tag(Nad)}</b> | N_CD = <b>${Ncd.toFixed(2)} ${tag(Ncd)}</b> | N_BD = <b>${Nbd.toFixed(2)} ${tag(Nbd)}</b></div>`);
+renderCritCards([
+  {k:'Reação A_x',v:`${Ax.toFixed(2)} kN`,sub:'Pino A (horizontal)',tone:'ac'},
+  {k:'Reação A_y',v:`${Ay.toFixed(2)} kN`,sub:'Pino A (vertical)',tone:'ok'},
+  {k:'Reação C_y',v:`${Cy.toFixed(2)} kN`,sub:'Rolete C (vertical)',tone:'ok'},
+  {k:'Barra AB',v:`${Nab.toFixed(2)} kN`,sub:Nab>1e-3?'Tração (T)':(Nab<-1e-3?'Compressão (C)':'Força nula'),tone:Nab>1e-3?'ok':(Nab<-1e-3?'dg':'ac')},
+  {k:'Barra BC',v:`${Nbc.toFixed(2)} kN`,sub:Nbc>1e-3?'Tração (T)':(Nbc<-1e-3?'Compressão (C)':'Força nula'),tone:Nbc>1e-3?'ok':(Nbc<-1e-3?'dg':'ac')},
+  {k:'Barra AD',v:`${Nad.toFixed(2)} kN`,sub:Nad>1e-3?'Tração (T)':(Nad<-1e-3?'Compressão (C)':'Força nula'),tone:Nad>1e-3?'ok':(Nad<-1e-3?'dg':'ac')},
+  {k:'Barra CD',v:`${Ncd.toFixed(2)} kN`,sub:Ncd>1e-3?'Tração (T)':(Ncd<-1e-3?'Compressão (C)':'Força nula'),tone:Ncd>1e-3?'ok':(Ncd<-1e-3?'dg':'ac')},
+  {k:'Barra BD',v:`${Nbd.toFixed(2)} kN`,sub:Nbd>1e-3?'Tração (T)':(Nbd<-1e-3?'Compressão (C)':'Força nula'),tone:Math.abs(Nbd)<1e-3?'ac':'ok'}
+],{badge:'Treliça 5 Barras'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Geometria das diagonais AD e CD',why:'Calculamos cos θ = Δx/d e sen θ = Δy/d direto das cotas para decompor as forças inclinadas sem erro de arredondamento.',eq:`Δx = L/2 = ${(L/2).toFixed(2)} m, Δy = h = ${h} m ⇒ d = <b>${d.toFixed(3)} m</b><br>cos θ = <b>${cT.toFixed(4)}</b> &nbsp;|&nbsp; sen θ = <b>${sT.toFixed(4)}</b>`,phys:'Barras mais inclinadas (maior sen θ) precisam de menos força axial para segurar a mesma carga vertical.'},
 {hd:'Passo 2 — Reações externas globais',why:'Tratamos a treliça inteira como um corpo rígido para achar A_x, A_y e C_y antes de abrir os nós.',eq:`A_x = −H_D = <b>${Ax.toFixed(2)} kN</b> | C_y = <b>${Cy.toFixed(2)} kN</b> | A_y = <b>${Ay.toFixed(2)} kN</b>`,phys:'Com A_y e C_y em mãos, os nós A e C ficam com apenas 2 barras desconhecidas cada.'},
@@ -127,8 +142,14 @@ const Stot=h+Lv,xs=mkXs(Stot,[h],140);
 const evalFn=s=>{if(s<=h)return{V:Hb,M:MA+Hb*s,extra:`Pilar AB (N = ${(-Ay).toFixed(1)} kN)`};const xv=s-h;return{V:Pc+qv*(Lv-xv),M:-(Pc*(Lv-xv)+0.5*qv*Math.pow(Lv-xv,2)),extra:'Viga BC (N = 0)'};};
 plotVM(Stot,95,675,xs,evalFn,'s',[[h,'Nó rígido B (M contínuo)']]);
 plotExtra(`ESFORÇO NORMAL N(s) [kN] • Pilar AB: N = ${(-Ay).toFixed(2)} kN (Compressão) | Viga BC: N = 0`,'#f43f5e',Stot,95,675,xs,s=>s<=h?{val:-Ay,txt:`N = ${(-Ay).toFixed(2)} kN (C)`}:{val:0,txt:'N = 0 kN'},[[h,'Nó rígido B (V viga → N pilar)']],true);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
-$('ansCrit').innerHTML=eq(`<div class="math">A_x = <b>${Ax.toFixed(2)} kN</b> | A_y = <b>${Ay.toFixed(2)} kN</b> | N_pilar = <b>${(-Ay).toFixed(2)} kN</b> | M_B = <b>${MB.toFixed(2)} kN·m</b> | M_A = <b>${MA.toFixed(2)} kN·m</b></div>`);
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
+renderCritCards([
+  {k:'Reação A_x',v:`${Ax.toFixed(2)} kN`,sub:'Engaste A (horizontal)',tone:'ac'},
+  {k:'Reação A_y',v:`${Ay.toFixed(2)} kN`,sub:'Engaste A (vertical)',tone:'ok'},
+  {k:'Normal N_pilar',v:`${(-Ay).toFixed(2)} kN`,sub:'Compressão em AB',tone:'dg'},
+  {k:'Momento M_B',v:`${MB.toFixed(2)} kN·m`,sub:'Nó rígido B',tone:'wn'},
+  {k:'Momento M_A',v:`${MA.toFixed(2)} kN·m`,sub:'Base engastada A',tone:'dg'}
+],{badge:'Pórtico em L'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Reações no engaste A (Equilíbrio Global)',why:'O engaste A é o único apoio do pórtico, então absorve toda a força horizontal H_B e todo o peso vertical da viga.',eq:`A_x = −H_B = <b>${Ax.toFixed(2)} kN</b> | A_y = P_C + q·L_v = <b>${Ay.toFixed(2)} kN (↑)</b>`,phys:'O engaste segura o pórtico contra queda vertical e empurrão lateral.'},
 {hd:'Passo 2 — Viga BC (olhando pela ponta livre C)',why:'Começar pela ponta livre C permite achar o momento no nó rígido B sem depender do pilar.',eq:`V_BC = <b>${Ay.toFixed(2)} kN</b> | M_B = −(${Pc}·${Lv} + ${qv}·${Lv}²/2) = <b>${MB.toFixed(2)} kN·m</b>`,phys:'M_B negativo indica <b>tração na fibra superior (externa)</b> da viga chegando em B.'},
@@ -157,9 +178,14 @@ $('mainSvg').innerHTML=out;
 const xs=mkXs(L,[xR,xB,xS]),marks=[[xR,'Rótula R'],[xB,'Apoio B'],[xS,'Seção S']];
 plotVM(L,x0,x1,xs,x=>({V:evalVS(x),M:evalMS(x)}),'x',marks);
 plotExtra(`L.I. REAÇÃO RB(x) [adim.] • Em A: 0 | Em R: +${rbAtR.toFixed(2)} | Em B: +1,00 | Em C: 0`,'#22c55e',L,x0,x1,xs,x=>({val:reac(x).By,txt:`R_B = ${reac(x).By.toFixed(3)}`}),marks,true);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
 const zone=xS<=xR?'trecho secundário AR (L.I. zera em todo o principal RBC!)':(xS<=xB?'balanço RB (L.I. negativa sobre AR e RB, nula em BC)':'vão principal BC (L.I. se estende por toda a viga via rótula R!)');
-$('ansCrit').innerHTML=eq(`<div class="math">Seção S em x_S = ${xS} m ⇒ M_S(S) = <b>${peakM.toFixed(3)} m</b> | M_S(R) = <b>${evalMS(xR).toFixed(3)} m</b><br>L.I. R_B: R_B(A) = 0 | R_B(R) = <b>+${rbAtR.toFixed(3)}</b> | R_B(B) = <b>+1,000</b> | R_B(C) = 0</div>`);
+renderCritCards([
+  {k:'L.I. M_S(S)',v:`${peakM.toFixed(3)} m`,sub:`Seção S (x = ${xS} m)`,tone:'wn'},
+  {k:'L.I. M_S(R)',v:`${evalMS(xR).toFixed(3)} m`,sub:`Rótula R (x = ${xR} m)`,tone:'ac'},
+  {k:'L.I. R_B(R)',v:`+${rbAtR.toFixed(3)}`,sub:'Ordenada sobre a rótula',tone:'ok'},
+  {k:'L.I. R_B(B)',v:'+1,000',sub:'R_B(A) = 0 | R_B(C) = 0',tone:'ok'}
+],{badge:'L.I. Gerber'});
 $('ansSteps').innerHTML=stepsHtml([
 ['Passo 1 — Regra Cinemática da Viga Gerber (Müller-Breslau)',`A seção S está no <b>${zone}</b>.`],
 ['Passo 2 — Ordenadas da L.I. de Reação R_B',`Levantando B em +1,00 (com C fixo em 0): a reta BC sobe até R valendo (d_BC + d_RB)/d_BC = <b>+${rbAtR.toFixed(3)}</b> e cai linearmente até 0 no apoio A.`],

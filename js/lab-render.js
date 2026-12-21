@@ -78,6 +78,7 @@ w.innerHTML=`${insp}
 <label>Comprimento L (m)<input id="lbL" type="number" step="0.5" min="2" max="30" value="${LAB.L}" onchange="updLabCfg()"/></label>
 <label>Snap (grade)<select id="lbSnap" onchange="updLabCfg()"><option value="0.5" ${LAB.snap===0.5?'selected':''}>0,50 m</option><option value="0.25" ${LAB.snap===0.25?'selected':''}>0,25 m</option><option value="0.1" ${LAB.snap===0.1?'selected':''}>0,10 m</option></select></label>
 <label class="ctrl-full">Rigidez EI (kN·m²)<input id="lbEI" type="number" step="5000" min="100" value="${LAB.EI}" onchange="updLabCfg()"/></label>
+<div class="ctrl-actions"><button type="button" class="bp" onclick="revealLabAll()">Calcular</button><button type="button" class="ba" onclick="startLabSelfTest()">Modo Treino</button></div>
 </div></details>
 <details class="grp" open><summary>Desafios do Módulo 1 (7 Assuntos)</summary><div class="grp-body" style="grid-template-columns:1fr 1fr">
 <button type="button" class="bs" onclick="labChallenge('m1_1')">1. Balanço &amp; DCL</button>
@@ -203,7 +204,7 @@ out+=`<g data-lab="m" data-id="${m.id}" class="lab-drag">`;
 out+=`<circle cx="${px.toFixed(1)}" cy="${yB}" r="22" fill="transparent"/>`;
 out+=S.mom(px,yB,m.M,col)+S.txt(px,yB-24,`M₀=${m.M>0?'+':''}${m.M}`,col,10.5)+`</g>`;
 });
-if(sol&&sol.ok){
+if(sol&&sol.ok&&!LAB_CHALLENGE){
 sol.reacs.forEach(r=>{
 const px=labToPx(r.x);
 if(r.isColOnly){

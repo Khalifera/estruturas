@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0e0f12"/>
-<title>Hub de Estruturas — v31.0</title>
+<title>Hub de Estruturas — v31.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -209,8 +209,8 @@
 
           <div class="action-strip">
             <button class="bs" type="button" id="btnDiag" onclick="tog('diagWrap','flex')">Diagramas</button>
-            <button class="bs" type="button" onclick="tog('ansCrit')">Valores Críticos</button>
-            <button class="bs" type="button" onclick="tog('ansSteps')">Passo a Passo</button>
+            <button class="bs" type="button" id="btnCrit" onclick="tog('ansCrit')">Valores Críticos</button>
+            <button class="bs" type="button" id="btnSteps" onclick="tog('ansSteps')">Passo a Passo</button>
             <button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')">Simulado (±2%)</button>
             <button class="ghost-btn ml-auto" type="button" onclick="openVars()">Guia SI</button>
           </div>

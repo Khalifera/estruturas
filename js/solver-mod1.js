@@ -118,7 +118,7 @@ let dMax={x:0,y:0};
 for(let i=0;i<=Nint;i++){const xi=i*dxE,yi=evalDef(xi).val;if(Math.abs(yi)>Math.abs(dMax.y))dMax={x:xi,y:yi};}
 const thA=evalDef(0).th,thB=evalDef(L).th;
 plotExtra(`LINHA ELÁSTICA y(x) [mm] (EI = ${EI.toLocaleString('pt-BR')} kN·m²) • δ máx = ${dMax.y.toFixed(2)} mm (x=${dMax.x.toFixed(2)} m) | θA = ${thA.toFixed(2)} mrad | θB = ${thB.toFixed(2)} mrad`,'#22c55e',Ltot,x0,x1,xs,evalDef,marks,false);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
 const mCheckB=-Ma-Ay*L+Qtr*(L-xCG)+(hasP1?P1*(L-a1):0)+(hasP2?P2*(L-a2):0)-(hasM?M0:0);
 st.push(['Passo 4 — Prova Real de Equilíbrio (ΣM_B = 0)',`ΣM_B = −M_A − A_y·L + Q·(L − x_CG)${hasP1?' + P_1·(L−a_1)':''}${hasP2?' + P_2·(L−a_2)':''}${hasM?' − M_0':''} = <b>${Math.abs(mCheckB)<1e-2?'0,00 ✓':mCheckB.toFixed(2)}</b>`]);
 const ptsSeg=[...new Set(crit.map(v=>+v.toFixed(4)))].sort((u,v)=>u-v),segLines=[];
@@ -132,7 +132,14 @@ segLines.push(`<b>Trecho ${k+1} (${x1s.toFixed(2)} m &lt; x &lt; ${x2s.toFixed(2
 }
 st.push(['Passo 5 — Equações de Cortante V(x) e Momento M(x) por Trecho',segLines.join('<br><br>'),'Equações expressas a partir do início de cada trecho (corte pela esquerda).']);
 st.push(['Passo 6 — Esforços Críticos e Linha Elástica (EI = '+EI+' kN·m²)',`|V|_max = <b>${Math.abs(maxV.V).toFixed(2)} kN</b> (x = ${maxV.x.toFixed(2)} m) | |M|_max = <b>${Math.abs(maxM.M).toFixed(2)} kN·m</b> (x = ${maxM.x.toFixed(2)} m)<br>Flecha máxima: <b>δ_max = ${dMax.y.toFixed(2)} mm</b> (x = ${dMax.x.toFixed(2)} m) | θ_A = <b>${thA.toFixed(2)} mrad</b>, θ_B = <b>${thB.toFixed(2)} mrad</b>`]);
-$('ansCrit').innerHTML=eq(`<div class="math">R_Ay = <b>${Ay.toFixed(2)} kN</b> &nbsp;|&nbsp; R_By = <b>${By.toFixed(2)} kN</b> &nbsp;|&nbsp; M_A = <b>${Ma.toFixed(2)} kN·m</b><br>|V|_max = <b>${Math.abs(maxV.V).toFixed(2)} kN</b> &nbsp;|&nbsp; |M|_max = <b>${Math.abs(maxM.M).toFixed(2)} kN·m</b> &nbsp;|&nbsp; δ_max = <b>${dMax.y.toFixed(2)} mm</b></div>`);
+renderCritCards([
+  {k:'Reação A_y',v:`${Ay.toFixed(2)} kN`,sub:tA==='engaste'?'Engaste em A':'Pino em A',tone:'ok'},
+  ...(tB==='rolete'?[{k:'Reação B_y',v:`${By.toFixed(2)} kN`,sub:`Rolete em x = ${L} m`,tone:'ok'}]:[]),
+  ...(tA==='engaste'?[{k:'Momento M_A',v:`${Ma.toFixed(2)} kN·m`,sub:Ma<0?'Tração superior':'Tração inferior',tone:'dg'}]:[]),
+  {k:'|V|_max',v:`${Math.abs(maxV.V).toFixed(2)} kN`,sub:`em x = ${maxV.x.toFixed(2)} m`,tone:'ac'},
+  {k:'|M|_max',v:`${Math.abs(maxM.M).toFixed(2)} kN·m`,sub:`em x = ${maxM.x.toFixed(2)} m`,tone:'wn'},
+  {k:'δ_max',v:`${dMax.y.toFixed(2)} mm`,sub:`em x = ${dMax.x.toFixed(2)} m`,tone:'ok'}
+],{badge:tipoLabel});
 $('ansSteps').innerHTML=stepsHtml(st);
 const simF=[{label:'A_y',unit:'kN',val:Ay}];
 if(tB==='rolete')simF.push({label:'B_y',unit:'kN',val:By});
@@ -160,8 +167,14 @@ $('mainSvg').innerHTML=out;
 const xs=mkXs(Ltot,[xA,xSg,xB]),marks=[[xA,'Apoio A'],[xSg,'Seção S'],[xB,'Apoio B']];
 plotVM(Ltot,x0,x1,xs,x=>({V:evalVS(x),M:evalMS(x)}),'x',marks);
 plotExtra(`L.I. REAÇÃO RA(x) [adim.] • Em A: +1,00 | Em B: 0,00${c1>0?` | Ponta esq.: +${evalRA(0).toFixed(2)}`:''}${c2>0?` | Ponta dir.: ${evalRA(Ltot).toFixed(2)}`:''}`,'#22c55e',Ltot,x0,x1,xs,x=>({val:evalRA(x),txt:`R_A = ${evalRA(x).toFixed(3)}`}),marks,true);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
-$('ansCrit').innerHTML=eq(`<div class="math">L.I. M_S: Pico em S = <b>+${msMax.toFixed(3)} m</b> | Bal. esq. = ${msMinL.toFixed(3)} m | Bal. dir. = ${msMinR.toFixed(3)} m<br>L.I. V_S: Salto em S de <b>${vsNeg.toFixed(3)}</b> para <b>+${vsPos.toFixed(3)}</b> (Δ = 1,00)<br>Envoltória (P=${Pm} kN + q=${qm} kN/m): M_S,max = <b>+${MenvMax.toFixed(2)} kN·m</b> | M_S,min = <b>${MenvMin.toFixed(2)} kN·m</b></div>`);
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
+renderCritCards([
+  {k:'Pico L.I. M_S',v:`+${msMax.toFixed(3)} m`,sub:`Seção S (x = ${xS} m)`,tone:'wn'},
+  {k:'M_S (bal. esq./dir.)',v:`${msMinL.toFixed(2)} / ${msMinR.toFixed(2)} m`,sub:'Ordenadas nos extremos',tone:'dg'},
+  {k:'Salto L.I. V_S',v:`${vsNeg.toFixed(3)} → +${vsPos.toFixed(3)}`,sub:'ΔV = 1,00 em S',tone:'ac'},
+  {k:'M_S,max (env.)',v:`+${MenvMax.toFixed(2)} kN·m`,sub:`P=${Pm} kN, q=${qm} kN/m`,tone:'ok'},
+  {k:'M_S,min (env.)',v:`${MenvMin.toFixed(2)} kN·m`,sub:'Balanços carregados',tone:'dg'}
+],{badge:'Müller-Breslau'});
 $('ansSteps').innerHTML=stepsHtml([
 ['Passo 1 — Princípio de Müller-Breslau para M_S (Rótula em S)',`Introdução de rótula em S com giro unitário ⇒ pico em S: y_S = a·b / L = (${xS}·${bS.toFixed(1)}) / ${L} = <b>+${msMax.toFixed(3)} m</b><br>Nos balanços (extrapolação linear): y_esq = <b>${msMinL.toFixed(3)} m</b> | y_dir = <b>${msMinR.toFixed(3)} m</b>`],
 ['Passo 2 — L.I. de Cortante V_S (Deslocamento vertical unitário em S)',`Retas paralelas com salto unitário (Δ = 1,00) em S:<br>V_S(S⁻) = −a / L = <b>${vsNeg.toFixed(3)}</b> &nbsp;|&nbsp; V_S(S⁺) = +b / L = <b>+${vsPos.toFixed(3)}</b>`],

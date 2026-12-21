@@ -40,7 +40,13 @@ svgOut+=S.txt(cx0+((sI+sIII)/2)*sc,cy0-tauAbs*sc-6,`τ máx=${tauAbs.toFixed(1)}
 svgOut+=S.txt(685,68,`Von Mises: ${sigVM.toFixed(1)} MPa`,okVM?'#22c55e':'#f43f5e',10.8,'end')+S.txt(685,88,`FS (vM) = ${fsVM.toFixed(2)} ${okVM?'✓':'✗'}`,okVM?'#22c55e':'#f43f5e',10.5,'end');
 svgOut+=S.txt(685,114,`Tresca: ${sigTr.toFixed(1)} MPa`,okTr?'#38bdf8':'#f43f5e',10.8,'end')+S.txt(685,134,`FS (Tr) = ${fsTr.toFixed(2)} ${okTr?'✓':'✗'}`,okTr?'#38bdf8':'#f43f5e',10.5,'end');
 $('mainSvg').innerHTML=tr?S.txt(380,125,'Círculo de Mohr 3D oculto (Modo Treino) — Clique em Calcular para ver','#94a3b8',12):svgOut;
-$('ansCrit').innerHTML=eq(`<div class="math">Principais 3D: σ_I = <b>${sI.toFixed(2)}</b> | σ_II = <b>${sII.toFixed(2)}</b> | σ_III = <b>${sIII.toFixed(2)} MPa</b> | τ_max,abs = <b>${tauAbs.toFixed(2)} MPa</b> | θ_p = <b>${thP.toFixed(2)}°</b><br><b>Von Mises:</b> σ_vM = <b>${sigVM.toFixed(2)} MPa</b> (FS = <b>${fsVM.toFixed(2)}</b>) &nbsp;|&nbsp; <b>Tresca:</b> σ_Tr = <b>${sigTr.toFixed(2)} MPa</b> (FS = <b>${fsTr.toFixed(2)}</b>)</div>`);
+renderCritCards([
+  {k:'Principal σ_I',v:`${sI.toFixed(2)} MPa`,sub:`σ_II = ${sII.toFixed(2)} MPa`,tone:'ok'},
+  {k:'Principal σ_III',v:`${sIII.toFixed(2)} MPa`,sub:`Plano θ_p = ${thP.toFixed(2)}°`,tone:'dg'},
+  {k:'τ_max,abs',v:`${tauAbs.toFixed(2)} MPa`,sub:'Raio do maior círculo 3D',tone:'ac'},
+  {k:'Von Mises σ_vM',v:`${sigVM.toFixed(2)} MPa`,sub:`FS = ${fsVM.toFixed(2)} (${okVM?'Seguro':'Escoa'})`,tone:okVM?'ok':'dg'},
+  {k:'Tresca σ_Tr',v:`${sigTr.toFixed(2)} MPa`,sub:`FS = ${fsTr.toFixed(2)} (${okTr?'Seguro':'Escoa'})`,tone:okTr?'ac':'dg'}
+],{badge:`f_y = ${fy} MPa`});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Círculo no Plano XY (σ_1, σ_2 e θ_p)',why:'Encontra os extremos de tensão normal no plano XY (onde τ = 0) e o ângulo θ_p do plano principal na peça.',eq:`σ_med = <b>${sm.toFixed(2)} MPa</b> | R_xy = <b>${R.toFixed(2)} MPa</b><br>σ_1 = <b>${s1.toFixed(2)} MPa</b> | σ_2 = <b>${s2.toFixed(2)} MPa</b> | <b>θ_p = ${thP.toFixed(2)}°</b>`,phys:'Girando o corte em '+thP.toFixed(1)+'° na peça real, o cisalhamento zera.',physLbl:'No elemento'},
 {hd:'Passo 2 — Ordenação 3D (σ_I ≥ σ_II ≥ σ_III) e Cisalhamento Absoluto',why:'Mesmo em chapa fina (σ_z = 0), o cisalhamento máximo absoluto pode ocorrer fora do plano XY.',eq:`<b>σ_I = ${sI.toFixed(2)}</b>, <b>σ_II = ${sII.toFixed(2)}</b>, <b>σ_III = ${sIII.toFixed(2)} MPa</b> ⇒ τ_max,abs = <b>${tauAbs.toFixed(2)} MPa</b>`,phys:'O maior dos 3 círculos de Mohr sempre vai de σ_III até σ_I.',physLbl:'No elemento'},
@@ -60,7 +66,12 @@ let out=S.txt(16,20,`FLAMBAGEM DE EULER (K = ${K}, Le = ${Le.toFixed(2)} m)`,'#3
 if(!tr)out+=S.txt(cx+60,34,`Pcr = ${Pcr.toFixed(1)} kN`,'#f59e0b',11,'start')+S.txt(510,95,`Pcr = ${Pcr.toFixed(2)} kN`,'#22c55e',13)+S.txt(510,122,`Padm (FS=${FS}) = ${Padm.toFixed(2)} kN`,'#38bdf8',12)+S.txt(510,150,`σcr = ${sig.toFixed(1)} MPa ${ok?'≤':' >'} σp (${sp})`,ok?'#22c55e':'#f43f5e',11.5);
 else out+=S.txt(510,125,'Valores ocultos (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">L_e = <b>${Le.toFixed(2)} m</b> | P_cr = <b>${Pcr.toFixed(2)} kN</b> | P_adm = <b>${Padm.toFixed(2)} kN</b> | σ_cr = <b>${sig.toFixed(2)} MPa</b></div>`);
+renderCritCards([
+  {k:'Comp. Efetivo L_e',v:`${Le.toFixed(2)} m`,sub:`K = ${K} × L = ${L} m`,tone:'ac'},
+  {k:'Carga Crítica P_cr',v:`${Pcr.toFixed(2)} kN`,sub:'Limite de Euler',tone:'wn'},
+  {k:'Carga Adm. P_adm',v:`${Padm.toFixed(2)} kN`,sub:`FS = ${FS}`,tone:'ok'},
+  {k:'Tensão σ_cr',v:`${sig.toFixed(2)} MPa`,sub:ok?`≤ σ_p (${sp} MPa) ✓`:`> σ_p (${sp} MPa) ✗`,tone:ok?'ok':'dg'}
+],{badge:ok?'Regime Elástico':'Inelástico'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Comprimento efetivo L_e e unidades em kN e m',why:'O fator K traduz os apoios das extremidades para o vão equivalente de flambagem; passar tudo para kN e m evita erro de potência de 10.',eq:`L_e = K·L = ${K}·${L} = <b>${Le.toFixed(2)} m</b> | E = ${E}×10⁶ kN/m² | I_min = ${I}×10⁻⁸ m⁴`,phys:'Dobrar L_e divide a carga crítica de flambagem por 4!',physLbl:'Na coluna'},
 {hd:'Passo 2 — Carga Crítica de Euler (P_cr) e Admissível (P_adm)',why:'Calcula a força exata em que a coluna perde estabilidade lateral e aplica o Fator de Segurança FS.',eq:`P_cr = π²·E·I_min / L_e² = <b>${Pcr.toFixed(2)} kN</b> | P_adm = <b>${Padm.toFixed(2)} kN</b>`,phys:'A coluna suporta com segurança até '+Padm.toFixed(1)+' kN sem flambar.',physLbl:'Na coluna'},
@@ -79,7 +90,12 @@ out+=S.arr(290,125,345,125,'#22c55e',2.4)+S.txt(352,129,`σx=${sx}`,'#22c55e',10
 if(!tr)out+=S.txt(540,95,`εx = ${(ex*1e6).toFixed(2)} με`,'#22c55e',12)+S.txt(540,122,`εy = ${(ey*1e6).toFixed(2)} με`,'#f43f5e',12)+S.txt(540,149,`εz = ${(ez*1e6).toFixed(2)} με`,'#f59e0b',12)+S.txt(540,180,`ΔV/V = ${((ex+ey+ez)*1e6).toFixed(2)} με`,'#38bdf8',11.5);
 else out+=S.txt(540,132,'Deformações ocultas (Modo Treino)','#94a3b8',12);
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">ε_x = <b>${(ex*1e6).toFixed(2)} με</b> | ε_y = <b>${(ey*1e6).toFixed(2)} με</b> | ε_z = <b>${(ez*1e6).toFixed(2)} με</b> | ΔV/V = <b>${((ex+ey+ez)*1e6).toFixed(2)} με</b></div>`);
+renderCritCards([
+  {k:'Deformação ε_x',v:`${(ex*1e6).toFixed(2)} με`,sub:`σ_x = ${sx} MPa`,tone:'ok'},
+  {k:'Deformação ε_y',v:`${(ey*1e6).toFixed(2)} με`,sub:`σ_y = ${sy} MPa`,tone:'dg'},
+  {k:'Deformação ε_z',v:`${(ez*1e6).toFixed(2)} με`,sub:`σ_z = ${sz} MPa`,tone:'wn'},
+  {k:'Volumétrica ΔV/V',v:`${((ex+ey+ez)*1e6).toFixed(2)} με`,sub:(ex+ey+ez)>=0?'Expansão (+)':'Contração (−)',tone:'ac'}
+],{badge:`ν = ${nu}`});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Converter E para MPa',why:'Coloca E na mesma unidade das tensões σ (MPa) para as deformações saírem adimensionais.',eq:`E = ${E/1000} GPa = <b>${E} MPa</b>`,phys:'1 με equivale a 10⁻⁶ m/m (1 micrômetro por metro).',physLbl:'No bloco'},
 {hd:'Passo 2 — Aplicar Lei de Hooke Generalizada (3D)',why:'Combina o efeito direto da tensão no eixo com o efeito lateral de Poisson (ν = '+nu+') dos outros dois eixos.',eq:`ε_x = <b>${(ex*1e6).toFixed(2)} με</b> | ε_y = <b>${(ey*1e6).toFixed(2)} με</b> | ε_z = <b>${(ez*1e6).toFixed(2)} με</b>`,phys:'Sinal (+) significa alongamento naquela direção; sinal (−) significa contração.',physLbl:'No bloco'},
