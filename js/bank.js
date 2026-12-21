@@ -170,9 +170,14 @@ function openLes(i){
 function setTab(t){
   ['study','gen','tools'].forEach(k=>{
     const tb=$('t'+k[0].toUpperCase()+k.slice(1));
-    tb.classList.toggle('on',k===t);
-    tb.setAttribute('aria-selected',String(k===t));
-    $('v'+k[0].toUpperCase()+k.slice(1)).style.display=k===t?'flex':'none';
+    const panel=$('v'+k[0].toUpperCase()+k.slice(1));
+    const active=k===t;
+    tb.classList.toggle('on',active);
+    tb.setAttribute('aria-selected',String(active));
+    if(panel){
+      panel.classList.toggle('is-hidden',!active);
+      panel.style.display=active?'flex':'none';
+    }
   });
   if(t==='gen')renderGen();if(t==='tools')renderTools();
 }
@@ -181,8 +186,12 @@ function setScope(s){
   scope=s;
   ['mod','bank','vars','conv','chk'].forEach(k=>{
     const p=$('t'+k[0].toUpperCase()+k.slice(1)),b=$('b'+k[0].toUpperCase()+k.slice(1));
-    if(p)p.style.display=k===s?'flex':'none';
-    if(b){b.classList.toggle('on',k===s);b.setAttribute('aria-selected',String(k===s));}
+    const active=k===s;
+    if(p){
+      p.classList.toggle('is-hidden',!active);
+      p.style.display=active?'flex':'none';
+    }
+    if(b){b.classList.toggle('on',active);b.setAttribute('aria-selected',String(active));}
   });
   if(s==='vars')renderVars();
   if(s==='bank')renderBank('all');
