@@ -122,7 +122,7 @@ svg.appendChild(ln);svg.appendChild(dot);
 }
 function plotExtra(title,color,Ltot,x0,x1,xs,fn,marks=[],filled=true){
 const svg=$('extraSvg');if(!svg)return;
-svg.style.display='block';
+svg.classList.remove('is-hidden');svg.style.display='block';
 const pts=xs.map(x=>({x,px:x0+(x/Ltot)*(x1-x0),v:fn(x).val}));
 const mEx=Math.max(1e-6,...pts.map(p=>Math.abs(p.v))),yM=90,amp=52;
 const path=pts.map((p,i)=>`${i?'L':'M'}${p.px.toFixed(1)},${(yM-(p.v/mEx)*amp).toFixed(1)}`).join(' ');
@@ -141,7 +141,7 @@ const pM=pts.map((p,i)=>`${i?'L':'M'}${p.px.toFixed(1)},${(yM+(p.M/mM)*amp).toFi
 const mkSvg=marks.map(([mx,ml])=>{const px=x0+(mx/Ltot)*(x1-x0);return S.ln(px,28,px,156,'#475569',1.2,'3 3')+S.txt(px,164,ml,'#94a3b8',9.8)}).join('');
 $('shearSvg').innerHTML=S.txt(16,20,`CORTANTE V(${lbl}) [kN] • |V| máx = ${Math.abs(maxV.V).toFixed(2)} kN (${lbl}=${maxV.x.toFixed(2)} m)`,'#38bdf8',11.5,'start',700)+S.ln(x0,yM,x1,yM,'#475569',1.4,'4 4')+mkSvg+`<path d="${pV} L${x1},${yM} L${x0},${yM} Z" fill="rgba(56,189,248,.14)"/><path d="${pV}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>`;
 $('momentSvg').innerHTML=S.txt(16,20,`MOMENTO M(${lbl}) [kN·m] (fibra tracionada) • |M| máx = ${Math.abs(maxM.M).toFixed(2)} kN·m (${lbl}=${maxM.x.toFixed(2)} m)`,'#f59e0b',11.5,'start',700)+S.ln(x0,yM,x1,yM,'#475569',1.4,'4 4')+mkSvg+`<path d="${pM} L${x1},${yM} L${x0},${yM} Z" fill="rgba(245,158,11,.15)"/><path d="${pM}" fill="none" stroke="#f59e0b" stroke-width="2.4"/>`;
-if($('extraSvg'))$('extraSvg').style.display='none';setProbe({Ltot,x0,x1,eval:evalFn,mV,mM,lbl});
+if($('extraSvg')){$('extraSvg').classList.add('is-hidden');$('extraSvg').style.display='none';}setProbe({Ltot,x0,x1,eval:evalFn,mV,mM,lbl});
 return {maxV,maxM};
 }
 const S={

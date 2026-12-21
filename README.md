@@ -1,4 +1,4 @@
-# Hub de Estruturas — v30.5 (Modular • 100% Client-Side)
+# Hub de Estruturas — v30.6 (Modular • 100% Client-Side)
 
 Plataforma web interativa modular para estudo, visualização e conferência de **Estática**, **Resistência dos Materiais 1 e 2** e **Análise Estrutural 1 e 2**, calibrada para a grade de Engenharia Civil da **UTFPR** e pronta para rodar localmente ou na Vercel sem backend.
 
@@ -8,12 +8,12 @@ Plataforma web interativa modular para estudo, visualização e conferência de 
 - `js/core.js` — Motor matemático/SVG (`S`), formatador de equações (`eq`), gerador de malha crítica (`mkXs`), helpers de formulário (`inp`/`sel`), simulado com correção automática ($\pm 2\%$) e dicionário de 47 variáveis no SI (`VARS`).
 - `js/lessons-mod1.js` a `js/lessons-mod5.js` — Conteúdo didático completo de cada módulo com diagramas SVG progressivos passo a passo.
 - `js/solver-mod1.js` a `js/solver-mod5.js` — Simuladores interativos de cada módulo (Vigas, L.I., Gerber, Treliça/Ritter, Pórtico L, Seções/Jourawski, Torção, Mohr 3D, Euler, Hooke 3D, Deslocamentos $[K]$, Cross, Recalque e Mola).
-- `js/lab.js` — **Laboratório Livre (Mini-Ftool MEF 1D)** com arrastar e soltar.
+- `js/lab-solver.js`, `js/lab-render.js` e `js/lab.js` — **Laboratório Livre (Mini-Ftool MEF 1D)** modularizado em motor numérico, camada SVG/inspetor e orquestração de eventos.
 - `js/bank.js` — Banco de questões clássicas UTFPR/Süssekind/Martha com dicas progressivas e controle de navegação/lições.
 - `js/tools.js` — Atlas visual, Kurt Beyer, tabelas vivas de flechas e engastamento perfeito, conversor universal, calculadora $EI$/$EA$, materiais NBR e checklist salvo no navegador.
 - `obsoletos/` — Histórico de versões anteriores preservadas para backup.
 
-## Destaques da v30.5
+## Destaques da v30.6
 1. **Laboratório Livre (MEF 1D — `js/lab.js`):**
    - Montagem livre por arrastar e soltar na viga: forças pontuais $P$, cargas distribuídas trapezoidais $q_1 \to q_2$ (positivas e negativas), momentos concentrados $M_0$, apoios (Pino, Rolete, Engaste), **Rótulas Internas (Gerber)**, **Apoios Elásticos (Mola $k$)** e **Pilares de Apoio**.
    - **Pilares de Apoio completos:** 3 vínculos (Base Rotulada + Nó Rígido, Base Engastada + Nó Rígido e Biela/Biarticulado), edição de altura $h$, rigidez $EI_p$, força lateral pontual $H$ no topo e **carga distribuída lateral $w$ (vento/empuxo)** com detecção automática de instabilidade horizontal.

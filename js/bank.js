@@ -158,12 +158,12 @@ function openLes(i){
   const svg=$('exSvg'),nav=$('exNav'),sol=$('exSol');
   if(l.exSvg&&l.exSteps&&l.exSteps.length){
     EX_MAX=l.exSteps.length;
-    svg.innerHTML=l.exSvg;svg.style.display='block';nav.style.display='flex';
+    svg.innerHTML=l.exSvg;svg.classList.remove('is-hidden');svg.style.display='block';nav.classList.remove('is-hidden');nav.style.display='flex';
     sol.innerHTML=`<div class="ex-steps">${l.exSteps.map((st,idx)=>`<button type="button" class="ex-step" onclick="setExStep(${idx+1})"><div class="step-hd">Passo ${idx+1} — ${eq(st.hd)}</div><div class="ex-why"><b>Pra que serve:</b> ${eq(st.why)}</div><div class="math">${eq(st.eq)}</div><div class="ex-phys"><b>${st.physLbl||'Na estrutura'}:</b> ${eq(st.phys)}</div></button>`).join('')}</div>`;
     setExStep(0);
   }else{
     EX_MAX=0;EX_CUR=0;
-    svg.style.display='none';nav.style.display='none';
+    svg.classList.add('is-hidden');svg.style.display='none';nav.classList.add('is-hidden');nav.style.display='none';
     sol.innerHTML=eq(l.so||'');sol.style.display='none';
   }
 }
