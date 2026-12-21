@@ -64,8 +64,15 @@ if(!tr)out+=S.txt(x0,yB+44,`MA=${MA.toFixed(1)}`,'#22c55e',10)+S.txt(pxB,yB+44,`
 $('mainSvg').innerHTML=out;
 const spans=[{nm:'AB',L:L1,q:q1,Me:MA,Md:MB},{nm:'BC',L:L2,q:q2,Me:MB,Md:MC},{nm:'CD',L:L3,q:q3,Me:MC,Md:MD}];
 plotVM(Ltot,x0,x3,mkXs(Ltot,[L1,L1+L2]),x=>evalContSpans(spans,x),'x',[[L1,'Apoio B'],[L1+L2,'Apoio C']]);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
-$('ansCrit').innerHTML=eq(`<div class="math">θ_B = <b>${D1.toExponential(4)} rad</b> (${(D1*1e3).toFixed(3)} mrad) &nbsp;|&nbsp; θ_C = <b>${D2.toExponential(4)} rad</b> (${(D2*1e3).toFixed(3)} mrad)<br>Momentos Fletores (+ baixo / − topo): M_A = <b>${MA.toFixed(2)}</b> | M_B = <b>${MB.toFixed(2)}</b> | M_C = <b>${MC.toFixed(2)}</b> | M_D = <b>${MD.toFixed(2)} kN·m</b></div>`);
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
+renderCritCards([
+  {k:'Rotação θ_B',v:`${(D1*1e3).toFixed(3)} mrad`,sub:`${D1.toExponential(3)} rad`,tone:'ac'},
+  {k:'Rotação θ_C',v:`${(D2*1e3).toFixed(3)} mrad`,sub:`${D2.toExponential(3)} rad`,tone:'ac'},
+  {k:'Momento M_A',v:`${MA.toFixed(2)} kN·m`,sub:'Extremo esquerdo',tone:'ok'},
+  {k:'Momento M_B',v:`${MB.toFixed(2)} kN·m`,sub:'Apoio interno B',tone:'wn'},
+  {k:'Momento M_C',v:`${MC.toFixed(2)} kN·m`,sub:'Apoio interno C',tone:'wn'},
+  {k:'Momento M_D',v:`${MD.toFixed(2)} kN·m`,sub:'Extremo direito',tone:'ok'}
+],{badge:'Deslocamentos (g = 2)'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Graus de Liberdade (g = 2) e Sistema Principal',why:'Travando apenas as 2 rotações internas (B e C), isolamos cada vão como barra tabelada (biengastada ou engastada-apoiada).',eq:`Incógnitas: D_1 = θ_B, D_2 = θ_C | Extremos A e D: <b>${isEng?'Engastados (4EI/L)':'Apoiados (3EI/L)'}</b>`,phys:'Convenção nodal adotada: momentos e rotações positivos no sentido HORÁRIO.',physLbl:'Na viga'},
 {hd:'Passo 2 — Caso 0: Termos de Carga (f_10 e f_20)',why:'Soma os momentos de engastamento perfeito que chegam nas travas B e C devido às cargas q_1, q_2 e q_3.',eq:`<b>f_10 = ${mBA0.toFixed(2)} + (${mBC0.toFixed(2)}) = ${f10.toFixed(2)} kN·m</b><br><b>f_20 = ${mCB0.toFixed(2)} + (${mCD0.toFixed(2)}) = ${f20.toFixed(2)} kN·m</b>`,phys:'f_10 e f_20 são os desequilíbrios que forçam os nós B e C a girar quando soltamos as travas.',physLbl:'Na viga'},
@@ -135,10 +142,15 @@ $('mainSvg').innerHTML=out;
 const mStr=moms.map(([nm,v])=>`M_${nm} = ${v.toFixed(2)}`).join(' | ');
 $('valMsg').className='val-banner '+(tr?'wn':'ok');
 $('valMsg').innerHTML=eq(tr?`MODO TREINO CROSS (${nV} Vãos) — Calcule FD, M_0 e balanceie os nós internos.`:`Cross (${nV} Vãos) • ${mStr} kN·m`);
-$('ansCrit').innerHTML=eq(`<div class="math">Momentos Fletores (+ baixo / − topo): ${moms.map(([nm,v])=>`M_${nm} = <b>${v.toFixed(2)}</b>`).join(' | ')} kN·m</div>`);
+renderCritCards(moms.map(([nm,v],i)=>({
+  k:`Momento M_${nm}`,
+  v:`${v.toFixed(2)} kN·m`,
+  sub:v<0?'Tração superior':'Tração inferior',
+  tone:(i===0||i===moms.length-1)?'ok':'wn'
+})),{badge:`Cross (${nV} vãos)`});
 setSim(moms.map(([nm,val])=>({label:`M_${nm}`,unit:'kN·m',val})),tr);
 plotVM(Ltot,x0,xEnd,mkXs(Ltot,marks.map(m=>m[0])),x=>evalContSpans(spans,x),'x',marks);
-if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}
+if(tr){$('diagWrap').style.display='none';$('probeBar').style.display='none';}else{$('diagWrap').style.display='flex';}
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Rigidez Relativa (k) e Fatores de Distribuição (FD)',why:'Define qual fração do desequilíbrio de cada nó interno vai para a barra esquerda e qual vai para a direita.',eq:step1,phys:'A soma dos FDs em cada nó interno fecha exatamente em 1,000.',physLbl:'Na viga'},
 {hd:'Passo 2 — Tabela Iterativa de Cross (Balanceamento & Transmissão)',why:'Distribui (−ΔM)·FD em cada nó e transmite 50% ao extremo engastado oposto até o desequilíbrio zerar.',eq:tblHtml,phys:'Compare os valores finais com o Método dos Deslocamentos [K] — eles convergem para o mesmo resultado exato!',physLbl:'Na viga'},
@@ -157,7 +169,12 @@ out+=S.ln(x0,yB,x1,yB,'#475569',1.5,'4 4')+`<path d="M${x0},${yB} C${x0+220},${y
 out+=S.sup(x0,yB,'engaste')+S.sup(x1,yB+dy,'rolete')+S.arr(x1+28,yB,x1+28,yB+dy,'#f43f5e',2)+S.txt(x1+36,yB+dy/2+4,`ρ=${(rho*1000).toFixed(0)}mm`,'#f43f5e',10.5,'start');
 if(!tr)out+=S.txt(370,218,`MA final = ${MA.toFixed(2)} kN·m | RB final = ${RB.toFixed(2)} kN`,'#22c55e',11.5);
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">Sem recalque: M_A0 = ${MA0.toFixed(2)} kN·m, R_B0 = ${RB0.toFixed(2)} kN<br>Com recalque: M_A = <b>${MA.toFixed(2)} kN·m</b> | R_B = <b>${RB.toFixed(2)} kN</b></div>`);
+renderCritCards([
+  {k:'M_A (sem recalque)',v:`${MA0.toFixed(2)} kN·m`,sub:`R_B0 = ${RB0.toFixed(2)} kN`,tone:'ac'},
+  {k:'Acréscimo ΔM_A',v:`${dMA>=0?'+':''}${dMA.toFixed(2)} kN·m`,sub:`ρ = ${(rho*1000).toFixed(0)} mm (↓)`,tone:'wn'},
+  {k:'M_A final',v:`${MA.toFixed(2)} kN·m`,sub:MA>0?'Inverteu sinal (+)':'Tração superior (−)',tone:MA>0?'dg':'ok'},
+  {k:'R_B final',v:`${RB.toFixed(2)} kN`,sub:`ΔR_B = ${dRB.toFixed(2)} kN`,tone:'ok'}
+],{badge:'Recalque de Apoio'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Parcela da carga distribuída q (sem recalque)',why:'Separamos primeiro o efeito das cargas verticais na viga com apoios indeslocáveis.',eq:`R_B0 = (3/8)·q·L = <b>${RB0.toFixed(2)} kN</b> | M_A0 = −q·L²/8 = <b>${MA0.toFixed(2)} kN·m</b>`,phys:'Sem recalque, o engaste A fica tracionado na fibra superior (M_A0 negativo).',physLbl:'Na viga'},
 {hd:'Passo 2 — Parcela do recalque ρ = '+rho+' m (EI não cancela!)',why:'O recalque impõe curvatura forçada proporcional a EI; usamos kN e m em tudo.',eq:`ΔR_B = −3·EI·ρ / L³ = <b>${dRB.toFixed(2)} kN</b> | ΔM_A = +3·EI·ρ / L² = <b>+${dMA.toFixed(2)} kN·m</b>`,phys:'Quanto mais rígida a viga (maior EI), maior o esforço gerado pelo mesmo recalque!',physLbl:'Na viga'},
@@ -178,7 +195,12 @@ out+=S.ln(x0,yB,x1,yB,'#e6edf7',5)+S.sup(x0,yB,'pino')+S.sup(x1,yB,'rolete')+S.s
 out+=S.txt(pxM+18,yB+30,`k=${k} kN/m`,'#22c55e',10.5,'start')+S.dim(x0,pxM,218,`xm=${a}m`)+S.dim(pxM,x1,218,`${b.toFixed(1)}m`);
 if(!tr)out+=S.txt(pxM+18,yB+45,`X=${fM.toFixed(1)} kN (u=${(uM*1000).toFixed(2)}mm)`,'#f59e0b',10.5,'start')+S.txt(x0,yB+42,`RA=${RA.toFixed(1)}`,'#22c55e',10.5)+S.txt(x1,yB+42,`RB=${RB.toFixed(1)}`,'#22c55e',10.5);
 $('mainSvg').innerHTML=out;
-$('ansCrit').innerHTML=eq(`<div class="math">X_mola = <b>${fM.toFixed(2)} kN</b> | u = <b>${(uM*1000).toFixed(2)} mm</b> | R_A = <b>${RA.toFixed(2)} kN</b> | R_B = <b>${RB.toFixed(2)} kN</b></div>`);
+renderCritCards([
+  {k:'Força X_mola',v:`${fM.toFixed(2)} kN`,sub:`k = ${k} kN/m`,tone:'wn'},
+  {k:'Cedimento u',v:`${(uM*1000).toFixed(2)} mm`,sub:`em x_m = ${a} m`,tone:'ac'},
+  {k:'Reação R_A',v:`${RA.toFixed(2)} kN`,sub:'Apoio esquerdo',tone:'ok'},
+  {k:'Reação R_B',v:`${RB.toFixed(2)} kN`,sub:'Apoio direito',tone:'ok'}
+],{badge:'Apoio Elástico'});
 $('ansSteps').innerHTML=stepsHtml([
 {hd:'Passo 1 — Sistema Principal (Viga biapoiada sem a mola)',why:'Calculamos quanto a viga afundaria no ponto x_m = '+a+' m se a mola não existisse.',eq:`δ_10 = q·a·(L³ − 2L·a² + a³) / (24·EI) = <b>${(d10*1000).toFixed(2)} mm</b> (${d10.toFixed(6)} m)`,phys:'Essa é a flecha livre que a mola vai tentar segurar.',physLbl:'Na viga'},
 {hd:'Passo 2 — Flexibilidade da viga (f_11) e da mola (1/k)',why:'Como a mola cede u = X/k, somamos 1/k à flexibilidade da viga f_11 (mantendo EI explícito!).',eq:`f_11 = <b>${f11.toExponential(3)} m/kN</b> | 1/k = <b>${(1/k).toExponential(3)} m/kN</b>`,phys:'Se k → ∞ (apoio rígido), 1/k → 0 e voltamos ao apoio comum.',physLbl:'Na viga'},

@@ -131,8 +131,10 @@ applyTheme(saved);
 document.addEventListener('keydown',e=>{
 if(e.key==='Escape'){togNav(false);setLabTool('select');}
 if((e.key==='Delete'||e.key==='Backspace')&&mod===1&&$('m1T')?.value==='lab'&&LAB.sel&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();delLabSel();}
-if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#gCtrls')){
-const btn=document.querySelector('#gCtrls .bp');if(btn){e.preventDefault();btn.click();}
+if(e.key==='Enter'&&e.target&&e.target.closest){
+if(e.target.closest('#simFields')&&typeof checkSim==='function'){e.preventDefault();checkSim();return;}
+if(e.target.closest('#pracFields')&&typeof checkPractice==='function'){e.preventDefault();checkPractice();return;}
+if(e.target.closest('#gCtrls')){const btn=document.querySelector('#gCtrls .bp');if(btn){e.preventDefault();btn.click();}}
 }
 });
 })();

@@ -1,8 +1,33 @@
 const $=id=>document.getElementById(id), num=(id,d=0)=>{const v=parseFloat($(id)?.value);return Number.isFinite(v)?v:d};
-const tog=(id,disp='block')=>{const e=$(id);if(e)e.style.display=e.style.display===disp?'none':disp};
+function syncActionBtns(){
+const pairs=[['btnDiag','diagWrap'],['btnCrit','ansCrit'],['btnSteps','ansSteps'],['btnSim','simBox']];
+pairs.forEach(([bid,pid])=>{
+const b=$(bid),p=$(pid);if(!b||!p)return;
+const on=!!(p.style.display&&p.style.display!=='none');
+b.classList.toggle('on',on);
+b.setAttribute('aria-pressed',String(on));
+});
+}
+const tog=(id,disp='block')=>{
+const e=$(id);if(!e)return;
+const next=e.style.display===disp?'none':disp;
+e.style.display=next;
+if(next!=='none')e.classList.remove('is-hidden');
+if(id==='diagWrap'){
+const pb=$('probeBar');
+if(pb)pb.style.display=(next!=='none'&&PROBE)?'flex':'none';
+}
+if(next!=='none'&&(id==='diagWrap'||id==='ansCrit'||id==='ansSteps')){
+if(typeof LAB_CHALLENGE!=='undefined'&&LAB_CHALLENGE){
+LAB_CHALLENGE=null;
+if(typeof drawLabSvg==='function'&&typeof LAB_LAST_SOL!=='undefined')drawLabSvg(LAB_LAST_SOL);
+}
+}
+syncActionBtns();
+};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const inp=(id,lbl,val,st='1',ex='',w='')=>`<label${w?' '+w:''}>${lbl}<input id="${id}" type="number" step="${st}" value="${val}"${ex?' '+ex:''}/></label>`;
-const sel=(id,lbl,opts,ex='',w='')=>`<label${w?' '+w:''}>${lbl}<select id="${id}"${ex?' '+ex:''}>${opts.map(([v,t,s])=>`<option value="${v}"${s?' selected':''}>${t}</option>`).join('')}</select></label>`;
+const inp=(id,lbl,val,st='1',ex='',w='')=>`<label${w?' '+w:''}><span>${lbl}</span><input id="${id}" type="number" step="${st}" value="${val}"${ex?' '+ex:''}/></label>`;
+const sel=(id,lbl,opts,ex='',w='')=>`<label${w?' '+w:''}><span>${lbl}</span><select id="${id}"${ex?' '+ex:''}>${opts.map(([v,t,s])=>`<option value="${v}"${s?' selected':''}>${t}</option>`).join('')}</select></label>`;
 function mkXs(L,crit=[],n=160){
 const xs=[];for(let i=0;i<=n;i++)xs.push((i/n)*L);
 crit.forEach(c=>{if(c>1e-5&&c<L-1e-5)xs.push(c-1e-5,c,c+1e-5);else if(c>=0&&c<=L)xs.push(c);});
@@ -37,14 +62,28 @@ function updScoreBadge(){
 const sc=getScores()[mod]||{ok:0,tot:0};
 const el=$('simScore');if(el)el.textContent=`Placar ${sc.ok}/${sc.tot}`;
 }
+function renderCritCards(items,opts={}){
+const el=$('ansCrit');if(!el)return;
+el.classList.remove('crit-grid');
+const badge=opts.badge?`<span class="pill">${eq(opts.badge)}</span>`:'';
+const extra=opts.extra?`<div class="crit-extra">${eq(opts.extra)}</div>`:'';
+const cards=(items||[]).map(it=>{
+const tone=it.tone?` crit-${it.tone}`:'';
+return `<div class="crit-item${tone}"><span class="crit-k">${eq(it.k)}</span><span class="crit-v">${eq(it.v)}</span>${it.sub?`<span class="crit-sub">${eq(it.sub)}</span>`:''}</div>`;
+}).join('');
+el.innerHTML=`<div class="crit-panel"><div class="crit-hd"><span class="crit-title">${eq(opts.title||'Valores Críticos')}</span>${badge}</div><div class="crit-grid">${cards}</div>${extra}</div>`;
+}
 function setSim(fields,openBox=false){
 SIM_CFG={fields,scored:false};
 const box=$('simBox'),wrap=$('simFields'),msg=$('simMsg');
 if(!wrap)return;
-wrap.innerHTML=fields.map((f,i)=>`<div class="sim-item"><label>${eq(f.label)} (${f.unit})<input id="sim_${i}" type="text" inputmode="decimal" placeholder="Ex: 12,5"/></label><div id="simfb_${i}" class="sim-fb"></div></div>`).join('');
+wrap.innerHTML=fields.map((f,i)=>`<div class="sim-item"><label><span>${eq(f.label)} (${f.unit})</span><input id="sim_${i}" type="text" inputmode="decimal" placeholder="Ex: 12,5"/></label><div id="simfb_${i}" class="sim-fb"></div></div>`).join('');
 msg.textContent='';msg.className='';
-if(openBox)box.style.display='flex';
+if(box)box.classList.remove('is-hidden');
+if(openBox&&box)box.style.display='flex';
+const bs=$('btnSim');if(bs)bs.style.display='inline-flex';
 updScoreBadge();
+syncActionBtns();
 }
 function clearSim(){
 SIM_CFG.fields.forEach((_,i)=>{const inp=$('sim_'+i),fb=$('simfb_'+i);if(inp){inp.value='';inp.className='';}if(fb)fb.textContent='';});
