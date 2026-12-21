@@ -1,0 +1,6 @@
+# Pastas auxiliares e backups fora do código de produção
+config-unslop/
+obsoletos/
+graphify-out/
+*.zip
+*.png
