@@ -1,4 +1,4 @@
-# Hub de Estruturas — v28.3 (Modular • 100% Client-Side)
+# Hub de Estruturas — v30.3 (Modular • 100% Client-Side)
 
 Plataforma web interativa modular para estudo, visualização e conferência de **Estática**, **Resistência dos Materiais 1 e 2** e **Análise Estrutural 1 e 2**, calibrada para a grade de Engenharia Civil da **UTFPR** e pronta para rodar localmente ou na Vercel sem backend.
 
@@ -11,10 +11,9 @@ Plataforma web interativa modular para estudo, visualização e conferência de 
 - `js/lab.js` — **Laboratório Livre (Mini-Ftool MEF 1D)** com arrastar e soltar.
 - `js/bank.js` — Banco de questões clássicas UTFPR/Süssekind/Martha com dicas progressivas e controle de navegação/lições.
 - `js/tools.js` — Atlas visual, Kurt Beyer, tabelas vivas de flechas e engastamento perfeito, conversor universal, calculadora $EI$/$EA$, materiais NBR e checklist salvo no navegador.
-- `LIVROS/` — Bibliografia de apoio, tabelas de integração e listas de exercícios (CC77E / UTFPR).
 - `obsoletos/` — Histórico de versões anteriores preservadas para backup.
 
-## Destaques da v28.3
+## Destaques da v30.3
 1. **Laboratório Livre (MEF 1D — `js/lab.js`):**
    - Montagem livre por arrastar e soltar na viga: forças pontuais $P$, cargas distribuídas trapezoidais $q_1 \to q_2$ (positivas e negativas), momentos concentrados $M_0$, apoios (Pino, Rolete, Engaste), **Rótulas Internas (Gerber)**, **Apoios Elásticos (Mola $k$)** e **Pilares de Apoio**.
    - **Pilares de Apoio completos:** 3 vínculos (Base Rotulada + Nó Rígido, Base Engastada + Nó Rígido e Biela/Biarticulado), edição de altura $h$, rigidez $EI_p$, força lateral pontual $H$ no topo e **carga distribuída lateral $w$ (vento/empuxo)** com detecção automática de instabilidade horizontal.
