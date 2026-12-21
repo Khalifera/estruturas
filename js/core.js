@@ -33,14 +33,61 @@ const xs=[];for(let i=0;i<=n;i++)xs.push((i/n)*L);
 crit.forEach(c=>{if(c>1e-5&&c<L-1e-5)xs.push(c-1e-5,c,c+1e-5);else if(c>=0&&c<=L)xs.push(c);});
 return xs.sort((a,b)=>a-b);
 }
-function eq(html){
-return String(html).split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/gi).map(part=>{
-if(part.startsWith('<'))return part;
+const MATH_UNIT_RE=/^(?:kN|MN|N|MPa|GPa|kPa|Pa|mm|cm|m|m²|m³|m⁴|mm²|mm³|mm⁴|cm²|cm³|cm⁴|rad|mrad|s|s²|tf|kgf|kg|un|sim|não|nao|baixo|topo|esq\.?|dir\.?|grau|graus|hp|kW|W)$/i;
+const MATH_SYM_RE=/^(?:dV|dM|dy|dx|dθ|EI|EA|GJ|FD|FT|FS|LN|CG|SP|[A-Za-zΑ-Ωα-ωστρδφεθλΔΣ])$/;
+function isMathFrac(a,b){
+if(!a||!b)return false;
+const ac=a.trim(),bc=b.trim();
+if(MATH_UNIT_RE.test(ac)||MATH_UNIT_RE.test(bc))return false;
+if(/^(?:V|M|N|T|C|A|B|D|E|F|L|S|I|II)$/i.test(ac)&&/^(?:A|B|C|D|E|F|M|N|T|V|I|II|III|0)$/.test(bc)&&!ac.includes('·')&&!bc.includes('·')&&!((ac==='M'&&bc==='I')||(ac==='N'&&bc==='A')||(ac==='M'&&bc==='W')||(ac==='σ'&&bc==='E')||(ac==='P'&&bc==='A')||(ac==='V'&&bc==='A')||(ac==='M'&&bc==='L')||(ac==='P'&&bc==='L')))return false;
+if(/^\d+$/.test(ac)&&/^\d+$/.test(bc))return false;
+const hasMarker=s=>/[·²³⁴√π_]/.test(s);
+if(hasMarker(ac)||hasMarker(bc))return true;
+if(MATH_SYM_RE.test(ac)&&(MATH_SYM_RE.test(bc)||/^\d+$/.test(bc)))return true;
+if(/^\d+$/.test(ac)&&MATH_SYM_RE.test(bc))return true;
+return false;
+}
+function fmtMathText(str){
+let s=str.replace(/√\(([^()]{1,40})\)/g,'<span class="sqrt"><span class="rad">√</span><span class="rad-in">$1</span></span>');
+const stripP=x=>x.replace(/^\(([\s\S]*)\)$/,'$1').trim();
+const tok='[A-Za-z0-9Α-Ωα-ωστρδφεθλΔΣπ√_²³⁴\']+(?:·[A-Za-z0-9Α-Ωα-ωστρδφεθλΔΣπ√_²³⁴\']+)*';
+// Parenthesized numerator or denominator
+s=s.replace(new RegExp(`(\\([^()]{1,40}\\))\\s*\\/\\s*(\\([^()]{1,36}\\)|${tok})`,'g'),(m,num,den)=>{
+const dc=stripP(den);
+if(MATH_UNIT_RE.test(dc))return m;
+return `<span class="frac"><span class="fn">${stripP(num)}</span><span class="fd">${dc}</span></span>`;
+});
+s=s.replace(new RegExp(`(${tok})\\s*\\/\\s*(\\([^()]{1,36}\\))`,'g'),(m,num,den)=>{
+if(MATH_UNIT_RE.test(num.trim()))return m;
+return `<span class="frac"><span class="fn">${num.trim()}</span><span class="fd">${stripP(den)}</span></span>`;
+});
+// Simple term/term fractions outside already-created HTML tags
+s=s.split(/(<[^>]+>)/g).map(seg=>{
+if(seg.startsWith('<'))return seg;
+return seg.replace(new RegExp(`(^|[^A-Za-z0-9_>/])(${tok})\\s*\\/\\s*(${tok})(?=$|[^A-Za-z0-9_/<])`,'g'),(m,pre,num,den)=>{
+if(!isMathFrac(num,den))return m;
+return `${pre}<span class="frac"><span class="fn">${num}</span><span class="fd">${den}</span></span>`;
+});
+}).join('');
+return s;
+}
+function fmtInlineTokens(part){
 return part
 .replace(/([A-Za-zΑ-Ωα-ωστρδφεθλΔΣ])_([A-Za-z0-9,']+)/g,'$1<sub>$2</sub>')
 .replace(/(⇒|→|↔)/g,'<span class="arr">$1</span>')
-.replace(/(\s=\s|≤|≥|±|∫|Σ|√)/g,'<span class="op">$1</span>');
+.replace(/(\s=\s|≤|≥|±|∫|Σ)/g,'<span class="op">$1</span>')
+.replace(/√([0-9A-Za-zΑ-Ωα-ω]+)/g,'<span class="op">√</span>$1');
+}
+function eq(html){
+return String(html).split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/gi).map(part=>{
+if(part.startsWith('<'))return part;
+return fmtMathText(part).split(/(<[^>]+>)/g).map(seg=>seg.startsWith('<')?seg:fmtInlineTokens(seg)).join('');
 }).join('');
+}
+function svgMath(t){
+const s=String(t);
+if(s.includes('<'))return s;
+return s.replace(/([A-Za-zΑ-Ωα-ωστρδφεθλΔΣ])_([A-Za-z0-9,']+)/g,'$1<tspan dy="3" font-size="76%">$2</tspan><tspan dy="-3">&#8203;</tspan>');
 }
 function renderFormulaCards(list){
 const items=[];
@@ -184,7 +231,7 @@ if($('extraSvg')){$('extraSvg').classList.add('is-hidden');$('extraSvg').style.d
 return {maxV,maxM};
 }
 const S={
-txt:(x,y,t,c='#e6edf7',sz=11.5,an='middle',fw=600)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" text-anchor="${an}">${t}</text>`,
+txt:(x,y,t,c='#e6edf7',sz=11.5,an='middle',fw=600)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" text-anchor="${an}">${svgMath(t)}</text>`,
 box:(x,y,w,h,st='#38bdf8',f='#172033',rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${st}"/>`,
 ln:(x1,y1,x2,y2,c='#e6edf7',w=2,da='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:''}/>`,
 arr:(x1,y1,x2,y2,c='#f59e0b',w=2.4)=>{
