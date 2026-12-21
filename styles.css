@@ -67,12 +67,12 @@ aside#sideNav{
   background:var(--rail);border-right:1px solid var(--bd);
   padding:16px 12px;display:flex;flex-direction:column;gap:8px;
   overflow-y:auto;overscroll-behavior:contain;
-  transform:translateX(-100%);visibility:hidden;box-shadow:none;
+  transform:translateX(-100%);visibility:hidden;pointer-events:none;box-shadow:none;
   transition:transform .22s var(--ease),visibility .22s;
 }
-aside#sideNav.open{transform:translateX(0);visibility:visible;box-shadow:var(--shadow-md);border-right-color:var(--bd2)}
-.nav-bd{display:none;position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(2px);z-index:var(--z-backdrop)}
-.nav-bd.on{display:block}
+aside#sideNav.open{transform:translateX(0);visibility:visible;pointer-events:auto;box-shadow:var(--shadow-md);border-right-color:var(--bd2)}
+.nav-bd{display:none;pointer-events:none;position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(2px);z-index:var(--z-backdrop)}
+.nav-bd.on{display:block;pointer-events:auto}
 .drawer-hd{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px;border-bottom:1px solid var(--bd)}
 .brand{display:flex;align-items:center;gap:8px}
 .brand-mark{width:28px;height:28px;border-radius:var(--r-sm);background:var(--ac);color:var(--ac-ink);display:grid;place-items:center}
@@ -100,7 +100,7 @@ main{display:flex;flex-direction:column;min-height:100dvh;width:100%}
   background:var(--bg);border-bottom:1px solid var(--bd);
   padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
 }
-.bar-left{display:flex;align-items:center;gap:8px;min-width:0}
+.bar-left{display:flex;align-items:center;gap:8px;min-width:0;position:relative;z-index:2}
 .bar-util{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .nav-trigger{
   display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--r-sm);
@@ -442,8 +442,11 @@ footer{font-size:12px;color:var(--mt);padding:20px 24px 28px;text-align:center;b
   .study-doc{width:100%;max-width:none}
 }
 @media(max-width:760px){
-  .bar{grid-template-columns:auto 1fr auto;padding:0 12px}
+  .bar{grid-template-columns:auto 1fr auto;padding:0 12px;gap:8px}
   .bar-heading,.bar-sep,.ghost-btn span{display:none}
+  .nav-trigger{min-height:36px;padding:6px 10px}
+  .tabs{justify-self:center;max-width:100%;overflow-x:auto}
+  .tb{padding:4px 8px;font-size:12px}
   .tools-wrap{padding:16px 12px 32px}
   .g2e,.g3,.vars-filter{grid-template-columns:1fr}
   .msvg{height:216px}.dsvg{height:156px}

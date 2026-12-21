@@ -5,7 +5,10 @@ function togNav(on){
   s.classList.toggle('open',open);
   s.setAttribute('aria-hidden',String(!open));
   b.classList.toggle('on',open);
-  if(t)t.setAttribute('aria-expanded',String(open));
+  if(t){
+    t.setAttribute('aria-expanded',String(open));
+    if(!open)t.focus();
+  }
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('sideNav')?.classList.contains('open'))togNav(false);
