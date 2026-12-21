@@ -1,815 +1,10 @@
-
-��
-��
-index.html��\<\!DOCTYPE html\>  
-\<html lang="pt-BR" data-theme="dark"\>  
-\<head\>  
-\<meta charset="UTF-8"/\>  
-\<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/\>  
-\<meta name="theme-color" id="metaTheme" content="\#0e0f12"/\>  
-\<title\>Hub de Estruturas — v30.4\</title\>  
-\<link rel="preconnect" href="https://fonts.googleapis.com"/\>  
-\<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/\>  
-\<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\&family=JetBrains+Mono:wght@400;500;600\&display=swap" rel="stylesheet"/\>  
-\<link rel="stylesheet" href="styles.css"/\>  
-\</head\>  
-\<body\>  
-\<a href="\#mainContent" class="skip-link"\>Pular para o conteúdo principal\</a\>  
-\<div id="navBd" class="nav-bd" aria-hidden="true" onclick="togNav(false)"\>\</div\>  
-  
-\<\!-- Slide-over Module Drawer (clean on desktop & mobile) --\>  
-\<aside id="sideNav" aria-label="Navegação de módulos" aria-hidden="true"\>  
- \<div class="drawer-hd"\>  
- \<div class="brand"\>  
- \<span class="brand-mark" aria-hidden="true"\>  
- \<svg class="ico" viewBox="0 0 24 24"\>\<path d="M3 20h18M5 20V8l7-4 7 4v12M5 12h14M12 4v16"/\>\</svg\>  
- \</span\>  
- \<span class="brand-name"\>Hub de Estruturas\</span\>  
- \</div\>  
- \<button class="icon-btn" type="button" aria-label="Fechar menu" onclick="togNav(false)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M18 6 6 18M6 6l12 12"/\>\</svg\>  
- \</button\>  
- \</div\>  
-  
- \<div class="nav-label"\>Módulos\</div\>  
- \<div id="modList"\>\</div\>  
-  
- \<div class="side-foot"\>  
- \<div class="nav-label"\>Atalhos\</div\>  
- \<button class="var-quick var-quick-primary" type="button" onclick="openLab()"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 12h18M6 12v5m12-5v5M4 17h4m8 0h4M12 4v6m0 0-3-3m3 3 3-3"/\>\</svg\>  
- \<span\>Laboratório Livre\</span\>  
- \</button\>  
- \<button class="var-quick" type="button" onclick="openBank()"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M9 11l3 3L22 4"/\>\<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/\>\</svg\>  
- \<span\>Banco de Questões\</span\>  
- \</button\>  
- \<button class="var-quick" type="button" onclick="openVars()"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/\>\<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/\>\</svg\>  
- \<span\>Guia de Variáveis (SI)\</span\>  
- \</button\>  
- \</div\>  
-\</aside\>  
-  
-\<main id="mainContent"\>  
- \<\!-- Single slim top command bar --\>  
- \<header class="bar"\>  
- \<div class="bar-left"\>  
- \<button id="navTrigger" class="nav-trigger" type="button" aria-label="Escolher módulo" aria-expanded="false" aria-controls="sideNav" onclick="togNav(true)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 6h18M3 12h18M3 18h18"/\>\</svg\>  
- \<span id="modTag"\>MÓDULO 1\</span\>  
- \</button\>  
- \<span class="bar-sep" aria-hidden="true"\>/\</span\>  
- \<h1 id="modHeading" class="bar-heading"\>Reações de Apoio e Diagramas (N, V, M) em Vigas\</h1\>  
- \</div\>  
-  
- \<div class="tabs" role="tablist" aria-label="Áreas do módulo"\>  
- \<button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')"\>Teoria\</button\>  
- \<button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vGen" id="tGen" onclick="setTab('gen')"\>Simulador\</button\>  
- \<button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')"\>Ferramentas\</button\>  
- \</div\>  
-  
- \<div class="bar-util"\>  
- \<button class="ghost-btn" type="button" onclick="openLab()" title="Abrir Laboratório Livre (MEF 1D)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 12h18M6 12v5m12-5v5M12 4v6"/\>\</svg\>  
- \<span\>Lab\</span\>  
- \</button\>  
- \<button class="icon-btn" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<circle cx="12" cy="12" r="4"/\>\<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/\>\</svg\>  
- \<span id="themeLbl" class="sr-only"\>Claro\</span\>  
- \</button\>  
- \<button class="icon-btn" type="button" onclick="window.print()" aria-label="Imprimir em PDF" title="Imprimir / PDF"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M6 9V2h12v7"/\>\<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/\>\<rect x="6" y="14" width="12" height="8"/\>\</svg\>  
- \</button\>  
- \</div\>  
- \</header\>  
-  
- \<div class="workspace"\>  
- \<\!-- ==================== TEORIA (EDITORIAL, SEM PAREDE DE CARDS) ==================== --\>  
- \<section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy"\>  
- \<div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"\>\</div\>  
-  
- \<div class="study-doc"\>  
- \<div class="study-head"\>  
- \<h2 id="lTitle"\>1. Vínculos, Estabilidade Geométrica e DCL\</h2\>  
- \<div class="subtabs" role="tablist" aria-label="Seções da lição"\>  
- \<button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp\_concept" id="st\_concept" data-sp="concept" onclick="setStudyPane('concept')"\>Conceito\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp\_rules" id="st\_rules" data-sp="rules" onclick="setStudyPane('rules')"\>Fórmulas \&amp; Roteiro\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp\_example" id="st\_example" data-sp="example" onclick="setStudyPane('example')"\>Exemplo Resolvido\</button\>  
- \</div\>  
- \</div\>  
-  
- \<div id="sp\_concept" class="study-pane on" role="tabpanel" aria-labelledby="st\_concept"\>  
- \<svg id="lSvg" class="lsvg" viewBox="0 0 720 175" role="img" aria-label="Esquema ilustrativo da lição"\>\</svg\>  
- \<div class="lb" id="lBody"\>\</div\>  
- \<div class="trap"\>  
- \<svg class="ico trap-ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/\>\<line x1="12" y1="9" x2="12" y2="13"/\>\<line x1="12" y1="17" x2="12.01" y2="17"/\>\</svg\>  
- \<div\>\<strong class="trap-lbl"\>Pegadinha clássica:\</strong\> \<span id="tTxt"\>\</span\>\</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="sp\_rules" class="study-pane" role="tabpanel" aria-labelledby="st\_rules"\>  
- \<div class="doc-block"\>  
- \<h3\>Fórmulas \&amp; Regras\</h3\>  
- \<div class="eq-list" id="fBox"\>\</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<h3\>Passo a Passo\</h3\>  
- \<ol id="sList"\>\</ol\>  
- \</div\>  
- \</div\>  
-  
- \<div id="sp\_example" class="study-pane" role="tabpanel" aria-labelledby="st\_example"\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Enunciado\</h3\>  
- \<button class="bs" type="button" id="btnExTog" onclick="togExSol()"\>Mostrar / Ocultar\</button\>  
- \</div\>  
- \<div id="exEn" class="eq-inline ex-en"\>\</div\>  
- \<svg id="exSvg" class="exsvg is-hidden" viewBox="0 0 720 230" role="img" aria-label="Diagrama progressivo do exemplo resolvido"\>\</svg\>  
- \<div id="exNav" class="ex-nav is-hidden"\>  
- \<span id="exStepLbl" class="ex-step-badge"\>Enunciado (0/3)\</span\>  
- \<div class="row"\>  
- \<button class="bs" type="button" id="exPrev" onclick="stepEx(-1)"\>Anterior\</button\>  
- \<button class="bp" type="button" id="exNext" onclick="stepEx(1)"\>Próximo passo\</button\>  
- \<button class="bs" type="button" onclick="setExStep(EX\_MAX)"\>Ver tudo\</button\>  
- \</div\>  
- \</div\>  
- \<div id="exSol" class="exb"\>\</div\>  
- \</div\>  
- \</div\>  
- \</div\>  
- \</section\>  
-  
- \<\!-- ==================== SIMULADOR & LAB (CANVAS FULL-WIDTH) ==================== --\>  
- \<section id="vGen" class="gen-wrap is-hidden" role="tabpanel" aria-labelledby="tGen"\>  
- \<div class="wb"\>  
- \<aside class="wb-side" aria-label="Inspetor de parâmetros"\>  
- \<div class="insp-top"\>  
- \<h3 id="gTitle"\>Parâmetros\</h3\>  
- \<span id="simScore" class="score-pill"\>0/0\</span\>  
- \</div\>  
- \<div id="gCtrls" class="ctrls"\>\</div\>  
- \</aside\>  
-  
- \<div class="wb-main"\>  
- \<div id="labBar" class="lab-bar" role="toolbar" aria-label="Ferramentas do Laboratório Livre"\>  
- \<div class="lab-grp"\>  
- \<button class="lab-btn on" type="button" id="lt\_select" onclick="setLabTool('select')" title="Selecionar e arrastar"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/\>\</svg\>  
- Mover  
- \</button\>  
- \</div\>  
- \<span class="lab-sep" aria-hidden="true"\>\</span\>  
- \<div class="lab-grp"\>  
- \<button class="lab-btn" type="button" id="lt\_addP" onclick="setLabTool('addP')" title="Adicionar força pontual P"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M12 4v14m0 0-5-5m5 5 5-5M5 20h14"/\>\</svg\>  
- P  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addQ" onclick="setLabTool('addQ')" title="Adicionar carga distribuída q"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 7h16M6 7v9m6-9v9m6-9v9"/\>\</svg\>  
- q  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addM" onclick="setLabTool('addM')" title="Adicionar momento concentrado M₀"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/\>\<path d="M21 3v5h-5"/\>\</svg\>  
- M₀  
- \</button\>  
- \</div\>  
- \<span class="lab-sep" aria-hidden="true"\>\</span\>  
- \<div class="lab-grp"\>  
- \<button class="lab-btn" type="button" id="lt\_addS" onclick="setLabTool('addS')" title="Adicionar apoio (Pino, Rolete, Engaste)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M12 6l7 11H5zM4 20h16"/\>\</svg\>  
- Apoio  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addC" onclick="setLabTool('addC')" title="Adicionar pilar de apoio"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 6h16M12 6v13M7 19h10"/\>\<rect x="10" y="6" width="4" height="4" fill="currentColor" stroke="none"/\>\</svg\>  
- Pilar  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addH" onclick="setLabTool('addH')" title="Adicionar rótula interna (M = 0)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 12h6m6 0h6"/\>\<circle cx="12" cy="12" r="3"/\>\</svg\>  
- Rótula  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addK" onclick="setLabTool('addK')" title="Adicionar mola elástica k"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M12 3v3l-4 2 8 3-8 3 8 3-4 2v2M7 21h10"/\>\</svg\>  
- Mola  
- \</button\>  
- \</div\>  
- \<span class="lab-sep" aria-hidden="true"\>\</span\>  
- \<button class="lab-btn dg" type="button" onclick="delLabSel()" title="Excluir item selecionado (Del)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/\>\</svg\>  
- Excluir  
- \</button\>  
- \</div\>  
-  
- \<div class="canvas-stage"\>  
- \<svg id="mainSvg" class="msvg" viewBox="0 0 760 245" role="img" aria-label="Modelo estrutural principal"\>\</svg\>  
- \</div\>  
-  
- \<div id="valMsg" class="val-banner ok" role="status" aria-live="polite"\>\</div\>  
-  
- \<div class="action-strip"\>  
- \<button class="bs" type="button" id="btnDiag" onclick="tog('diagWrap','flex')"\>Diagramas\</button\>  
- \<button class="bs" type="button" onclick="tog('ansCrit')"\>Valores Críticos\</button\>  
- \<button class="bs" type="button" onclick="tog('ansSteps')"\>Passo a Passo\</button\>  
- \<button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')"\>Simulado (±2%)\</button\>  
- \<button class="ghost-btn ml-auto" type="button" onclick="openVars()"\>Guia SI\</button\>  
- \</div\>  
-  
- \<div id="simBox" class="sim-box"\>  
- \<div class="card-hd"\>  
- \<b class="sim-title"\>Modo Simulado (±2%)\</b\>  
- \<div class="row"\>  
- \<button class="bp bp-sm" type="button" onclick="checkSim()"\>Validar\</button\>  
- \<button class="bs bs-sm" type="button" onclick="clearSim()"\>Limpar\</button\>  
- \</div\>  
- \</div\>  
- \<div id="simFields" class="sim-grid"\>\</div\>  
- \<div id="simMsg" class="sim-msg" role="status" aria-live="polite"\>\</div\>  
- \</div\>  
-  
- \<div id="probeBar" class="probe"\>  
- \<span class="probe-lbl"\>Corte\</span\>  
- \<input id="xSlider" type="range" min="0" max="6" step="0.05" value="3" aria-label="Posição da seção de corte" oninput="updProbe()"/\>  
- \<span id="probeOut" class="probe-val"\>\</span\>  
- \</div\>  
-  
- \<div id="diagWrap" class="col diag-wrap"\>  
- \<svg id="shearSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de esforço cortante"\>\</svg\>  
- \<svg id="momentSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de momento fletor"\>\</svg\>  
- \<svg id="extraSvg" class="dsvg is-hidden" viewBox="0 0 760 170" role="img" aria-label="Diagrama complementar"\>\</svg\>  
- \</div\>  
-  
- \<div id="ansCrit" class="gab"\>\</div\>  
- \<div id="ansSteps" class="gab"\>\</div\>  
- \</div\>  
- \</div\>  
- \</section\>  
-  
- \<\!-- ==================== FERRAMENTAS & QUESTÕES ==================== --\>  
- \<section id="vTools" class="tools-wrap is-hidden" role="tabpanel" aria-labelledby="tTools"\>  
- \<div class="tools-nav"\>  
- \<div class="tools-title"\>  
- \<span id="tmBadge" class="sr-only"\>FERRAMENTAS\</span\>  
- \<span id="tmSub"\>Ferramentas \&amp; Tabelas\</span\>  
- \</div\>  
- \<div class="subtabs" role="tablist" aria-label="Seções de ferramentas"\>  
- \<button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tMod" id="bMod" onclick="setScope('mod')"\>Do Módulo\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tBank" id="bBank" onclick="setScope('bank')"\>Questões\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVars" id="bVars" onclick="setScope('vars')"\>Variáveis SI\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tConv" id="bConv" onclick="setScope('conv')"\>Conversor\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')"\>Checklist (\<span id="mProg"\>0%\</span\>)\</button\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tMod" class="col" role="tabpanel" aria-labelledby="bMod"\>\</div\>  
-  
- \<div id="tBank" class="col is-hidden" role="tabpanel" aria-labelledby="bBank"\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Banco de Questões (UTFPR • Süssekind • Martha)\</h3\>  
- \<span class="meta-count" id="qCount"\>11 questões\</span\>  
- \</div\>  
- \<div class="row" role="group" aria-label="Filtrar questões por módulo"\>  
- \<button class="bs on" type="button" id="qf\_all" onclick="renderBank('all')"\>Todas\</button\>  
- \<button class="bs" type="button" id="qf\_1" onclick="renderBank('1')"\>Mód. 1\</button\>  
- \<button class="bs" type="button" id="qf\_2" onclick="renderBank('2')"\>Mód. 2\</button\>  
- \<button class="bs" type="button" id="qf\_3" onclick="renderBank('3')"\>Mód. 3\</button\>  
- \<button class="bs" type="button" id="qf\_4" onclick="renderBank('4')"\>Mód. 4\</button\>  
- \<button class="bs" type="button" id="qf\_5" onclick="renderBank('5')"\>Mód. 5\</button\>  
- \</div\>  
- \<div id="qList" class="col"\>\</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tVars" class="col is-hidden" role="tabpanel" aria-labelledby="bVars"\>  
- \<div class="tip-grid"\>  
- \<div class="tip-box"\>\<b\>Tensões (Mód. 3–4):\</b\> use \<b\>N\</b\> e \<b\>mm\</b\> → resultado direto em \<b\>MPa\</b\>.\</div\>  
- \<div class="tip-box"\>\<b\>Flechas \&amp; Hiper. (Mód. 4–5):\</b\> use \<b\>kN\</b\> e \<b\>m\</b\> → \<b\>EI\</b\> em kN·m² e \<b\>δ\</b\> em m.\</div\>  
- \<div class="tip-box"\>\<b\>Sinais:\</b\> \<b\>+N\</b\> Tração / \<b\>−N\</b\> Compressão • \<b\>+M\</b\> traciona fibra inferior.\</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Dicionário de Variáveis (SI)\</h3\>  
- \<span class="meta-count" id="varCount"\>47 variáveis\</span\>  
- \</div\>  
- \<div class="ctrl-grid vars-filter"\>  
- \<label\>Buscar\<input id="varSearch" type="search" autocomplete="off" placeholder="Ex: P, inércia, MPa, mola, σ…" oninput="renderVars()"/\>\</label\>  
- \<label\>Categoria\<select id="varCat" onchange="renderVars()"\>  
- \<option value="all"\>Todas\</option\>  
- \<option value="forcas"\>Forças \&amp; Cargas\</option\>  
- \<option value="esforcos"\>Esforços \&amp; Momentos\</option\>  
- \<option value="geom"\>Geometria \&amp; Seção\</option\>  
- \<option value="tensao"\>Tensões \&amp; Deformações\</option\>  
- \<option value="hiper"\>Materiais \&amp; Hiperestática\</option\>  
- \</select\>\</label\>  
- \</div\>  
- \<div class="tbl-wrap"\>  
- \<table\>  
- \<thead\>\<tr\>\<th class="th-sym"\>Símbolo\</th\>\<th\>Nome\</th\>\<th class="th-eq"\>Fórmula\</th\>\<th class="th-unit"\>SI\</th\>\<th class="th-unit"\>Prova\</th\>\<th\>Uso\</th\>\</tr\>\</thead\>  
- \<tbody id="varTbl"\>\</tbody\>  
- \</table\>  
- \</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tConv" class="col is-hidden" role="tabpanel" aria-labelledby="bConv"\>  
- \<div class="g2e"\>  
- \<div class="doc-block"\>  
- \<h3\>Conversor Universal\</h3\>  
- \<div class="ctrl-grid"\>  
- \<label\>Valor\<input id="cVal" type="number" step="any" value="200" oninput="runConv()"/\>\</label\>  
- \<label\>Conversão\<select id="cType" onchange="runConv()"\>  
- \<option value="gpa\_knm2"\>GPa → kN/m²\</option\>\<option value="gpa\_mpa"\>GPa → MPa\</option\>  
- \<option value="mpa\_knm2"\>MPa → kN/m²\</option\>\<option value="cm4\_m4"\>cm⁴ → m⁴\</option\>  
- \<option value="mm4\_m4"\>mm⁴ → m⁴\</option\>\<option value="cm4\_mm4"\>cm⁴ → mm⁴\</option\>  
- \<option value="knm\_nmm"\>kN·m → N·mm\</option\>\<option value="cm2\_m2"\>cm² → m²\</option\>  
- \<option value="tf\_kn"\>tf → kN\</option\>\<option value="kgf\_kn"\>kgf → kN\</option\>  
- \<option value="rad\_deg"\>rad → °\</option\>\<option value="deg\_rad"\>° → rad\</option\>  
- \</select\>\</label\>  
- \</div\>  
- \<div id="cOut" class="res"\>\</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<h3\>Calculadora de Rigidez (EI e EA)\</h3\>  
- \<div class="ctrl-grid"\>  
- \<label\>E (GPa)\<input id="rE" type="number" step="5" value="200" oninput="runRig()"/\>\</label\>  
- \<label\>Seção\<select id="rMode" onchange="togRig()"\>\<option value="rect"\>Retangular (cm)\</option\>\<option value="dir"\>Direto (I, A)\</option\>\</select\>\</label\>  
- \<label id="rLB"\>b (cm)\<input id="rB" type="number" step="2" value="20" oninput="runRig()"/\>\</label\>  
- \<label id="rLH"\>h (cm)\<input id="rH" type="number" step="5" value="50" oninput="runRig()"/\>\</label\>  
- \<label id="rLI" class="is-hidden"\>I (cm⁴)\<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/\>\</label\>  
- \<label id="rLA" class="is-hidden"\>A (cm²)\<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/\>\</label\>  
- \</div\>  
- \<div id="rOut" class="res"\>\</div\>  
- \</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<h3\>Materiais Estruturais (NBR 6118 / 8800 / 7190)\</h3\>  
- \<div class="tbl-wrap"\>  
- \<table\>\<thead\>\<tr\>\<th\>Material\</th\>\<th\>E (GPa)\</th\>\<th\>ν\</th\>\<th\>G (GPa)\</th\>\<th\>γ (kN/m³)\</th\>\<th\>Ref.\</th\>\<th\>\</th\>\</tr\>\</thead\>  
- \<tbody id="matTbl"\>\</tbody\>\</table\>  
- \</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tChk" class="col is-hidden" role="tabpanel" aria-labelledby="bChk"\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Checklist de Progresso\</h3\>  
- \<div class="row"\>\<span id="pTxt" class="ok"\>0%\</span\>\<button class="bs" type="button" onclick="openResetDlg()"\>Resetar\</button\>\</div\>  
- \</div\>  
- \<div class="pbar"\>\<div id="pFill" class="pfill"\>\</div\>\</div\>  
- \<ul id="chkBox"\>\</ul\>  
- \</div\>  
- \</div\>  
- \</section\>  
-  
- \<footer\>Base técnica: Hibbeler, Beer \&amp; Johnston, Gere \&amp; Goodno, Süssekind, Luiz Fernando Martha e Soriano.\</footer\>  
- \</div\>  
-\</main\>  
-  
-\<dialog id="dlgReset" class="dlg" aria-labelledby="dlgResetTitle"\>  
- \<h4 id="dlgResetTitle"\>Resetar progresso do Checklist?\</h4\>  
- \<p\>Isso vai desmarcar todos os 10 tópicos concluídos salvos neste navegador.\</p\>  
- \<div class="row dlg-actions"\>  
- \<button class="bs" type="button" onclick="$('dlgReset').close()"\>Cancelar\</button\>  
- \<button class="btn-dg" type="button" onclick="confirmRstChk()"\>Confirmar\</button\>  
- \</div\>  
-\</dialog\>  
-  
-\<script\>  
-function setStudyPane(p){  
- document.querySelectorAll('.study-pane').forEach(el=\>el.classList.toggle('on',el.id==='sp\_'+p));  
- document.querySelectorAll('\#vStudy .subtabs .st').forEach(b=\>{  
- const active=b.dataset.sp===p;  
- b.classList.toggle('on',active);  
- b.setAttribute('aria-selected',String(active));  
- });  
-}  
-\</script\>  
-\<script src="js/core.js"\>\</script\>  
-\<script src="js/lessons-mod1.js"\>\</script\>  
-\<script src="js/lessons-mod2.js"\>\</script\>  
-\<script src="js/lessons-mod3.js"\>\</script\>  
-\<script src="js/lessons-mod4.js"\>\</script\>  
-\<script src="js/lessons-mod5.js"\>\</script\>  
-\<script src="js/bank.js"\>\</script\>  
-\<script src="js/solver-mod1.js"\>\</script\>  
-\<script src="js/solver-mod2.js"\>\</script\>  
-\<script src="js/solver-mod3.js"\>\</script\>  
-\<script src="js/solver-mod4.js"\>\</script\>  
-\<script src="js/solver-mod5.js"\>\</script\>  
-\<script src="js/tools.js"\>\</script\>  
-\<script src="js/lab.js"\>\</script\>  
-\</body\>  
-\</html\>  "Bhttps://drive.google.com/open?id=1cYp8-2lqB-ZmBtJL4dDTgdywrZk06bbw*#
-!1cYp8-2lqB-ZmBtJL4dDTgdywrZk06bbw2	text/htmlr � �����\<\!DOCTYPE html\>  
-\<html lang="pt-BR" data-theme="dark"\>  
-\<head\>  
-\<meta charset="UTF-8"/\>  
-\<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/\>  
-\<meta name="theme-color" id="metaTheme" content="\#0e0f12"/\>  
-\<title\>Hub de Estruturas — v30.4\</title\>  
-\<link rel="preconnect" href="https://fonts.googleapis.com"/\>  
-\<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/\>  
-\<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\&family=JetBrains+Mono:wght@400;500;600\&display=swap" rel="stylesheet"/\>  
-\<link rel="stylesheet" href="styles.css"/\>  
-\</head\>  
-\<body\>  
-\<a href="\#mainContent" class="skip-link"\>Pular para o conteúdo principal\</a\>  
-\<div id="navBd" class="nav-bd" aria-hidden="true" onclick="togNav(false)"\>\</div\>  
-  
-\<\!-- Slide-over Module Drawer (clean on desktop & mobile) --\>  
-\<aside id="sideNav" aria-label="Navegação de módulos" aria-hidden="true"\>  
- \<div class="drawer-hd"\>  
- \<div class="brand"\>  
- \<span class="brand-mark" aria-hidden="true"\>  
- \<svg class="ico" viewBox="0 0 24 24"\>\<path d="M3 20h18M5 20V8l7-4 7 4v12M5 12h14M12 4v16"/\>\</svg\>  
- \</span\>  
- \<span class="brand-name"\>Hub de Estruturas\</span\>  
- \</div\>  
- \<button class="icon-btn" type="button" aria-label="Fechar menu" onclick="togNav(false)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M18 6 6 18M6 6l12 12"/\>\</svg\>  
- \</button\>  
- \</div\>  
-  
- \<div class="nav-label"\>Módulos\</div\>  
- \<div id="modList"\>\</div\>  
-  
- \<div class="side-foot"\>  
- \<div class="nav-label"\>Atalhos\</div\>  
- \<button class="var-quick var-quick-primary" type="button" onclick="openLab()"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 12h18M6 12v5m12-5v5M4 17h4m8 0h4M12 4v6m0 0-3-3m3 3 3-3"/\>\</svg\>  
- \<span\>Laboratório Livre\</span\>  
- \</button\>  
- \<button class="var-quick" type="button" onclick="openBank()"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M9 11l3 3L22 4"/\>\<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/\>\</svg\>  
- \<span\>Banco de Questões\</span\>  
- \</button\>  
- \<button class="var-quick" type="button" onclick="openVars()"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/\>\<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/\>\</svg\>  
- \<span\>Guia de Variáveis (SI)\</span\>  
- \</button\>  
- \</div\>  
-\</aside\>  
-  
-\<main id="mainContent"\>  
- \<\!-- Single slim top command bar --\>  
- \<header class="bar"\>  
- \<div class="bar-left"\>  
- \<button id="navTrigger" class="nav-trigger" type="button" aria-label="Escolher módulo" aria-expanded="false" aria-controls="sideNav" onclick="togNav(true)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 6h18M3 12h18M3 18h18"/\>\</svg\>  
- \<span id="modTag"\>MÓDULO 1\</span\>  
- \</button\>  
- \<span class="bar-sep" aria-hidden="true"\>/\</span\>  
- \<h1 id="modHeading" class="bar-heading"\>Reações de Apoio e Diagramas (N, V, M) em Vigas\</h1\>  
- \</div\>  
-  
- \<div class="tabs" role="tablist" aria-label="Áreas do módulo"\>  
- \<button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')"\>Teoria\</button\>  
- \<button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vGen" id="tGen" onclick="setTab('gen')"\>Simulador\</button\>  
- \<button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')"\>Ferramentas\</button\>  
- \</div\>  
-  
- \<div class="bar-util"\>  
- \<button class="ghost-btn" type="button" onclick="openLab()" title="Abrir Laboratório Livre (MEF 1D)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 12h18M6 12v5m12-5v5M12 4v6"/\>\</svg\>  
- \<span\>Lab\</span\>  
- \</button\>  
- \<button class="icon-btn" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<circle cx="12" cy="12" r="4"/\>\<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/\>\</svg\>  
- \<span id="themeLbl" class="sr-only"\>Claro\</span\>  
- \</button\>  
- \<button class="icon-btn" type="button" onclick="window.print()" aria-label="Imprimir em PDF" title="Imprimir / PDF"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M6 9V2h12v7"/\>\<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/\>\<rect x="6" y="14" width="12" height="8"/\>\</svg\>  
- \</button\>  
- \</div\>  
- \</header\>  
-  
- \<div class="workspace"\>  
- \<\!-- ==================== TEORIA (EDITORIAL, SEM PAREDE DE CARDS) ==================== --\>  
- \<section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy"\>  
- \<div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"\>\</div\>  
-  
- \<div class="study-doc"\>  
- \<div class="study-head"\>  
- \<h2 id="lTitle"\>1. Vínculos, Estabilidade Geométrica e DCL\</h2\>  
- \<div class="subtabs" role="tablist" aria-label="Seções da lição"\>  
- \<button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp\_concept" id="st\_concept" data-sp="concept" onclick="setStudyPane('concept')"\>Conceito\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp\_rules" id="st\_rules" data-sp="rules" onclick="setStudyPane('rules')"\>Fórmulas \&amp; Roteiro\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp\_example" id="st\_example" data-sp="example" onclick="setStudyPane('example')"\>Exemplo Resolvido\</button\>  
- \</div\>  
- \</div\>  
-  
- \<div id="sp\_concept" class="study-pane on" role="tabpanel" aria-labelledby="st\_concept"\>  
- \<svg id="lSvg" class="lsvg" viewBox="0 0 720 175" role="img" aria-label="Esquema ilustrativo da lição"\>\</svg\>  
- \<div class="lb" id="lBody"\>\</div\>  
- \<div class="trap"\>  
- \<svg class="ico trap-ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/\>\<line x1="12" y1="9" x2="12" y2="13"/\>\<line x1="12" y1="17" x2="12.01" y2="17"/\>\</svg\>  
- \<div\>\<strong class="trap-lbl"\>Pegadinha clássica:\</strong\> \<span id="tTxt"\>\</span\>\</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="sp\_rules" class="study-pane" role="tabpanel" aria-labelledby="st\_rules"\>  
- \<div class="doc-block"\>  
- \<h3\>Fórmulas \&amp; Regras\</h3\>  
- \<div class="eq-list" id="fBox"\>\</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<h3\>Passo a Passo\</h3\>  
- \<ol id="sList"\>\</ol\>  
- \</div\>  
- \</div\>  
-  
- \<div id="sp\_example" class="study-pane" role="tabpanel" aria-labelledby="st\_example"\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Enunciado\</h3\>  
- \<button class="bs" type="button" id="btnExTog" onclick="togExSol()"\>Mostrar / Ocultar\</button\>  
- \</div\>  
- \<div id="exEn" class="eq-inline ex-en"\>\</div\>  
- \<svg id="exSvg" class="exsvg is-hidden" viewBox="0 0 720 230" role="img" aria-label="Diagrama progressivo do exemplo resolvido"\>\</svg\>  
- \<div id="exNav" class="ex-nav is-hidden"\>  
- \<span id="exStepLbl" class="ex-step-badge"\>Enunciado (0/3)\</span\>  
- \<div class="row"\>  
- \<button class="bs" type="button" id="exPrev" onclick="stepEx(-1)"\>Anterior\</button\>  
- \<button class="bp" type="button" id="exNext" onclick="stepEx(1)"\>Próximo passo\</button\>  
- \<button class="bs" type="button" onclick="setExStep(EX\_MAX)"\>Ver tudo\</button\>  
- \</div\>  
- \</div\>  
- \<div id="exSol" class="exb"\>\</div\>  
- \</div\>  
- \</div\>  
- \</div\>  
- \</section\>  
-  
- \<\!-- ==================== SIMULADOR & LAB (CANVAS FULL-WIDTH) ==================== --\>  
- \<section id="vGen" class="gen-wrap is-hidden" role="tabpanel" aria-labelledby="tGen"\>  
- \<div class="wb"\>  
- \<aside class="wb-side" aria-label="Inspetor de parâmetros"\>  
- \<div class="insp-top"\>  
- \<h3 id="gTitle"\>Parâmetros\</h3\>  
- \<span id="simScore" class="score-pill"\>0/0\</span\>  
- \</div\>  
- \<div id="gCtrls" class="ctrls"\>\</div\>  
- \</aside\>  
-  
- \<div class="wb-main"\>  
- \<div id="labBar" class="lab-bar" role="toolbar" aria-label="Ferramentas do Laboratório Livre"\>  
- \<div class="lab-grp"\>  
- \<button class="lab-btn on" type="button" id="lt\_select" onclick="setLabTool('select')" title="Selecionar e arrastar"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/\>\</svg\>  
- Mover  
- \</button\>  
- \</div\>  
- \<span class="lab-sep" aria-hidden="true"\>\</span\>  
- \<div class="lab-grp"\>  
- \<button class="lab-btn" type="button" id="lt\_addP" onclick="setLabTool('addP')" title="Adicionar força pontual P"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M12 4v14m0 0-5-5m5 5 5-5M5 20h14"/\>\</svg\>  
- P  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addQ" onclick="setLabTool('addQ')" title="Adicionar carga distribuída q"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 7h16M6 7v9m6-9v9m6-9v9"/\>\</svg\>  
- q  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addM" onclick="setLabTool('addM')" title="Adicionar momento concentrado M₀"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/\>\<path d="M21 3v5h-5"/\>\</svg\>  
- M₀  
- \</button\>  
- \</div\>  
- \<span class="lab-sep" aria-hidden="true"\>\</span\>  
- \<div class="lab-grp"\>  
- \<button class="lab-btn" type="button" id="lt\_addS" onclick="setLabTool('addS')" title="Adicionar apoio (Pino, Rolete, Engaste)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M12 6l7 11H5zM4 20h16"/\>\</svg\>  
- Apoio  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addC" onclick="setLabTool('addC')" title="Adicionar pilar de apoio"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M4 6h16M12 6v13M7 19h10"/\>\<rect x="10" y="6" width="4" height="4" fill="currentColor" stroke="none"/\>\</svg\>  
- Pilar  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addH" onclick="setLabTool('addH')" title="Adicionar rótula interna (M = 0)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 12h6m6 0h6"/\>\<circle cx="12" cy="12" r="3"/\>\</svg\>  
- Rótula  
- \</button\>  
- \<button class="lab-btn" type="button" id="lt\_addK" onclick="setLabTool('addK')" title="Adicionar mola elástica k"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M12 3v3l-4 2 8 3-8 3 8 3-4 2v2M7 21h10"/\>\</svg\>  
- Mola  
- \</button\>  
- \</div\>  
- \<span class="lab-sep" aria-hidden="true"\>\</span\>  
- \<button class="lab-btn dg" type="button" onclick="delLabSel()" title="Excluir item selecionado (Del)"\>  
- \<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"\>\<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/\>\</svg\>  
- Excluir  
- \</button\>  
- \</div\>  
-  
- \<div class="canvas-stage"\>  
- \<svg id="mainSvg" class="msvg" viewBox="0 0 760 245" role="img" aria-label="Modelo estrutural principal"\>\</svg\>  
- \</div\>  
-  
- \<div id="valMsg" class="val-banner ok" role="status" aria-live="polite"\>\</div\>  
-  
- \<div class="action-strip"\>  
- \<button class="bs" type="button" id="btnDiag" onclick="tog('diagWrap','flex')"\>Diagramas\</button\>  
- \<button class="bs" type="button" onclick="tog('ansCrit')"\>Valores Críticos\</button\>  
- \<button class="bs" type="button" onclick="tog('ansSteps')"\>Passo a Passo\</button\>  
- \<button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')"\>Simulado (±2%)\</button\>  
- \<button class="ghost-btn ml-auto" type="button" onclick="openVars()"\>Guia SI\</button\>  
- \</div\>  
-  
- \<div id="simBox" class="sim-box"\>  
- \<div class="card-hd"\>  
- \<b class="sim-title"\>Modo Simulado (±2%)\</b\>  
- \<div class="row"\>  
- \<button class="bp bp-sm" type="button" onclick="checkSim()"\>Validar\</button\>  
- \<button class="bs bs-sm" type="button" onclick="clearSim()"\>Limpar\</button\>  
- \</div\>  
- \</div\>  
- \<div id="simFields" class="sim-grid"\>\</div\>  
- \<div id="simMsg" class="sim-msg" role="status" aria-live="polite"\>\</div\>  
- \</div\>  
-  
- \<div id="probeBar" class="probe"\>  
- \<span class="probe-lbl"\>Corte\</span\>  
- \<input id="xSlider" type="range" min="0" max="6" step="0.05" value="3" aria-label="Posição da seção de corte" oninput="updProbe()"/\>  
- \<span id="probeOut" class="probe-val"\>\</span\>  
- \</div\>  
-  
- \<div id="diagWrap" class="col diag-wrap"\>  
- \<svg id="shearSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de esforço cortante"\>\</svg\>  
- \<svg id="momentSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de momento fletor"\>\</svg\>  
- \<svg id="extraSvg" class="dsvg is-hidden" viewBox="0 0 760 170" role="img" aria-label="Diagrama complementar"\>\</svg\>  
- \</div\>  
-  
- \<div id="ansCrit" class="gab"\>\</div\>  
- \<div id="ansSteps" class="gab"\>\</div\>  
- \</div\>  
- \</div\>  
- \</section\>  
-  
- \<\!-- ==================== FERRAMENTAS & QUESTÕES ==================== --\>  
- \<section id="vTools" class="tools-wrap is-hidden" role="tabpanel" aria-labelledby="tTools"\>  
- \<div class="tools-nav"\>  
- \<div class="tools-title"\>  
- \<span id="tmBadge" class="sr-only"\>FERRAMENTAS\</span\>  
- \<span id="tmSub"\>Ferramentas \&amp; Tabelas\</span\>  
- \</div\>  
- \<div class="subtabs" role="tablist" aria-label="Seções de ferramentas"\>  
- \<button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tMod" id="bMod" onclick="setScope('mod')"\>Do Módulo\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tBank" id="bBank" onclick="setScope('bank')"\>Questões\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVars" id="bVars" onclick="setScope('vars')"\>Variáveis SI\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tConv" id="bConv" onclick="setScope('conv')"\>Conversor\</button\>  
- \<button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')"\>Checklist (\<span id="mProg"\>0%\</span\>)\</button\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tMod" class="col" role="tabpanel" aria-labelledby="bMod"\>\</div\>  
-  
- \<div id="tBank" class="col is-hidden" role="tabpanel" aria-labelledby="bBank"\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Banco de Questões (UTFPR • Süssekind • Martha)\</h3\>  
- \<span class="meta-count" id="qCount"\>11 questões\</span\>  
- \</div\>  
- \<div class="row" role="group" aria-label="Filtrar questões por módulo"\>  
- \<button class="bs on" type="button" id="qf\_all" onclick="renderBank('all')"\>Todas\</button\>  
- \<button class="bs" type="button" id="qf\_1" onclick="renderBank('1')"\>Mód. 1\</button\>  
- \<button class="bs" type="button" id="qf\_2" onclick="renderBank('2')"\>Mód. 2\</button\>  
- \<button class="bs" type="button" id="qf\_3" onclick="renderBank('3')"\>Mód. 3\</button\>  
- \<button class="bs" type="button" id="qf\_4" onclick="renderBank('4')"\>Mód. 4\</button\>  
- \<button class="bs" type="button" id="qf\_5" onclick="renderBank('5')"\>Mód. 5\</button\>  
- \</div\>  
- \<div id="qList" class="col"\>\</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tVars" class="col is-hidden" role="tabpanel" aria-labelledby="bVars"\>  
- \<div class="tip-grid"\>  
- \<div class="tip-box"\>\<b\>Tensões (Mód. 3–4):\</b\> use \<b\>N\</b\> e \<b\>mm\</b\> → resultado direto em \<b\>MPa\</b\>.\</div\>  
- \<div class="tip-box"\>\<b\>Flechas \&amp; Hiper. (Mód. 4–5):\</b\> use \<b\>kN\</b\> e \<b\>m\</b\> → \<b\>EI\</b\> em kN·m² e \<b\>δ\</b\> em m.\</div\>  
- \<div class="tip-box"\>\<b\>Sinais:\</b\> \<b\>+N\</b\> Tração / \<b\>−N\</b\> Compressão • \<b\>+M\</b\> traciona fibra inferior.\</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Dicionário de Variáveis (SI)\</h3\>  
- \<span class="meta-count" id="varCount"\>47 variáveis\</span\>  
- \</div\>  
- \<div class="ctrl-grid vars-filter"\>  
- \<label\>Buscar\<input id="varSearch" type="search" autocomplete="off" placeholder="Ex: P, inércia, MPa, mola, σ…" oninput="renderVars()"/\>\</label\>  
- \<label\>Categoria\<select id="varCat" onchange="renderVars()"\>  
- \<option value="all"\>Todas\</option\>  
- \<option value="forcas"\>Forças \&amp; Cargas\</option\>  
- \<option value="esforcos"\>Esforços \&amp; Momentos\</option\>  
- \<option value="geom"\>Geometria \&amp; Seção\</option\>  
- \<option value="tensao"\>Tensões \&amp; Deformações\</option\>  
- \<option value="hiper"\>Materiais \&amp; Hiperestática\</option\>  
- \</select\>\</label\>  
- \</div\>  
- \<div class="tbl-wrap"\>  
- \<table\>  
- \<thead\>\<tr\>\<th class="th-sym"\>Símbolo\</th\>\<th\>Nome\</th\>\<th class="th-eq"\>Fórmula\</th\>\<th class="th-unit"\>SI\</th\>\<th class="th-unit"\>Prova\</th\>\<th\>Uso\</th\>\</tr\>\</thead\>  
- \<tbody id="varTbl"\>\</tbody\>  
- \</table\>  
- \</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tConv" class="col is-hidden" role="tabpanel" aria-labelledby="bConv"\>  
- \<div class="g2e"\>  
- \<div class="doc-block"\>  
- \<h3\>Conversor Universal\</h3\>  
- \<div class="ctrl-grid"\>  
- \<label\>Valor\<input id="cVal" type="number" step="any" value="200" oninput="runConv()"/\>\</label\>  
- \<label\>Conversão\<select id="cType" onchange="runConv()"\>  
- \<option value="gpa\_knm2"\>GPa → kN/m²\</option\>\<option value="gpa\_mpa"\>GPa → MPa\</option\>  
- \<option value="mpa\_knm2"\>MPa → kN/m²\</option\>\<option value="cm4\_m4"\>cm⁴ → m⁴\</option\>  
- \<option value="mm4\_m4"\>mm⁴ → m⁴\</option\>\<option value="cm4\_mm4"\>cm⁴ → mm⁴\</option\>  
- \<option value="knm\_nmm"\>kN·m → N·mm\</option\>\<option value="cm2\_m2"\>cm² → m²\</option\>  
- \<option value="tf\_kn"\>tf → kN\</option\>\<option value="kgf\_kn"\>kgf → kN\</option\>  
- \<option value="rad\_deg"\>rad → °\</option\>\<option value="deg\_rad"\>° → rad\</option\>  
- \</select\>\</label\>  
- \</div\>  
- \<div id="cOut" class="res"\>\</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<h3\>Calculadora de Rigidez (EI e EA)\</h3\>  
- \<div class="ctrl-grid"\>  
- \<label\>E (GPa)\<input id="rE" type="number" step="5" value="200" oninput="runRig()"/\>\</label\>  
- \<label\>Seção\<select id="rMode" onchange="togRig()"\>\<option value="rect"\>Retangular (cm)\</option\>\<option value="dir"\>Direto (I, A)\</option\>\</select\>\</label\>  
- \<label id="rLB"\>b (cm)\<input id="rB" type="number" step="2" value="20" oninput="runRig()"/\>\</label\>  
- \<label id="rLH"\>h (cm)\<input id="rH" type="number" step="5" value="50" oninput="runRig()"/\>\</label\>  
- \<label id="rLI" class="is-hidden"\>I (cm⁴)\<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/\>\</label\>  
- \<label id="rLA" class="is-hidden"\>A (cm²)\<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/\>\</label\>  
- \</div\>  
- \<div id="rOut" class="res"\>\</div\>  
- \</div\>  
- \</div\>  
- \<div class="doc-block"\>  
- \<h3\>Materiais Estruturais (NBR 6118 / 8800 / 7190)\</h3\>  
- \<div class="tbl-wrap"\>  
- \<table\>\<thead\>\<tr\>\<th\>Material\</th\>\<th\>E (GPa)\</th\>\<th\>ν\</th\>\<th\>G (GPa)\</th\>\<th\>γ (kN/m³)\</th\>\<th\>Ref.\</th\>\<th\>\</th\>\</tr\>\</thead\>  
- \<tbody id="matTbl"\>\</tbody\>\</table\>  
- \</div\>  
- \</div\>  
- \</div\>  
-  
- \<div id="tChk" class="col is-hidden" role="tabpanel" aria-labelledby="bChk"\>  
- \<div class="doc-block"\>  
- \<div class="card-hd"\>  
- \<h3\>Checklist de Progresso\</h3\>  
- \<div class="row"\>\<span id="pTxt" class="ok"\>0%\</span\>\<button class="bs" type="button" onclick="openResetDlg()"\>Resetar\</button\>\</div\>  
- \</div\>  
- \<div class="pbar"\>\<div id="pFill" class="pfill"\>\</div\>\</div\>  
- \<ul id="chkBox"\>\</ul\>  
- \</div\>  
- \</div\>  
- \</section\>  
-  
- \<footer\>Base técnica: Hibbeler, Beer \&amp; Johnston, Gere \&amp; Goodno, Süssekind, Luiz Fernando Martha e Soriano.\</footer\>  
- \</div\>  
-\</main\>  
-  
-\<dialog id="dlgReset" class="dlg" aria-labelledby="dlgResetTitle"\>  
- \<h4 id="dlgResetTitle"\>Resetar progresso do Checklist?\</h4\>  
- \<p\>Isso vai desmarcar todos os 10 tópicos concluídos salvos neste navegador.\</p\>  
- \<div class="row dlg-actions"\>  
- \<button class="bs" type="button" onclick="$('dlgReset').close()"\>Cancelar\</button\>  
- \<button class="btn-dg" type="button" onclick="confirmRstChk()"\>Confirmar\</button\>  
- \</div\>  
-\</dialog\>  
-  
-\<script\>  
-function setStudyPane(p){  
- document.querySelectorAll('.study-pane').forEach(el=\>el.classList.toggle('on',el.id==='sp\_'+p));  
- document.querySelectorAll('\#vStudy .subtabs .st').forEach(b=\>{  
- const active=b.dataset.sp===p;  
- b.classList.toggle('on',active);  
- b.setAttribute('aria-selected',String(active));  
- });  
-}  
-\</script\>  
-\<script src="js/core.js"\>\</script\>  
-\<script src="js/lessons-mod1.js"\>\</script\>  
-\<script src="js/lessons-mod2.js"\>\</script\>  
-\<script src="js/lessons-mod3.js"\>\</script\>  
-\<script src="js/lessons-mod4.js"\>\</script\>  
-\<script src="js/lessons-mod5.js"\>\</script\>  
-\<script src="js/bank.js"\>\</script\>  
-\<script src="js/solver-mod1.js"\>\</script\>  
-\<script src="js/solver-mod2.js"\>\</script\>  
-\<script src="js/solver-mod3.js"\>\</script\>  
-\<script src="js/solver-mod4.js"\>\</script\>  
-\<script src="js/solver-mod5.js"\>\</script\>  
-\<script src="js/tools.js"\>\</script\>  
-\<script src="js/lab.js"\>\</script\>  
-\</body\>  
-\</html\>  ��
-��ܜ<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" id="metaTheme" content="#0e0f12"/>
-<title>Hub de Estruturas — v30.4</title>
+<title>Hub de Estruturas — v30.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -821,361 +16,361 @@ function setStudyPane(p){
 
 <!-- Slide-over Module Drawer (clean on desktop & mobile) -->
 <aside id="sideNav" aria-label="Navegação de módulos" aria-hidden="true">
- <div class="drawer-hd">
- <div class="brand">
- <span class="brand-mark" aria-hidden="true">
- <svg class="ico" viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-4 7 4v12M5 12h14M12 4v16"/></svg>
- </span>
- <span class="brand-name">Hub de Estruturas</span>
- </div>
- <button class="icon-btn" type="button" aria-label="Fechar menu" onclick="togNav(false)">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
- </button>
- </div>
+  <div class="drawer-hd">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-4 7 4v12M5 12h14M12 4v16"/></svg>
+      </span>
+      <span class="brand-name">Hub de Estruturas</span>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Fechar menu" onclick="togNav(false)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
 
- <div class="nav-label">Módulos</div>
- <div id="modList"></div>
+  <div class="nav-label">Módulos</div>
+  <div id="modList"></div>
 
- <div class="side-foot">
- <div class="nav-label">Atalhos</div>
- <button class="var-quick var-quick-primary" type="button" onclick="openLab()">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 12v5m12-5v5M4 17h4m8 0h4M12 4v6m0 0-3-3m3 3 3-3"/></svg>
- <span>Laboratório Livre</span>
- </button>
- <button class="var-quick" type="button" onclick="openBank()">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
- <span>Banco de Questões</span>
- </button>
- <button class="var-quick" type="button" onclick="openVars()">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
- <span>Guia de Variáveis (SI)</span>
- </button>
- </div>
+  <div class="side-foot">
+    <div class="nav-label">Atalhos</div>
+    <button class="var-quick var-quick-primary" type="button" onclick="openLab()">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 12v5m12-5v5M4 17h4m8 0h4M12 4v6m0 0-3-3m3 3 3-3"/></svg>
+      <span>Laboratório Livre</span>
+    </button>
+    <button class="var-quick" type="button" onclick="openBank()">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Banco de Questões</span>
+    </button>
+    <button class="var-quick" type="button" onclick="openVars()">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Guia de Variáveis (SI)</span>
+    </button>
+  </div>
 </aside>
 
 <main id="mainContent">
- <!-- Single slim top command bar -->
- <header class="bar">
- <div class="bar-left">
- <button id="navTrigger" class="nav-trigger" type="button" aria-label="Escolher módulo" aria-expanded="false" aria-controls="sideNav" onclick="togNav(true)">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
- <span id="modTag">MÓDULO 1</span>
- </button>
- <span class="bar-sep" aria-hidden="true">/</span>
- <h1 id="modHeading" class="bar-heading">Reações de Apoio e Diagramas (N, V, M) em Vigas</h1>
- </div>
+  <!-- Single slim top command bar -->
+  <header class="bar">
+    <div class="bar-left">
+      <button id="navTrigger" class="nav-trigger" type="button" aria-label="Escolher módulo" aria-expanded="false" aria-controls="sideNav" onclick="togNav(true)">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span id="modTag">MÓDULO 1</span>
+      </button>
+      <span class="bar-sep" aria-hidden="true">/</span>
+      <h1 id="modHeading" class="bar-heading">Reações de Apoio e Diagramas (N, V, M) em Vigas</h1>
+    </div>
 
- <div class="tabs" role="tablist" aria-label="Áreas do módulo">
- <button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')">Teoria</button>
- <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vGen" id="tGen" onclick="setTab('gen')">Simulador</button>
- <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')">Ferramentas</button>
- </div>
+    <div class="tabs" role="tablist" aria-label="Áreas do módulo">
+      <button class="tb on" type="button" role="tab" aria-selected="true" aria-controls="vStudy" id="tStudy" onclick="setTab('study')">Teoria</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vGen" id="tGen" onclick="setTab('gen')">Simulador</button>
+      <button class="tb" type="button" role="tab" aria-selected="false" aria-controls="vTools" id="tTools" onclick="setTab('tools')">Ferramentas</button>
+    </div>
 
- <div class="bar-util">
- <button class="ghost-btn" type="button" onclick="openLab()" title="Abrir Laboratório Livre (MEF 1D)">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 12v5m12-5v5M12 4v6"/></svg>
- <span>Lab</span>
- </button>
- <button class="icon-btn" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
- <span id="themeLbl" class="sr-only">Claro</span>
- </button>
- <button class="icon-btn" type="button" onclick="window.print()" aria-label="Imprimir em PDF" title="Imprimir / PDF">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
- </button>
- </div>
- </header>
+    <div class="bar-util">
+      <button class="ghost-btn" type="button" onclick="openLab()" title="Abrir Laboratório Livre (MEF 1D)">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 12v5m12-5v5M12 4v6"/></svg>
+        <span>Lab</span>
+      </button>
+      <button class="icon-btn" type="button" id="btnTheme" onclick="togTheme()" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLbl" class="sr-only">Claro</span>
+      </button>
+      <button class="icon-btn" type="button" onclick="window.print()" aria-label="Imprimir em PDF" title="Imprimir / PDF">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+    </div>
+  </header>
 
- <div class="workspace">
- <!-- ==================== TEORIA (EDITORIAL, SEM PAREDE DE CARDS) ==================== -->
- <section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy">
- <div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"></div>
+  <div class="workspace">
+    <!-- ==================== TEORIA (EDITORIAL, SEM PAREDE DE CARDS) ==================== -->
+    <section id="vStudy" class="study-wrap" role="tabpanel" aria-labelledby="tStudy">
+      <div class="lesson-rail" id="lessonBar" aria-label="Lições do módulo"></div>
 
- <div class="study-doc">
- <div class="study-head">
- <h2 id="lTitle">1. Vínculos, Estabilidade Geométrica e DCL</h2>
- <div class="subtabs" role="tablist" aria-label="Seções da lição">
- <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp_concept" id="st_concept" data-sp="concept" onclick="setStudyPane('concept')">Conceito</button>
- <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_rules" id="st_rules" data-sp="rules" onclick="setStudyPane('rules')">Fórmulas &amp; Roteiro</button>
- <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_example" id="st_example" data-sp="example" onclick="setStudyPane('example')">Exemplo Resolvido</button>
- </div>
- </div>
+      <div class="study-doc">
+        <div class="study-head">
+          <h2 id="lTitle">1. Vínculos, Estabilidade Geométrica e DCL</h2>
+          <div class="subtabs" role="tablist" aria-label="Seções da lição">
+            <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="sp_concept" id="st_concept" data-sp="concept" onclick="setStudyPane('concept')">Conceito</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_rules" id="st_rules" data-sp="rules" onclick="setStudyPane('rules')">Fórmulas &amp; Roteiro</button>
+            <button class="st" type="button" role="tab" aria-selected="false" aria-controls="sp_example" id="st_example" data-sp="example" onclick="setStudyPane('example')">Exemplo Resolvido</button>
+          </div>
+        </div>
 
- <div id="sp_concept" class="study-pane on" role="tabpanel" aria-labelledby="st_concept">
- <svg id="lSvg" class="lsvg" viewBox="0 0 720 175" role="img" aria-label="Esquema ilustrativo da lição"></svg>
- <div class="lb" id="lBody"></div>
- <div class="trap">
- <svg class="ico trap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
- <div><strong class="trap-lbl">Pegadinha clássica:</strong> <span id="tTxt"></span></div>
- </div>
- </div>
+        <div id="sp_concept" class="study-pane on" role="tabpanel" aria-labelledby="st_concept">
+          <svg id="lSvg" class="lsvg" viewBox="0 0 720 175" role="img" aria-label="Esquema ilustrativo da lição"></svg>
+          <div class="lb" id="lBody"></div>
+          <div class="trap">
+            <svg class="ico trap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong class="trap-lbl">Pegadinha clássica:</strong> <span id="tTxt"></span></div>
+          </div>
+        </div>
 
- <div id="sp_rules" class="study-pane" role="tabpanel" aria-labelledby="st_rules">
- <div class="doc-block">
- <h3>Fórmulas &amp; Regras</h3>
- <div class="eq-list" id="fBox"></div>
- </div>
- <div class="doc-block">
- <h3>Passo a Passo</h3>
- <ol id="sList"></ol>
- </div>
- </div>
+        <div id="sp_rules" class="study-pane" role="tabpanel" aria-labelledby="st_rules">
+          <div class="doc-block">
+            <h3>Fórmulas &amp; Regras</h3>
+            <div class="eq-list" id="fBox"></div>
+          </div>
+          <div class="doc-block">
+            <h3>Passo a Passo</h3>
+            <ol id="sList"></ol>
+          </div>
+        </div>
 
- <div id="sp_example" class="study-pane" role="tabpanel" aria-labelledby="st_example">
- <div class="doc-block">
- <div class="card-hd">
- <h3>Enunciado</h3>
- <button class="bs" type="button" id="btnExTog" onclick="togExSol()">Mostrar / Ocultar</button>
- </div>
- <div id="exEn" class="eq-inline ex-en"></div>
- <svg id="exSvg" class="exsvg is-hidden" viewBox="0 0 720 230" role="img" aria-label="Diagrama progressivo do exemplo resolvido"></svg>
- <div id="exNav" class="ex-nav is-hidden">
- <span id="exStepLbl" class="ex-step-badge">Enunciado (0/3)</span>
- <div class="row">
- <button class="bs" type="button" id="exPrev" onclick="stepEx(-1)">Anterior</button>
- <button class="bp" type="button" id="exNext" onclick="stepEx(1)">Próximo passo</button>
- <button class="bs" type="button" onclick="setExStep(EX_MAX)">Ver tudo</button>
- </div>
- </div>
- <div id="exSol" class="exb"></div>
- </div>
- </div>
- </div>
- </section>
+        <div id="sp_example" class="study-pane" role="tabpanel" aria-labelledby="st_example">
+          <div class="doc-block">
+            <div class="card-hd">
+              <h3>Enunciado</h3>
+              <button class="bs" type="button" id="btnExTog" onclick="togExSol()">Mostrar / Ocultar</button>
+            </div>
+            <div id="exEn" class="eq-inline ex-en"></div>
+            <svg id="exSvg" class="exsvg is-hidden" viewBox="0 0 720 230" role="img" aria-label="Diagrama progressivo do exemplo resolvido"></svg>
+            <div id="exNav" class="ex-nav is-hidden">
+              <span id="exStepLbl" class="ex-step-badge">Enunciado (0/3)</span>
+              <div class="row">
+                <button class="bs" type="button" id="exPrev" onclick="stepEx(-1)">Anterior</button>
+                <button class="bp" type="button" id="exNext" onclick="stepEx(1)">Próximo passo</button>
+                <button class="bs" type="button" onclick="setExStep(EX_MAX)">Ver tudo</button>
+              </div>
+            </div>
+            <div id="exSol" class="exb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
- <!-- ==================== SIMULADOR & LAB (CANVAS FULL-WIDTH) ==================== -->
- <section id="vGen" class="gen-wrap is-hidden" role="tabpanel" aria-labelledby="tGen">
- <div class="wb">
- <aside class="wb-side" aria-label="Inspetor de parâmetros">
- <div class="insp-top">
- <h3 id="gTitle">Parâmetros</h3>
- <span id="simScore" class="score-pill">0/0</span>
- </div>
- <div id="gCtrls" class="ctrls"></div>
- </aside>
+    <!-- ==================== SIMULADOR & LAB (CANVAS FULL-WIDTH) ==================== -->
+    <section id="vGen" class="gen-wrap is-hidden" role="tabpanel" aria-labelledby="tGen">
+      <div class="wb">
+        <aside class="wb-side" aria-label="Inspetor de parâmetros">
+          <div class="insp-top">
+            <h3 id="gTitle">Parâmetros</h3>
+            <span id="simScore" class="score-pill">0/0</span>
+          </div>
+          <div id="gCtrls" class="ctrls"></div>
+        </aside>
 
- <div class="wb-main">
- <div id="labBar" class="lab-bar" role="toolbar" aria-label="Ferramentas do Laboratório Livre">
- <div class="lab-grp">
- <button class="lab-btn on" type="button" id="lt_select" onclick="setLabTool('select')" title="Selecionar e arrastar">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
- Mover
- </button>
- </div>
- <span class="lab-sep" aria-hidden="true"></span>
- <div class="lab-grp">
- <button class="lab-btn" type="button" id="lt_addP" onclick="setLabTool('addP')" title="Adicionar força pontual P">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-5-5m5 5 5-5M5 20h14"/></svg>
- P
- </button>
- <button class="lab-btn" type="button" id="lt_addQ" onclick="setLabTool('addQ')" title="Adicionar carga distribuída q">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 7v9m6-9v9m6-9v9"/></svg>
- q
- </button>
- <button class="lab-btn" type="button" id="lt_addM" onclick="setLabTool('addM')" title="Adicionar momento concentrado M₀">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
- M₀
- </button>
- </div>
- <span class="lab-sep" aria-hidden="true"></span>
- <div class="lab-grp">
- <button class="lab-btn" type="button" id="lt_addS" onclick="setLabTool('addS')" title="Adicionar apoio (Pino, Rolete, Engaste)">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l7 11H5zM4 20h16"/></svg>
- Apoio
- </button>
- <button class="lab-btn" type="button" id="lt_addC" onclick="setLabTool('addC')" title="Adicionar pilar de apoio">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M12 6v13M7 19h10"/><rect x="10" y="6" width="4" height="4" fill="currentColor" stroke="none"/></svg>
- Pilar
- </button>
- <button class="lab-btn" type="button" id="lt_addH" onclick="setLabTool('addH')" title="Adicionar rótula interna (M = 0)">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>
- Rótula
- </button>
- <button class="lab-btn" type="button" id="lt_addK" onclick="setLabTool('addK')" title="Adicionar mola elástica k">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3l-4 2 8 3-8 3 8 3-4 2v2M7 21h10"/></svg>
- Mola
- </button>
- </div>
- <span class="lab-sep" aria-hidden="true"></span>
- <button class="lab-btn dg" type="button" onclick="delLabSel()" title="Excluir item selecionado (Del)">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
- Excluir
- </button>
- </div>
+        <div class="wb-main">
+          <div id="labBar" class="lab-bar" role="toolbar" aria-label="Ferramentas do Laboratório Livre">
+            <div class="lab-grp">
+              <button class="lab-btn on" type="button" id="lt_select" onclick="setLabTool('select')" title="Selecionar e arrastar">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
+                Mover
+              </button>
+            </div>
+            <span class="lab-sep" aria-hidden="true"></span>
+            <div class="lab-grp">
+              <button class="lab-btn" type="button" id="lt_addP" onclick="setLabTool('addP')" title="Adicionar força pontual P">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+                P
+              </button>
+              <button class="lab-btn" type="button" id="lt_addQ" onclick="setLabTool('addQ')" title="Adicionar carga distribuída q">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 7v9m6-9v9m6-9v9"/></svg>
+                q
+              </button>
+              <button class="lab-btn" type="button" id="lt_addM" onclick="setLabTool('addM')" title="Adicionar momento concentrado M₀">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+                M₀
+              </button>
+            </div>
+            <span class="lab-sep" aria-hidden="true"></span>
+            <div class="lab-grp">
+              <button class="lab-btn" type="button" id="lt_addS" onclick="setLabTool('addS')" title="Adicionar apoio (Pino, Rolete, Engaste)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l7 11H5zM4 20h16"/></svg>
+                Apoio
+              </button>
+              <button class="lab-btn" type="button" id="lt_addC" onclick="setLabTool('addC')" title="Adicionar pilar de apoio">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M12 6v13M7 19h10"/><rect x="10" y="6" width="4" height="4" fill="currentColor" stroke="none"/></svg>
+                Pilar
+              </button>
+              <button class="lab-btn" type="button" id="lt_addH" onclick="setLabTool('addH')" title="Adicionar rótula interna (M = 0)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>
+                Rótula
+              </button>
+              <button class="lab-btn" type="button" id="lt_addK" onclick="setLabTool('addK')" title="Adicionar mola elástica k">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3l-4 2 8 3-8 3 8 3-4 2v2M7 21h10"/></svg>
+                Mola
+              </button>
+            </div>
+            <span class="lab-sep" aria-hidden="true"></span>
+            <button class="lab-btn dg" type="button" onclick="delLabSel()" title="Excluir item selecionado (Del)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              Excluir
+            </button>
+          </div>
 
- <div class="canvas-stage">
- <svg id="mainSvg" class="msvg" viewBox="0 0 760 245" role="img" aria-label="Modelo estrutural principal"></svg>
- </div>
+          <div class="canvas-stage">
+            <svg id="mainSvg" class="msvg" viewBox="0 0 760 245" role="img" aria-label="Modelo estrutural principal"></svg>
+          </div>
 
- <div id="valMsg" class="val-banner ok" role="status" aria-live="polite"></div>
+          <div id="valMsg" class="val-banner ok" role="status" aria-live="polite"></div>
 
- <div class="action-strip">
- <button class="bs" type="button" id="btnDiag" onclick="tog('diagWrap','flex')">Diagramas</button>
- <button class="bs" type="button" onclick="tog('ansCrit')">Valores Críticos</button>
- <button class="bs" type="button" onclick="tog('ansSteps')">Passo a Passo</button>
- <button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')">Simulado (±2%)</button>
- <button class="ghost-btn ml-auto" type="button" onclick="openVars()">Guia SI</button>
- </div>
+          <div class="action-strip">
+            <button class="bs" type="button" id="btnDiag" onclick="tog('diagWrap','flex')">Diagramas</button>
+            <button class="bs" type="button" onclick="tog('ansCrit')">Valores Críticos</button>
+            <button class="bs" type="button" onclick="tog('ansSteps')">Passo a Passo</button>
+            <button class="bs" type="button" id="btnSim" onclick="tog('simBox','flex')">Simulado (±2%)</button>
+            <button class="ghost-btn ml-auto" type="button" onclick="openVars()">Guia SI</button>
+          </div>
 
- <div id="simBox" class="sim-box">
- <div class="card-hd">
- <b class="sim-title">Modo Simulado (±2%)</b>
- <div class="row">
- <button class="bp bp-sm" type="button" onclick="checkSim()">Validar</button>
- <button class="bs bs-sm" type="button" onclick="clearSim()">Limpar</button>
- </div>
- </div>
- <div id="simFields" class="sim-grid"></div>
- <div id="simMsg" class="sim-msg" role="status" aria-live="polite"></div>
- </div>
+          <div id="simBox" class="sim-box">
+            <div class="card-hd">
+              <b class="sim-title">Modo Simulado (±2%)</b>
+              <div class="row">
+                <button class="bp bp-sm" type="button" onclick="checkSim()">Validar</button>
+                <button class="bs bs-sm" type="button" onclick="clearSim()">Limpar</button>
+              </div>
+            </div>
+            <div id="simFields" class="sim-grid"></div>
+            <div id="simMsg" class="sim-msg" role="status" aria-live="polite"></div>
+          </div>
 
- <div id="probeBar" class="probe">
- <span class="probe-lbl">Corte</span>
- <input id="xSlider" type="range" min="0" max="6" step="0.05" value="3" aria-label="Posição da seção de corte" oninput="updProbe()"/>
- <span id="probeOut" class="probe-val"></span>
- </div>
+          <div id="probeBar" class="probe">
+            <span class="probe-lbl">Corte</span>
+            <input id="xSlider" type="range" min="0" max="6" step="0.05" value="3" aria-label="Posição da seção de corte" oninput="updProbe()"/>
+            <span id="probeOut" class="probe-val"></span>
+          </div>
 
- <div id="diagWrap" class="col diag-wrap">
- <svg id="shearSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de esforço cortante"></svg>
- <svg id="momentSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de momento fletor"></svg>
- <svg id="extraSvg" class="dsvg is-hidden" viewBox="0 0 760 170" role="img" aria-label="Diagrama complementar"></svg>
- </div>
+          <div id="diagWrap" class="col diag-wrap">
+            <svg id="shearSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de esforço cortante"></svg>
+            <svg id="momentSvg" class="dsvg" viewBox="0 0 760 170" role="img" aria-label="Diagrama de momento fletor"></svg>
+            <svg id="extraSvg" class="dsvg is-hidden" viewBox="0 0 760 170" role="img" aria-label="Diagrama complementar"></svg>
+          </div>
 
- <div id="ansCrit" class="gab"></div>
- <div id="ansSteps" class="gab"></div>
- </div>
- </div>
- </section>
+          <div id="ansCrit" class="gab"></div>
+          <div id="ansSteps" class="gab"></div>
+        </div>
+      </div>
+    </section>
 
- <!-- ==================== FERRAMENTAS & QUESTÕES ==================== -->
- <section id="vTools" class="tools-wrap is-hidden" role="tabpanel" aria-labelledby="tTools">
- <div class="tools-nav">
- <div class="tools-title">
- <span id="tmBadge" class="sr-only">FERRAMENTAS</span>
- <span id="tmSub">Ferramentas &amp; Tabelas</span>
- </div>
- <div class="subtabs" role="tablist" aria-label="Seções de ferramentas">
- <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tMod" id="bMod" onclick="setScope('mod')">Do Módulo</button>
- <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tBank" id="bBank" onclick="setScope('bank')">Questões</button>
- <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVars" id="bVars" onclick="setScope('vars')">Variáveis SI</button>
- <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tConv" id="bConv" onclick="setScope('conv')">Conversor</button>
- <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
- </div>
- </div>
+    <!-- ==================== FERRAMENTAS & QUESTÕES ==================== -->
+    <section id="vTools" class="tools-wrap is-hidden" role="tabpanel" aria-labelledby="tTools">
+      <div class="tools-nav">
+        <div class="tools-title">
+          <span id="tmBadge" class="sr-only">FERRAMENTAS</span>
+          <span id="tmSub">Ferramentas &amp; Tabelas</span>
+        </div>
+        <div class="subtabs" role="tablist" aria-label="Seções de ferramentas">
+          <button class="st on" type="button" role="tab" aria-selected="true" aria-controls="tMod" id="bMod" onclick="setScope('mod')">Do Módulo</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tBank" id="bBank" onclick="setScope('bank')">Questões</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tVars" id="bVars" onclick="setScope('vars')">Variáveis SI</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tConv" id="bConv" onclick="setScope('conv')">Conversor</button>
+          <button class="st" type="button" role="tab" aria-selected="false" aria-controls="tChk" id="bChk" onclick="setScope('chk')">Checklist (<span id="mProg">0%</span>)</button>
+        </div>
+      </div>
 
- <div id="tMod" class="col" role="tabpanel" aria-labelledby="bMod"></div>
+      <div id="tMod" class="col" role="tabpanel" aria-labelledby="bMod"></div>
 
- <div id="tBank" class="col is-hidden" role="tabpanel" aria-labelledby="bBank">
- <div class="doc-block">
- <div class="card-hd">
- <h3>Banco de Questões (UTFPR • Süssekind • Martha)</h3>
- <span class="meta-count" id="qCount">11 questões</span>
- </div>
- <div class="row" role="group" aria-label="Filtrar questões por módulo">
- <button class="bs on" type="button" id="qf_all" onclick="renderBank('all')">Todas</button>
- <button class="bs" type="button" id="qf_1" onclick="renderBank('1')">Mód. 1</button>
- <button class="bs" type="button" id="qf_2" onclick="renderBank('2')">Mód. 2</button>
- <button class="bs" type="button" id="qf_3" onclick="renderBank('3')">Mód. 3</button>
- <button class="bs" type="button" id="qf_4" onclick="renderBank('4')">Mód. 4</button>
- <button class="bs" type="button" id="qf_5" onclick="renderBank('5')">Mód. 5</button>
- </div>
- <div id="qList" class="col"></div>
- </div>
- </div>
+      <div id="tBank" class="col is-hidden" role="tabpanel" aria-labelledby="bBank">
+        <div class="doc-block">
+          <div class="card-hd">
+            <h3>Banco de Questões (UTFPR • Süssekind • Martha)</h3>
+            <span class="meta-count" id="qCount">11 questões</span>
+          </div>
+          <div class="row" role="group" aria-label="Filtrar questões por módulo">
+            <button class="bs on" type="button" id="qf_all" onclick="renderBank('all')">Todas</button>
+            <button class="bs" type="button" id="qf_1" onclick="renderBank('1')">Mód. 1</button>
+            <button class="bs" type="button" id="qf_2" onclick="renderBank('2')">Mód. 2</button>
+            <button class="bs" type="button" id="qf_3" onclick="renderBank('3')">Mód. 3</button>
+            <button class="bs" type="button" id="qf_4" onclick="renderBank('4')">Mód. 4</button>
+            <button class="bs" type="button" id="qf_5" onclick="renderBank('5')">Mód. 5</button>
+          </div>
+          <div id="qList" class="col"></div>
+        </div>
+      </div>
 
- <div id="tVars" class="col is-hidden" role="tabpanel" aria-labelledby="bVars">
- <div class="tip-grid">
- <div class="tip-box"><b>Tensões (Mód. 3–4):</b> use <b>N</b> e <b>mm</b> → resultado direto em <b>MPa</b>.</div>
- <div class="tip-box"><b>Flechas &amp; Hiper. (Mód. 4–5):</b> use <b>kN</b> e <b>m</b> → <b>EI</b> em kN·m² e <b>δ</b> em m.</div>
- <div class="tip-box"><b>Sinais:</b> <b>+N</b> Tração / <b>−N</b> Compressão • <b>+M</b> traciona fibra inferior.</div>
- </div>
- <div class="doc-block">
- <div class="card-hd">
- <h3>Dicionário de Variáveis (SI)</h3>
- <span class="meta-count" id="varCount">47 variáveis</span>
- </div>
- <div class="ctrl-grid vars-filter">
- <label>Buscar<input id="varSearch" type="search" autocomplete="off" placeholder="Ex: P, inércia, MPa, mola, σ…" oninput="renderVars()"/></label>
- <label>Categoria<select id="varCat" onchange="renderVars()">
- <option value="all">Todas</option>
- <option value="forcas">Forças &amp; Cargas</option>
- <option value="esforcos">Esforços &amp; Momentos</option>
- <option value="geom">Geometria &amp; Seção</option>
- <option value="tensao">Tensões &amp; Deformações</option>
- <option value="hiper">Materiais &amp; Hiperestática</option>
- </select></label>
- </div>
- <div class="tbl-wrap">
- <table>
- <thead><tr><th class="th-sym">Símbolo</th><th>Nome</th><th class="th-eq">Fórmula</th><th class="th-unit">SI</th><th class="th-unit">Prova</th><th>Uso</th></tr></thead>
- <tbody id="varTbl"></tbody>
- </table>
- </div>
- </div>
- </div>
+      <div id="tVars" class="col is-hidden" role="tabpanel" aria-labelledby="bVars">
+        <div class="tip-grid">
+          <div class="tip-box"><b>Tensões (Mód. 3–4):</b> use <b>N</b> e <b>mm</b> → resultado direto em <b>MPa</b>.</div>
+          <div class="tip-box"><b>Flechas &amp; Hiper. (Mód. 4–5):</b> use <b>kN</b> e <b>m</b> → <b>EI</b> em kN·m² e <b>δ</b> em m.</div>
+          <div class="tip-box"><b>Sinais:</b> <b>+N</b> Tração / <b>−N</b> Compressão • <b>+M</b> traciona fibra inferior.</div>
+        </div>
+        <div class="doc-block">
+          <div class="card-hd">
+            <h3>Dicionário de Variáveis (SI)</h3>
+            <span class="meta-count" id="varCount">47 variáveis</span>
+          </div>
+          <div class="ctrl-grid vars-filter">
+            <label>Buscar<input id="varSearch" type="search" autocomplete="off" placeholder="Ex: P, inércia, MPa, mola, σ…" oninput="renderVars()"/></label>
+            <label>Categoria<select id="varCat" onchange="renderVars()">
+              <option value="all">Todas</option>
+              <option value="forcas">Forças &amp; Cargas</option>
+              <option value="esforcos">Esforços &amp; Momentos</option>
+              <option value="geom">Geometria &amp; Seção</option>
+              <option value="tensao">Tensões &amp; Deformações</option>
+              <option value="hiper">Materiais &amp; Hiperestática</option>
+            </select></label>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th class="th-sym">Símbolo</th><th>Nome</th><th class="th-eq">Fórmula</th><th class="th-unit">SI</th><th class="th-unit">Prova</th><th>Uso</th></tr></thead>
+              <tbody id="varTbl"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
- <div id="tConv" class="col is-hidden" role="tabpanel" aria-labelledby="bConv">
- <div class="g2e">
- <div class="doc-block">
- <h3>Conversor Universal</h3>
- <div class="ctrl-grid">
- <label>Valor<input id="cVal" type="number" step="any" value="200" oninput="runConv()"/></label>
- <label>Conversão<select id="cType" onchange="runConv()">
- <option value="gpa_knm2">GPa → kN/m²</option><option value="gpa_mpa">GPa → MPa</option>
- <option value="mpa_knm2">MPa → kN/m²</option><option value="cm4_m4">cm⁴ → m⁴</option>
- <option value="mm4_m4">mm⁴ → m⁴</option><option value="cm4_mm4">cm⁴ → mm⁴</option>
- <option value="knm_nmm">kN·m → N·mm</option><option value="cm2_m2">cm² → m²</option>
- <option value="tf_kn">tf → kN</option><option value="kgf_kn">kgf → kN</option>
- <option value="rad_deg">rad → °</option><option value="deg_rad">° → rad</option>
- </select></label>
- </div>
- <div id="cOut" class="res"></div>
- </div>
- <div class="doc-block">
- <h3>Calculadora de Rigidez (EI e EA)</h3>
- <div class="ctrl-grid">
- <label>E (GPa)<input id="rE" type="number" step="5" value="200" oninput="runRig()"/></label>
- <label>Seção<select id="rMode" onchange="togRig()"><option value="rect">Retangular (cm)</option><option value="dir">Direto (I, A)</option></select></label>
- <label id="rLB">b (cm)<input id="rB" type="number" step="2" value="20" oninput="runRig()"/></label>
- <label id="rLH">h (cm)<input id="rH" type="number" step="5" value="50" oninput="runRig()"/></label>
- <label id="rLI" class="is-hidden">I (cm⁴)<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/></label>
- <label id="rLA" class="is-hidden">A (cm²)<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/></label>
- </div>
- <div id="rOut" class="res"></div>
- </div>
- </div>
- <div class="doc-block">
- <h3>Materiais Estruturais (NBR 6118 / 8800 / 7190)</h3>
- <div class="tbl-wrap">
- <table><thead><tr><th>Material</th><th>E (GPa)</th><th>ν</th><th>G (GPa)</th><th>γ (kN/m³)</th><th>Ref.</th><th></th></tr></thead>
- <tbody id="matTbl"></tbody></table>
- </div>
- </div>
- </div>
+      <div id="tConv" class="col is-hidden" role="tabpanel" aria-labelledby="bConv">
+        <div class="g2e">
+          <div class="doc-block">
+            <h3>Conversor Universal</h3>
+            <div class="ctrl-grid">
+              <label>Valor<input id="cVal" type="number" step="any" value="200" oninput="runConv()"/></label>
+              <label>Conversão<select id="cType" onchange="runConv()">
+                <option value="gpa_knm2">GPa → kN/m²</option><option value="gpa_mpa">GPa → MPa</option>
+                <option value="mpa_knm2">MPa → kN/m²</option><option value="cm4_m4">cm⁴ → m⁴</option>
+                <option value="mm4_m4">mm⁴ → m⁴</option><option value="cm4_mm4">cm⁴ → mm⁴</option>
+                <option value="knm_nmm">kN·m → N·mm</option><option value="cm2_m2">cm² → m²</option>
+                <option value="tf_kn">tf → kN</option><option value="kgf_kn">kgf → kN</option>
+                <option value="rad_deg">rad → °</option><option value="deg_rad">° → rad</option>
+              </select></label>
+            </div>
+            <div id="cOut" class="res"></div>
+          </div>
+          <div class="doc-block">
+            <h3>Calculadora de Rigidez (EI e EA)</h3>
+            <div class="ctrl-grid">
+              <label>E (GPa)<input id="rE" type="number" step="5" value="200" oninput="runRig()"/></label>
+              <label>Seção<select id="rMode" onchange="togRig()"><option value="rect">Retangular (cm)</option><option value="dir">Direto (I, A)</option></select></label>
+              <label id="rLB">b (cm)<input id="rB" type="number" step="2" value="20" oninput="runRig()"/></label>
+              <label id="rLH">h (cm)<input id="rH" type="number" step="5" value="50" oninput="runRig()"/></label>
+              <label id="rLI" class="is-hidden">I (cm⁴)<input id="rI" type="number" step="100" value="20833" oninput="runRig()"/></label>
+              <label id="rLA" class="is-hidden">A (cm²)<input id="rA" type="number" step="10" value="1000" oninput="runRig()"/></label>
+            </div>
+            <div id="rOut" class="res"></div>
+          </div>
+        </div>
+        <div class="doc-block">
+          <h3>Materiais Estruturais (NBR 6118 / 8800 / 7190)</h3>
+          <div class="tbl-wrap">
+            <table><thead><tr><th>Material</th><th>E (GPa)</th><th>ν</th><th>G (GPa)</th><th>γ (kN/m³)</th><th>Ref.</th><th></th></tr></thead>
+            <tbody id="matTbl"></tbody></table>
+          </div>
+        </div>
+      </div>
 
- <div id="tChk" class="col is-hidden" role="tabpanel" aria-labelledby="bChk">
- <div class="doc-block">
- <div class="card-hd">
- <h3>Checklist de Progresso</h3>
- <div class="row"><span id="pTxt" class="ok">0%</span><button class="bs" type="button" onclick="openResetDlg()">Resetar</button></div>
- </div>
- <div class="pbar"><div id="pFill" class="pfill"></div></div>
- <ul id="chkBox"></ul>
- </div>
- </div>
- </section>
+      <div id="tChk" class="col is-hidden" role="tabpanel" aria-labelledby="bChk">
+        <div class="doc-block">
+          <div class="card-hd">
+            <h3>Checklist de Progresso</h3>
+            <div class="row"><span id="pTxt" class="ok">0%</span><button class="bs" type="button" onclick="openResetDlg()">Resetar</button></div>
+          </div>
+          <div class="pbar"><div id="pFill" class="pfill"></div></div>
+          <ul id="chkBox"></ul>
+        </div>
+      </div>
+    </section>
 
- <footer>Base técnica: Hibbeler, Beer &amp; Johnston, Gere &amp; Goodno, Süssekind, Luiz Fernando Martha e Soriano.</footer>
- </div>
+    <footer>Base técnica: Hibbeler, Beer &amp; Johnston, Gere &amp; Goodno, Süssekind, Luiz Fernando Martha e Soriano.</footer>
+  </div>
 </main>
 
 <dialog id="dlgReset" class="dlg" aria-labelledby="dlgResetTitle">
- <h4 id="dlgResetTitle">Resetar progresso do Checklist?</h4>
- <p>Isso vai desmarcar todos os 10 tópicos concluídos salvos neste navegador.</p>
- <div class="row dlg-actions">
- <button class="bs" type="button" onclick="closeResetDlg()">Cancelar</button>
- <button class="btn-dg" type="button" onclick="confirmRstChk()">Confirmar</button>
- </div>
+  <h4 id="dlgResetTitle">Resetar progresso do Checklist?</h4>
+  <p>Isso vai desmarcar todos os 10 tópicos concluídos salvos neste navegador.</p>
+  <div class="row dlg-actions">
+    <button class="bs" type="button" onclick="closeResetDlg()">Cancelar</button>
+    <button class="btn-dg" type="button" onclick="confirmRstChk()">Confirmar</button>
+  </div>
 </dialog>
 
 <script>
@@ -1229,7 +424,3 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="js/lab.js"></script>
 </body>
 </html>
-��o��k
-!1cYp8-2lqB-ZmBtJL4dDTgdywrZk06bbw "DEgsI3Mui2QYQ0KXEVhohMWNZcDgtMmxxQi1abUJ0Skw0ZERUZ2R5d3JaazA2YmJ3IAE=�"4
-2".
-!1cYp8-2lqB-ZmBtJL4dDTgdywrZk06bbw	text/html0
