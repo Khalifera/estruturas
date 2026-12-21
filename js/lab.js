@@ -35,6 +35,35 @@ LAB.tool=t;
 ['select','addP','addQ','addM','addS','addC','addH','addK'].forEach(k=>{const b=$('lt_'+k);if(b)b.classList.toggle('on',k===t);});
 const svg=$('mainSvg');if(svg)svg.classList.toggle('mode-add',t!=='select');
 }
+function labChallenge(key){
+LAB.sel=null;LAB.nextId=40;LAB.columns=[];LAB.hinges=[];
+if(key==='m1_1'){
+LAB.L=4;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'engaste'}];
+LAB.forces=[{id:2,x:4,P:15}];LAB.moments=[];LAB.dists=[];
+}else if(key==='m1_2'){
+LAB.L=10;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'pino'},{id:2,x:10,type:'rolete'}];
+LAB.forces=[{id:3,x:2,P:20},{id:4,x:7,P:30}];LAB.moments=[];LAB.dists=[];
+}else if(key==='m1_3'){
+LAB.L=6;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'pino'},{id:2,x:6,type:'rolete'}];
+LAB.forces=[];LAB.moments=[];LAB.dists=[{id:3,x1:0,x2:6,q1:8,q2:8}];
+}else if(key==='m1_4'){
+LAB.L=8;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'pino'},{id:2,x:8,type:'rolete'}];
+LAB.forces=[{id:3,x:4,P:16}];LAB.moments=[];LAB.dists=[{id:4,x1:0,x2:8,q1:6,q2:6}];
+}else if(key==='m1_5'){
+LAB.L=6;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'pino'},{id:2,x:6,type:'rolete'}];
+LAB.forces=[];LAB.moments=[];LAB.dists=[{id:3,x1:0,x2:6,q1:0,q2:18}];
+}else if(key==='m1_6'){
+LAB.L=8;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'pino'},{id:2,x:8,type:'rolete'}];
+LAB.forces=[];LAB.moments=[{id:3,x:3,M:40}];LAB.dists=[];
+}else if(key==='m1_7'){
+LAB.L=8;LAB.EI=30000;LAB.supports=[{id:1,x:0,type:'pino'},{id:2,x:6,type:'rolete'}];
+LAB.forces=[{id:3,x:8,P:12}];LAB.moments=[];LAB.dists=[{id:4,x1:0,x2:8,q1:10,q2:10}];
+}
+setLabTool('select');renderLabSide();solveLab();
+hideGabarito(true);
+const sb=$('simBox');if(sb)sb.style.display='flex';
+const vm=$('valMsg');if(vm){vm.className='val-banner wn';vm.textContent='Modo Desafio ativo — calcule no papel, valide no Modo Simulado (±2%) e depois clique em "Diagramas" ou "Passo a Passo" para conferir.';}
+}
 function labPreset(name){
 LAB.sel=null;LAB.nextId=30;LAB.columns=[];LAB.hinges=[];
 if(name==='biap'){

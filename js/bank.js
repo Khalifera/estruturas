@@ -155,6 +155,7 @@ function openLes(i){
   $('fBox').innerHTML=renderFormulaCards(l.f);
   $('sList').innerHTML=l.s.map(x=>`<li>${eq(x)}</li>`).join('');
   $('tTxt').innerHTML=eq(l.tr);$('exEn').innerHTML=eq(l.en);
+  if(typeof renderPractice==='function')renderPractice(mod,i);
   const svg=$('exSvg'),nav=$('exNav'),sol=$('exSol');
   if(l.exSvg&&l.exSteps&&l.exSteps.length){
     EX_MAX=l.exSteps.length;
